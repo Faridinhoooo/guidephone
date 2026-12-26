@@ -154,6 +154,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "apple-iphone-16-plus": [
+      {
+        "id": "94JwrHjGFTk",
+        "channel": "iBordelais",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Sponsor déclaré : Ugreen ; liens affiliés"
+      }
+    ],
     "apple-iphone-16-pro": [
       {
         "id": "KtgeWP6u0lI",
@@ -262,6 +271,24 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "asus-rog-phone-8": [
+      {
+        "id": "QUCNxTaZbiM",
+        "channel": "GizChina Italia",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien d'achat ; mentions commerciales non vérifiées"
+      }
+    ],
+    "asus-rog-phone-9": [
+      {
+        "id": "nx7J5rxYTDM",
+        "channel": "C4ETech English",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "asus-rog-phone-9-pro": [
       {
         "id": "PgrV1NmCAVU",
@@ -269,6 +296,15 @@
         "manual": true,
         "checked": "2026-12-26",
         "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "asus-zenfone-12-ultra": [
+      {
+        "id": "Sw-ul2ZbhJc",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
       }
     ],
     "google-pixel-10": [
@@ -549,6 +585,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "motorola-edge-70-pro": [
+      {
+        "id": "szXGTu4S070",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "motorola-moto-g35-5g": [
       {
         "id": "NVDVSBnNDR0",
@@ -564,6 +609,42 @@
         "channel": "Frandroid",
         "manual": true,
         "checked": "2026-12-25",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-razr-70": [
+      {
+        "id": "cg9Sx3LMQpc",
+        "channel": "HardReset.Info",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-razr-70-ultra": [
+      {
+        "id": "SFIN9UR25qc",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-razr-fold": [
+      {
+        "id": "1t3eVMhcrgo",
+        "channel": "Gesualdo Lo Monaco",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Prêt presse déclaré ; liens affiliés déclarés"
+      }
+    ],
+    "motorola-signature": [
+      {
+        "id": "1Tfm3pEWk3s",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
@@ -612,12 +693,30 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "oneplus-13r": [
+      {
+        "id": "xzZjtc3EAgA",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "oneplus-15": [
       {
         "id": "HJaI8CDdf64",
         "channel": "Frandroid",
         "manual": true,
         "checked": "2026-12-24",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "oneplus-15r": [
+      {
+        "id": "Xp7grCBlMwE",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
@@ -636,6 +735,15 @@
         "channel": "DaddyFamtech",
         "manual": true,
         "checked": "2026-12-25",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-find-x10": [
+      {
+        "id": "uuoUqC-xw9c",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
@@ -664,6 +772,15 @@
         "manual": true,
         "checked": "2026-12-23",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-find-x9-ultra": [
+      {
+        "id": "FxUFwUmuab8",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée par le constructeur déclarée"
       }
     ],
     "poco-f7": [
@@ -702,6 +819,33 @@
         "commercial": "Liens d’affiliation déclarés sur le site du testeur ; essai avant lancement, modalités non vérifiées"
       }
     ],
+    "poco-f8-ultra": [
+      {
+        "id": "mmA_2Ki8nKs",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "poco-f9-pro": [
+      {
+        "id": "e2mFOH6i5ow",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "poco-f9-ultra": [
+      {
+        "id": "fxRJlPYv1Ds",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "poco-x7": [
       {
         "id": "aDbQEkf_VOA",
@@ -727,6 +871,42 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Commission Amazon déclarée"
+      }
+    ],
+    "realme-gt-6": [
+      {
+        "id": "KH6ClYq7QZ4",
+        "channel": "GSMArena",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "realme-gt-7": [
+      {
+        "id": "aKyAc8fiLmE",
+        "channel": "SmartphoneMan",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "realme-gt-7-pro": [
+      {
+        "id": "JjsOXOBvUos",
+        "channel": "GSMArena",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "realme-gt-8-pro": [
+      {
+        "id": "8tlbW8k_7ww",
+        "channel": "GSMArena",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
       }
     ],
     "redmi-note-14": [
@@ -918,6 +1098,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "samsung-galaxy-s24-fe": [
+      {
+        "id": "MR7wPGtflqQ",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "samsung-galaxy-s24-plus": [
       {
         "id": "WKdGyPneRuo",
@@ -988,6 +1177,24 @@
         "manual": true,
         "checked": "2026-12-23",
         "commercial": "Partenaire déclaré : Back Market"
+      }
+    ],
+    "samsung-galaxy-s26-fe": [
+      {
+        "id": "qQTwZST9euQ",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "samsung-galaxy-s26-plus": [
+      {
+        "id": "onmSsCQl0mU",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
       }
     ],
     "samsung-galaxy-s26-ultra": [
@@ -1071,6 +1278,42 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "samsung-galaxy-z-fold8": [
+      {
+        "id": "L9eAC4NZqO8",
+        "channel": "Izzi Boye",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "samsung-galaxy-z-fold8-ultra": [
+      {
+        "id": "LvBT95kReZk",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée par le constructeur déclarée"
+      }
+    ],
+    "sony-xperia-1-vii": [
+      {
+        "id": "nO0nNWlILzE",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "sony-xperia-1-viii": [
+      {
+        "id": "_AXNJAC_MOc",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "xiaomi-14": [
       {
         "id": "-DILshieajA",
@@ -1143,12 +1386,39 @@
         "commercial": "Liens affiliés déclarés"
       }
     ],
+    "xiaomi-17": [
+      {
+        "id": "-XM6syeW_sg",
+        "channel": "GSMArena",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
+      }
+    ],
+    "xiaomi-17-ultra": [
+      {
+        "id": "GKaKI_m3lfg",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Sponsor déclaré : Bitdefender ; liens affiliés déclarés"
+      }
+    ],
     "xiaomi-17t-pro": [
       {
         "id": "z8aN7ggJJMM",
         "channel": "iBordelais",
         "manual": true,
         "checked": "2026-12-26",
+        "commercial": "Prêt presse déclaré ; non sponsorisée déclarée ; liens affiliés"
+      }
+    ],
+    "xiaomi-18-pro": [
+      {
+        "id": "eEdck8-aqNY",
+        "channel": "iBordelais",
+        "manual": true,
+        "checked": "2026-12-27",
         "commercial": "Prêt presse déclaré ; non sponsorisée déclarée ; liens affiliés"
       }
     ],
