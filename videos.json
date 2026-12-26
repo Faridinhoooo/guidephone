@@ -1,6 +1,15 @@
 {
   "version": 1,
   "models": {
+    "apple-iphone-12": [
+      {
+        "id": "kBdlxZDqvxk",
+        "channel": "Aaron",
+        "manual": true,
+        "checked": "2026-12-26",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
     "apple-iphone-12-mini": [
       {
         "id": "VZssdwaDPGc",
@@ -253,6 +262,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "asus-rog-phone-9-pro": [
+      {
+        "id": "PgrV1NmCAVU",
+        "channel": "Monsieur GRrr",
+        "manual": true,
+        "checked": "2026-12-26",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
     "google-pixel-10": [
       {
         "id": "c9Q7YOCds0Y",
@@ -296,6 +314,24 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "google-pixel-10a": [
+      {
+        "id": "rRLOuiLNd5o",
+        "channel": "Tech Live",
+        "manual": true,
+        "checked": "2026-12-26",
+        "commercial": "Lien Amazon ; mentions commerciales non vérifiées"
+      }
+    ],
+    "google-pixel-11": [
+      {
+        "id": "J-MCA76ei4I",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-26",
+        "commercial": "Lien Amazon ; mentions commerciales non vérifiées"
+      }
+    ],
     "google-pixel-11-pro": [
       {
         "id": "DeBsEDHy4Xc",
@@ -310,6 +346,24 @@
         "manual": true,
         "checked": "2026-12-26",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "google-pixel-11-pro-fold": [
+      {
+        "id": "CGr61sw7ttU",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-26",
+        "commercial": "Lien Amazon ; mentions commerciales non vérifiées"
+      }
+    ],
+    "google-pixel-11-pro-xl": [
+      {
+        "id": "SrimudAI72c",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-26",
+        "commercial": "Lien Amazon ; mentions commerciales non vérifiées"
       }
     ],
     "google-pixel-6a": [
@@ -1087,6 +1141,15 @@
         "manual": true,
         "checked": "2026-12-24",
         "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "xiaomi-17t-pro": [
+      {
+        "id": "z8aN7ggJJMM",
+        "channel": "iBordelais",
+        "manual": true,
+        "checked": "2026-12-26",
+        "commercial": "Prêt presse déclaré ; non sponsorisée déclarée ; liens affiliés"
       }
     ],
     "xiaomi-18-pro-max": [
