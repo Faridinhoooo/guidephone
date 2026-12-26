@@ -1,3 +1,4 @@
+import { AnnouncedPhone, HONOR_MAGIC9_ANNOUNCED_ID, HONOR_MAGIC9_LAUNCH } from "@/components/AnnouncedPhone";
 import { Suspense as VideoBoundary } from "react";
 import { approvedReview, ReviewText } from "@/components/ApprovedReview";
 import { TestVideos } from "@/components/TestVideos";
@@ -92,7 +93,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   ].filter(Boolean);
   return {
     title: m.name,
-    description: `${m.name} : prix neuf et reconditionné en France, ${facts.length ? facts.join(", ") + ", " : ""}suivi des mises à jour et sources.`,
+    description: id === HONOR_MAGIC9_ANNOUNCED_ID ? `${m.name} : lancement France annoncé le ${HONOR_MAGIC9_LAUNCH}, caractéristiques internationales et sources officielles.` : `${m.name} : prix neuf et reconditionné en France, ${facts.length ? facts.join(", ") + ", " : ""}suivi des mises à jour et sources.`,
     alternates: { canonical: `/telephone/${id}` },
   };
 }
@@ -224,6 +225,7 @@ function OfferBlock({ title, offers, cond, today, dated = null, historical = nul
 export default async function Page({ params, searchParams }: Params) {
   const { id } = await params;
   const { go, etat } = await searchParams;
+  const announced = id === HONOR_MAGIC9_ANNOUNCED_ID;
   const requestedCondition = etat === "neuf" || etat === "reconditionne" ? etat : null;
   const m = getModel(id);
   if (!m) notFound();
@@ -534,10 +536,10 @@ export default async function Page({ params, searchParams }: Params) {
     eprelHours: eprelH ? hoursLabel(eprelH) : null,
     eprelSource: specRow("autonomy_h", "mesure")?.source_url ?? null,
   };
-  const lead = phoneIntroduction({ id, name: m.name, brand: m.brand_name, form: m.form_factor, releaseLabel: m.release_date ? rel.date : null, specs, summary: review?.summary });
+  const lead = announced ? `Haut de gamme présenté à l’international. Ventes en France annoncées le ${HONOR_MAGIC9_LAUNCH}.` : phoneIntroduction({ id, name: m.name, brand: m.brand_name, form: m.form_factor, releaseLabel: m.release_date ? rel.date : null, specs, summary: review?.summary });
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 pb-28">
-      {jsonLd}
+      {!announced && jsonLd}
       {crumbs}
       <div className="pj-fiche-hero grid grid-cols-1 lg:grid-cols-[minmax(0,492px)_minmax(0,1fr)] [&>*]:min-w-0 gap-8 lg:gap-12 items-start">
         <div className="lg:sticky lg:top-24"><Gallery name={m.name} media={media} form={m.form_factor} mock={mock3d} brandId={m.brand_id} seed={m.id} /><CurrentPhone target={m.id} targetKey={compareSelectionKey(m.id, compareVariant)} options={allModels().map(({id,name})=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,"fr"))}/></div>
@@ -545,7 +547,7 @@ export default async function Page({ params, searchParams }: Params) {
           <p className="text-sm font-medium text-muted">{m.brand_name}{m.series_name ? ` · ${m.series_name}` : ""}</p>
           <h1 className="display text-4xl sm:text-6xl mt-2">{m.name}</h1>
           <p className="mt-3 text-lg text-muted max-w-xl">{lead}</p>
-          {configs.length > 1 && (
+          {!announced && configs.length > 1 && (
             <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Capacité">
               {configs.map((c) => (
                 <Link key={c.id} href={phoneVariantHref(id, {storageGb:c.storage_gb, ...(requestedCondition ? {condition:requestedCondition} : {})})} scroll={false} aria-current={c.id === sel?.id ? "true" : undefined}
@@ -554,8 +556,8 @@ export default async function Page({ params, searchParams }: Params) {
             </div>
           )}
           <div className="mt-6">
-            <p className="text-muted">{sel ? storageLabel(sel.storage_gb) : ""}{heroCondition && !heroDated ? ` · ${heroCondition === "neuf" ? "Neuf" : "Reconditionné"}` : ""}</p>
-            {heroAmount !== null && heroCondition ? (
+            <p className="text-muted">{!announced && sel ? storageLabel(sel.storage_gb) : ""}{!announced && heroCondition && !heroDated ? ` · ${heroCondition === "neuf" ? "Neuf" : "Reconditionné"}` : ""}</p>
+            {announced ? <p className="text-base font-medium mt-1 text-muted">Prix français non annoncé</p> : heroAmount !== null && heroCondition ? (
               <>
                 <p className="display text-[36px] sm:text-[40px] leading-tight mt-1 tabular-nums">{euros(heroAmount)}</p>
                 <p className="text-sm text-muted mt-1">{tile(heroCondition)[1]}</p>
@@ -572,21 +574,21 @@ export default async function Page({ params, searchParams }: Params) {
             )}
           </div>
           <div className="pj-fiche-actions mt-6 grid gap-3 max-w-lg">
-            {idealoFallback && <div className="grid gap-1.5">
+            {!announced && idealoFallback && <div className="grid gap-1.5">
               <a href={idealoFallback.url} data-idealo-fallback target="_blank" rel="noopener noreferrer nofollow" className="btn btn-primary min-h-[48px] w-full !whitespace-normal text-center">
                 Voir les prix sur idealo <IconExternal /><span className="sr-only"> pour {m.name}{sel?.storage_gb ? ` ${storageLabel(sel.storage_gb)}` : ""} (nouvel onglet)</span>
               </a>
               <p className="text-xs text-muted">Recherche externe : prix et disponibilité à vérifier.</p>
             </div>}
-            {currentBest === null && !heroDated && <BuyingLink model={m} config={sel} condition={requestedCondition} today={today} directOnly={!!idealoFallback} />}
-            <MoreSpecsButton target="offres" className={`btn ${idealoFallback ? "btn-ghost" : "btn-primary"} min-h-[48px] w-full`}>{idealoFallback ? "Autres vendeurs et occasion" : "Voir les offres"} <IconNext /></MoreSpecsButton>
+            {!announced && currentBest === null && !heroDated && <BuyingLink model={m} config={sel} condition={requestedCondition} today={today} directOnly={!!idealoFallback} />}
+            {!announced && <MoreSpecsButton target="offres" className={`btn ${idealoFallback ? "btn-ghost" : "btn-primary"} min-h-[48px] w-full`}>{idealoFallback ? "Autres vendeurs et occasion" : "Voir les offres"} <IconNext /></MoreSpecsButton>}
             <div className="pj-fiche-secondary grid grid-cols-2 gap-2">
               <div className="min-w-0"><Favorite id={id} name={m.name}/></div>
               <div className="min-w-0"><CompareToggle id={id} name={m.name} visual={cardVisual(media, m.form_factor, m.brand_id, m.id)} variant={compareVariant} animationSourceId={`compare-source-${m.id}`} className="text-sm font-medium px-3 py-2 min-h-[48px] border rounded-xl w-full" /></div>
             </div>
           </div>
           <div className="pj-fiche-utility mt-3 flex flex-wrap items-center gap-2">
-            {sel && <PriceWatchButton configId={sel.id} modelId={id} name={m.name} storage={storageLabel(sel.storage_gb)} storageGb={sel.storage_gb} current={currentBest} currentConfirmed={currentConfirmed} />}
+            {!announced && sel && <PriceWatchButton configId={sel.id} modelId={id} name={m.name} storage={storageLabel(sel.storage_gb)} storageGb={sel.storage_gb} current={currentBest} currentConfirmed={currentConfirmed} />}
             <ShareButton title={`${m.name} sur GuidePhone`} text={review?.summary ?? v?.headline} />
           </div>
           {/^import/.test(audit?.fr_kind ?? "") && (
@@ -599,13 +601,14 @@ export default async function Page({ params, searchParams }: Params) {
         </div>
       </div>
 
+      {announced && <AnnouncedPhone />}
       {/* Puce sans mesure publiée : aucun argument de puissance tiré d'une estimation. */}
-      <Advice pros={(v?.buyIf ?? []).filter((x) => !(cm?.estimated && chipName && x.includes(chipName)))} cons={v?.avoidIf ?? []} flaws={testFlaws(id)} hasDetailedReview={!!review} />
-      <Glance items={glance} />
+      {!announced && <Advice pros={(v?.buyIf ?? []).filter((x) => !(cm?.estimated && chipName && x.includes(chipName)))} cons={v?.avoidIf ?? []} flaws={testFlaws(id)} hasDetailedReview={!!review} />}
+      {!announced && <Glance items={glance} />}
       <div className="mt-4 empty:hidden"><VideoBoundary fallback={null}><TestVideos model={id} /></VideoBoundary></div>
       {(review || evidence.length>0 || notes.length>0) && <section className="pj-card pj-editorial mt-6 p-5 sm:p-7 space-y-3">
-        <h2 className="display text-2xl">L’avis GuidePhone</h2>
-        {review ? <ReviewText review={review} specs={specs} autonomyDetails={reviewAutonomy ? <BatteryDetails {...batteryDetails} /> : undefined} /> : <>
+        <h2 className="display text-2xl">{announced ? "L’avis GuidePhone · essais internationaux" : "L’avis GuidePhone"}</h2>
+        {review ? <ReviewText review={review} specs={specs} autonomyDetails={!announced && reviewAutonomy ? <BatteryDetails {...batteryDetails} /> : undefined} /> : <>
           <p>{strengths.length ? "À privilégier pour "+strengths.map(a=>a==="video"?"la vidéo":a==="photo"?"la photo":"l’autonomie").join(" et ")+"."
             : "Les tests disponibles ne font pas ressortir de point fort décisif."}</p>
           {limits.length>0 && <p><b>À surveiller · </b>{limits.map(a=>aspectPhrase(a,reviewDisplayVerdict(press[a])!)).join(" · ")}</p>}
@@ -615,9 +618,9 @@ export default async function Page({ params, searchParams }: Params) {
           {evidence.map(a=><p key={a} className="mt-2 text-sm">{aspectPhrase(a,reviewDisplayVerdict(press[a])!)} · {press[a]!.sources.map(r=><a key={r.url} href={r.url} className="underline mr-2">{r.source}</a>)}</p>)}
         </details>
       </section>}
-      {!reviewAutonomy && <Battery tests={null} testsListed={testsListed} {...batteryDetails} />}
-      <Performance chip={typeof specs.chip === "string" ? specs.chip : null} tier={tier} estimated={!!cm?.estimated} />
-      {supported && <Link href="/esim" className="pj-fiche-esim block mt-6 rounded-2xl border border-line bg-panel p-4 sm:p-5">
+      {!announced && !reviewAutonomy && <Battery tests={null} testsListed={testsListed} {...batteryDetails} />}
+      {!announced && <Performance chip={typeof specs.chip === "string" ? specs.chip : null} tier={tier} estimated={!!cm?.estimated} />}
+      {!announced && supported && <Link href="/esim" className="pj-fiche-esim block mt-6 rounded-2xl border border-line bg-panel p-4 sm:p-5">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-[#111318] text-white">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" focusable="false"><path d="M5 3h10l4 4v14H5z M9 11h6v6H9z" /></svg>
@@ -633,10 +636,10 @@ export default async function Page({ params, searchParams }: Params) {
         </div>
         <span className="pj-fiche-esim-link mt-3 inline-flex items-center gap-1 text-sm font-semibold">Comparer les forfaits <IconNext /></span>
       </Link>}
-      <Indices scores={[]} />
-      {sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
+      {!announced && <Indices scores={[]} />}
+      {!announced && sel && <PriceHistory series={history} storage={storageLabel(sel.storage_gb)} />}
 
-      <div className="mt-12 space-y-3">
+      {!announced && <div className="mt-12 space-y-3">
         <Fold id="offres" title={`Toutes les offres${sel ? ` en ${storageLabel(sel.storage_gb)}` : ""}`}>
           <p className="text-sm text-muted">Pour le classement : offres vérifiées il y a moins de {OFFER_MAX_AGE_DAYS} jours, frais inclus.</p>
           {offersBody}
@@ -666,10 +669,10 @@ export default async function Page({ params, searchParams }: Params) {
           <p className="text-sm text-muted">Résumé par GuidePhone des tests de la presse spécialisée (au moins deux tests pour un verdict). Un avis n&apos;est pas une mesure.</p>
           {testsBody}
         </Fold>
-      </div>
+      </div>}
 
-      <Alternatives id={id} items={alts} thumbs={thumbnails()} />
-      {faqBlock}
+      {!announced && <Alternatives id={id} items={alts} thumbs={thumbnails()} />}
+      {!announced && faqBlock}
       <CompareTray />
     </div>
   );

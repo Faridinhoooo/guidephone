@@ -15590,7 +15590,7 @@
       "key": "autonomy_h",
       "ancienne_valeur": null,
       "nouvelle_valeur": 73.2,
-      "citation": "OPPO Find X10 Pro Max : autonomy_h = 73.2 (EPREL 2748152 · CPH2913). Mesure du registre : 73 h 12 min. Valeur en heures décimales à deux chiffres. (statut « Vérifié » ; lot de recherches n°26, classeur par marque du 2026-12-10)",
+      "citation": "OPPO Find X10 Pro Max : autonomy_h = 73.2 (EPREL 2748152 · CPH2913). Autonomie déclarée par cycle selon le protocole européen : 73 h 12 min. Valeur en heures décimales à deux chiffres. (statut « Vérifié » ; lot de recherches n°26, classeur par marque du 2026-12-10)",
       "source_url": "https://eprel.ec.europa.eu/screen/product/smartphonestablets20231669/2748152",
       "relu_le": "2026-12-10",
       "motif": "Champ vide complété (lot de recherches n°26, classeur par marque du 2026-12-10). Périmètre : EPREL 2748152 · CPH2913.",
@@ -30756,6 +30756,17 @@
       "relu_le": "2026-12-22",
       "niveau": "officiel",
       "motif": "Ancien extracteur ne retenait que la première résolution ; correction de la valeur tronquée si l'import officiel ne l'a pas déjà complétée."
+    },
+    {
+      "model_id": "oppo-find-x10-pro-max",
+      "key": "cameras",
+      "ancienne_valeur": "200 Mpx principal, 2 Mpx principal, 200 Mpx ultra grand-angle, 200 Mpx téléobjectif",
+      "nouvelle_valeur": "200 Mpx principal, 200 Mpx ultra grand-angle, 200 Mpx téléobjectif",
+      "citation": "CPH2913 : trois modules optiques de 200 Mpx et un capteur multispectral distinct de 3,2 Mpx.",
+      "source_url": "https://www.oppo.com/fr/smartphones/series-find-x/find-x10-pro-max/specs/",
+      "relu_le": "2026-12-27",
+      "niveau": "officiel",
+      "motif": "Le capteur multispectral True Color aide à restituer les couleurs ; il ne constitue pas un quatrième appareil photo."
     }
   ]
 }

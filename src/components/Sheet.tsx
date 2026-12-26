@@ -124,7 +124,7 @@ export function BatteryDetails({ capacity, charge, cycles, energyClass, eprelHou
           {extras.map(([k, v]) => <li key={k} className="min-w-0 rounded-xl bg-panel p-2.5"><span className="block text-xs text-muted">{k}</span><strong className="block text-base font-semibold leading-tight text-text mt-0.5">{v}</strong></li>)}
         </ul>}
         {capacity && <p className="text-xs leading-snug">Les mAh indiquent la capacité, pas la durée d’utilisation.</p>}
-        {eprelHours && <p className="text-sm leading-snug">Mesure standardisée de l’étiquette énergie UE (EPREL) : <strong className="text-text">{eprelHours} par cycle de charge</strong>. Ni un temps d’écran ni une autonomie quotidienne garantie.{eprelSource && <> <a href={eprelSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source EPREL</a></>}</p>}
+        {eprelHours && <p className="text-sm leading-snug">Autonomie déclarée selon le protocole de l’étiquette énergie UE (EPREL) : <strong className="text-text">{eprelHours} par cycle de charge</strong>. Ni un temps d’écran ni une autonomie quotidienne garantie.{eprelSource && <> <a href={eprelSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Source EPREL</a></>}</p>}
       </div>
     </details>
   );
