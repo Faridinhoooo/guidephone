@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Answers, Choice } from "@/lib/engine";
 import { CONDITION_LABELS, formatMatches, rangeEvidence, rangeMode, waterDigit } from "@/lib/engine";
 import { PREMIUM_AUTO_FROM } from "@/lib/weights";
-import { SIZE_LABELS } from "@/lib/size";
+import { isFoldable, SIZE_LABELS } from "@/lib/size";
 import { dateFr, euros, storageLabel } from "@/lib/format";
 import { CHIP_LEVELS, percentileBelow, position, type Scales } from "@/lib/scales";
 import { normalizeChip } from "@/lib/chips";
@@ -18,7 +18,7 @@ import { usedLinks } from "@/lib/shop-links";
 import type { MediaRow, UsedMarketOption } from "@/lib/queries";
 import { concessions, explainChoices, le } from "@/lib/explain";
 import { reviewChoices } from "@/lib/review";
-import { ASPECTS, aspectPhrase, reviewDisplayVerdict, reviewHasDissent, reviewVoteDetail, reviewEditorialReference } from "@/lib/reviews";
+import { choiceCopy } from "./choice-copy";
 import { approvedReview } from "@/components/ApprovedReview";
 import { buyerPoints } from "@/lib/buyerBrief";
 import { toParams, withPatch } from "@/lib/answers";
@@ -132,7 +132,7 @@ function forWhoFacts(c: Choice, forWho: "enfant" | "senior"): string {
     if (w !== null) return `résistance à l'eau limitée (${sp.ip})${drop}. Une coque et une protection d'écran sont conseillées.`;
     return "étanchéité non communiquée. Une coque et une protection d'écran sont conseillées.";
   }
-  const inch = c.model.form_factor === "pliable" ? null : num(sp.screen_in), mah = num(sp.battery_mah);
+  const inch = isFoldable(c.model) ? null : num(sp.screen_in), mah = num(sp.battery_mah);
   const bits = [inch !== null ? `écran de ${dec(inch)}″` : null, mah !== null ? `batterie de ${mah.toLocaleString("fr-FR")} mAh` : null].filter(Boolean);
   return bits.length ? `${bits.join(", ")}.` : "taille d'écran et batterie non communiquées.";
 }
@@ -167,7 +167,7 @@ function profileNotes(c: Choice, answers: Answers, s: Scales): string[] {
   } else if (answers.usage === "leger") {
     out.push("Pour un usage léger, inutile de payer une puissance que tu n'utiliserais pas : il couvre tes besoins.");
   }
-  if (answers.size && (inch !== null || c.model.form_factor === "pliable")) {
+  if (answers.size && (inch !== null || isFoldable(c.model))) {
     const ok = formatMatches(c.model, answers.size);
     const shown = inch !== null ? `Écran de ${dec(inch)}″` : "Format pliable";
     out.push(ok ? `${shown} : le format ${SIZE_LABELS[answers.size]} que tu cherches.`
@@ -347,6 +347,7 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
           const href = ficheHref(c);
           const item = ex.items[i];
           const rv = reviews[i];
+          const reason = choiceCopy(c, choices[0], answers, today);
           const editorial=approvedReview(c.model.id);
           const buyerNotes=buyerPoints({id:c.model.id,name:c.model.name,release:c.model.release_date,specs:sp,formFactor:c.model.form_factor,condition:c.offer.condition,editorial},answers.priorities,answers.size);
           return (
@@ -360,6 +361,7 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
                   <p className="text-sm text-muted mt-1">{[galaxyRange(c.model)?.label, c.config.storage_gb ? storageLabel(c.config.storage_gb) : "Capacité à vérifier", CONDITION_LABELS[c.offer.condition]].filter(Boolean).join(" · ")}</p>
                   <div className="pj-result-price" data-tone={isDated || c.total === null ? "caution" : "positive"}>{isDated ? <DatedPriceTag c={c} size={first ? "xl" : "lg"} /> : <PriceTag offer={c.offer} budget={answers.budget} size={first ? "xl" : "lg"} stacked />}</div>
                   {!isDated && c.offer.stock !== "en_stock" && <p className="text-sm text-warn">Disponibilité à confirmer chez le vendeur.</p>}
+                  {c.offer.condition !== "neuf" && answers.priorities.includes("autonomie") && <p className="text-sm text-muted">Vérifie la santé de la batterie de cet exemplaire.</p>}
                   {cheapest && !c.role && <p className="text-sm font-semibold">Le prix le plus bas du podium</p>}
                   {margin!==null && margin>0 && <p className="pj-margin">{euros(margin)} sous ton budget</p>}
                 </div>
@@ -371,10 +373,10 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
                       {c.otherCondition ? `, en ${c.offer.condition === "occasion" ? "occasion" : "reconditionné"} (un état que tu n'avais pas coché)` : ""}.
                     </p>
                   )}
-                  {(c.roleReason || rv.verdict) && (
+                  {reason && (
                     <div className="pj-result-verdict">
                       <p className="pj-result-verdict-label">Pourquoi ce choix ?</p>
-                      <p className="pj-result-verdict-text">{c.roleReason || rv.verdict}</p>
+                      <p className="pj-result-verdict-text">{reason}</p>
                     </div>
                   )}
                   {photoNotes?.has(c.model.id) && <details className="text-sm">
@@ -382,26 +384,16 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
                     <div className="grid gap-2">{photoNotes.get(c.model.id)}</div>
                   </details>}
                   {c.measurementProof && <p className="text-sm text-muted"><a href={c.measurementProof.url} target="_blank" rel="noopener noreferrer" className="underline">{c.measurementProof.source} : test du modèle</a> · <a href={c.measurementProof.referenceUrl} target="_blank" rel="noopener noreferrer" className="underline">test du {c.measurementProof.referenceName}</a>.</p>}
-                  {ASPECTS.filter(a => answers.priorities.includes(a)).map(a => {
-                    const review = c.model.reviews?.[a];
-                    if (!review || !reviewHasDissent(review)) return null;
-                    const reference = reviewEditorialReference(review);
-                    return <p key={a} className="text-sm text-muted" role="note">{aspectPhrase(a, reviewDisplayVerdict(review)!)} ({reviewVoteDetail(review)}).
-                      {reference && <> Repère GuidePhone : <a className="underline" href={reference.url} target="_blank" rel="noopener noreferrer">{reference.publisher} ({aspectPhrase(a, reference.level)})</a>. Il s’agit d’un avis de départage, pas d’une mesure ni d’un consensus.</>}
-                    </p>;
-                  })}
                   {rv.pros.length > 0 && (
                     <div className="pj-result-review-block" data-tone="positive">
                       <p className="pj-review-label">Points forts</p>
                       <ul className="pj-points">{rv.pros.map((t) => <li key={t}><span className="pj-point-ico pj-point-pro" aria-hidden><IconCheck /></span>{t}</li>)}</ul>
                     </div>
                   )}
-                  <div className="pj-result-review-block" data-tone={rv.cons.length ? "caution" : "neutral"}>
-                    <p className="pj-review-label">{rv.cons.length ? "Points de vigilance" : "À savoir"}</p>
-                    {rv.cons.length ? <ul className="pj-points">{rv.cons.map((t) => <li key={t}><span className="pj-point-ico pj-point-con" aria-hidden><IconCross /></span>{t}</li>)}</ul> : (
-                      <p className="text-sm text-muted">Les données disponibles ne font ressortir aucun point faible pour tes critères.</p>
-                    )}
-                  </div>
+                  {rv.cons.length > 0 && <div className="pj-result-review-block" data-tone="caution">
+                    <p className="pj-review-label">Points de vigilance</p>
+                    <ul className="pj-points">{rv.cons.map((t) => <li key={t}><span className="pj-point-ico pj-point-con" aria-hidden><IconCross /></span>{t}</li>)}</ul>
+                  </div>}
                 </div>
 
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
@@ -420,15 +412,13 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
                     {buyerNotes.map(point=><p key={point.label}><b>{point.label} :</b> {point.text}</p>)}
                     <details className="text-xs text-muted"><summary className="cursor-pointer min-h-8">Sources et avis complet</summary><ul className="flex flex-wrap gap-x-3">{editorial.sources.map(source=><li key={source.url}><a className="underline inline-flex items-center min-h-11" href={source.url}>{source.name}</a></li>)}</ul><Link href={href} className="underline inline-flex items-center min-h-11">Lire l’avis complet</Link></details>
                   </section>}
-                  <section className="pj-detail-block" aria-label="Pourquoi ce choix">
-                    <h4>{c.role ? "Pourquoi ce choix" : first ? "Pourquoi il est N°1" : item.versus ? "Ce qu'il fait mieux que le N°1" : `Pourquoi il est N°${i + 1}`}</h4>
-                    {c.role ? <p className="pj-detail-lead">{c.roleReason}</p> : item.lead && <p className="pj-detail-lead">{item.lead}</p>}
-                    {!c.role && item.versus && <p>{item.versus}</p>}
-                    {item.behind && !leads && !c.role && (item.versus
-                      ? <><h4 className="pj-detail-sub">Pourquoi il est N°{i + 1}</h4><p>{item.behind}</p></>
-                      : <p>{item.behind}</p>)}
-                  </section>
-                  {item.press && (
+                  {!c.role && (item.lead || item.versus || (!leads && item.behind)) && <section className="pj-detail-block" aria-label="Pourquoi ce choix">
+                    <h4>{first ? "Pourquoi il est N°1" : item.versus ? "Ce qu'il fait mieux que le N°1" : `Pourquoi il est N°${i + 1}`}</h4>
+                    {item.lead && <p className="pj-detail-lead">{item.lead}</p>}
+                    {item.versus && <p>{item.versus}</p>}
+                    {item.behind && !leads && <p>{item.behind}</p>}
+                  </section>}
+                  {item.press && !/avis partagés/i.test(item.press) && (
                     <p className="pj-detail-press"><b>Ce qu&apos;en dit la presse</b>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</p>
                   )}
                   {(() => {
