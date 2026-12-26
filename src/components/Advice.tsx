@@ -4,13 +4,13 @@ import Link from "next/link";
 import { gamingLevel, mostlyLight } from "@/lib/gaming";
 import { budgetOptions } from "@/lib/advice";
 import { withPatch } from "@/lib/answers";
-import { MEANINGFUL_GAP } from "@/lib/explain";
+import { le, MEANINGFUL_GAP } from "@/lib/explain";
 import { CONDITION_LABELS, formatMatches, PRIORITY_LABELS, video4k60, type Answers, type CandidateModel, type Priority, type TechnicalEntry } from "@/lib/engine";
 import { dateFr, euros, storageLabel } from "@/lib/format";
-import { galaxyRange } from "@/lib/galaxy";
+import { budgetBenefit } from "./choice-copy";
 import type { Choice } from "@/lib/engine";
-import { keepYearsVerdict, securityDeadline, untilPhrase } from "@/lib/support";
-import { le, upgradeGains } from "@/lib/explain";
+import { keepYearsVerdict, securityDeadline } from "@/lib/support";
+
 
 function labels(list: Priority[]) {
   return new Intl.ListFormat("fr").format(list.map(p => PRIORITY_LABELS[p]));
@@ -129,46 +129,30 @@ export function Tradeoffs({ a, model, norms, today, unpriced = false, best, card
 export function BudgetAdvice({ a, models, today, podium }: { a: Answers; models: CandidateModel[]; today: Date; podium?: Choice[] }) {
   const simulation = budgetOptions(a, models, today, podium);
   if (!simulation) return null;
-  const { base, options, max, hasMore } = simulation;
+  const { base } = simulation;
+  if (!base || base.kind !== "verifie" || base.total === null || base.offer.stock !== "en_stock") return null;
+  const options = simulation.options.flatMap(option => {
+    const benefit = budgetBenefit(base, option.next, option.gains, a, today);
+    return benefit ? [{ ...option, benefit }] : [];
+  });
+  if (!options.length) return null;
   return (
     <details className="my-6 rounded-3xl bg-panel border border-line px-5 sm:px-6">
-      <summary className="cursor-pointer py-5 font-bold">Faut-il ajouter {max - a.budget > 50 ? "50 ou 100" : "50"} € à ton budget ?</summary>
-      {base && <p className="text-sm mb-3">
-        {base.kind==="date"?"Ton choix à vérifier":base.role==="mesure"?"Ton choix selon les mesures":"Ton n° 1"} · <strong>{base.model.name}</strong> · {CONDITION_LABELS[base.offer.condition]} · {euros(base.total ?? base.shown)}
-        {base.kind === "date" ? ` (repère daté${base.dated ? " du "+dateFr(base.dated.observedAt) : ""}, prix à vérifier)` : base.total === null ? " (total à confirmer)" : " frais inclus"}
-      </p>}
-      {!options.length ? <p className="mt-2 text-muted">
-        {base?.role === "mesure" ? "Aucun supplément ne peut être justifié par des mesures comparables à ce choix." : base?.kind === "date" ? "Vérifie d’abord le prix daté de ce choix, avant de calculer un supplément." : hasMore ? "Avec les offres et les données disponibles, on ne peut pas justifier ce supplément pour tes priorités." :
-          "Aucune offre supplémentaire avec un prix total vérifié dans cette tranche."}
-        {base?.total === null && " Vérifie d’abord les frais du premier choix."}
-      </p> : <>
-        {!base && <p className="text-muted mt-2">Ces offres dépassent ton plafond. Le prix des pistes du catalogue reste à vérifier.</p>}
-        <div className="grid gap-4 mt-4 sm:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
-          {options.map(({ budget, next, gains, losses, unknown, security }) => {
-            const g = base ? upgradeGains(next, base, today, a.priorities[0]) : null;
-            const plain = !!g && g.gains.length > 0;
-            return (
-            <div key={budget} className="bg-panel-2 rounded-2xl p-4 grid gap-2 text-sm">
-              <p className="font-bold text-base">{next.model.name} · {storageLabel(next.config.storage_gb)} · {CONDITION_LABELS[next.offer.condition]}</p>
-              <p><strong>{euros(next.total)} frais inclus</strong> chez <a href={next.offer.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">{next.offer.seller} <IconExternal /></a> · relevé le {dateFr(next.offer.checked_at)}</p>
-              <p>{base ? <>{euros(next.total - (base.total ?? base.shown))} de plus que ton N°1, soit {euros(next.total - a.budget)} au-dessus de ton budget.</> : <>{euros(next.total - a.budget)} au-dessus de ton budget.</>}</p>
-              {plain && <p><strong>Ce que tu gagnes</strong> face {le(base!.model.name).replace(/^le /, "au ").replace(/^l'/, "à l'")} : {new Intl.ListFormat("fr").format(g!.gains)}.</p>}
-              {plain && !!g!.losses.length && <p><strong>Ce que tu perds</strong> : {new Intl.ListFormat("fr").format(g!.losses)}.</p>}
-              {base && galaxyRange(base.model)?.family === "S" && galaxyRange(next.model)?.family === "A" &&
-                <p>Tu passes de la gamme Galaxy S à la gamme Galaxy A. Le prix plus élevé ne garantit pas de meilleures performances.</p>}
-              {!plain && !!gains.length && <p>Mieux placé que le {base.model.name} pour {labels(gains)}.</p>}
-              {!plain && !!losses.length && <p>Moins bien placé que le {base.model.name} pour {labels(losses)}.</p>}
-              {[...gains, ...losses].includes("longevite") && <p className="text-muted">
-                Correctifs de sécurité annoncés {untilPhrase(securityDeadline(next.model.support, today))} pour le {next.model.name},
-                {" "}{untilPhrase(securityDeadline(base.model.support, today))} pour le {base.model.name}.
-              </p>}
-              {!plain && !!unknown.length && <p>Comparaison impossible pour {labels(unknown)}.</p>}
-              {security && <p>{security.text}</p>}
-              <Link prefetch={false} href={`/resultats?${withPatch(a, { budget })}`} className="btn btn-ghost min-h-[44px] justify-self-start">Voir les choix à {euros(budget)}</Link>
-            </div>
-          );})}
-        </div>
-      </>}
+      <summary className="cursor-pointer py-5 font-bold">Si tu souhaites comparer au-delà de ton budget</summary>
+      <div className="grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))]">
+        {options.map(({ budget, next, benefit, losses, unknown, security }) => (
+          <div key={budget} className="bg-panel-2 rounded-2xl p-4 grid gap-2 text-sm">
+            <p className="font-bold text-base">{next.model.name} · {storageLabel(next.config.storage_gb)} · {CONDITION_LABELS[next.offer.condition]}</p>
+            <p><strong>{euros(next.total)} frais inclus</strong> chez <a href={next.offer.url} target="_blank" rel="noopener noreferrer nofollow" className="underline">{next.offer.seller} <IconExternal /></a> · relevé le {dateFr(next.offer.checked_at)}</p>
+            <p>{euros(next.total - a.budget)} au-dessus de ton budget, soit {euros(next.total - base.total!)} de plus que {le(base.model.name)}.</p>
+            <p>{benefit}</p>
+            {!!losses.length && <p>{base.model.name} reste mieux placé pour {labels(losses)}.</p>}
+            {!!unknown.length && <p>Les données ne permettent pas de comparer {labels(unknown)}.</p>}
+            {security && <p>{security.text}</p>}
+            <Link prefetch={false} href={`/resultats?${withPatch(a, { budget })}`} className="btn btn-ghost min-h-[44px] justify-self-start">Voir les choix à {euros(budget)}</Link>
+          </div>
+        ))}
+      </div>
       <p className="text-xs text-muted mt-3 pb-5">Prix relevés chez les vendeurs suivis par GuidePhone. D’autres boutiques peuvent proposer moins cher. Ton budget reste inchangé.</p>
     </details>
   );
