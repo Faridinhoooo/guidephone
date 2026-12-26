@@ -1,3 +1,4 @@
+import { canShowVerifiedLink } from "./verified-link";
 import { IconExternal, IconNext } from "@/components/Icons";
 import { Podium, PodiumCard } from "@/components/Podium";
 import { galaxyRange } from "@/lib/galaxy";
@@ -66,8 +67,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
   const measuredAlternatives = measuredScreenAlternatives(answers, choices[0], remainder);
   const { cards: photoCards, others: photoAlternatives } = splitPhotoVideoEvidence(answers, choices, remainder);
   const photoNotes = new Map(photoCards.map(item => [item.choice.model.id, <PhotoEvidence key={item.choice.model.id} item={item} />]));
-  const showVerified = !answers.verifiedOnly && choices.every(c => c.kind === "date") &&
-    remainder.some(c => c.kind === "verifie" && c.total !== null && c.offer.stock === "en_stock");
+  const showVerified = canShowVerifiedLink(answers, choices, models, today);
   const measuredIds = new Set([...measuredAlternatives, ...photoAlternatives].map(r => r.choice.model.id));
   const otherRemainder = remainder.filter(c => !measuredIds.has(c.model.id));
   const groups = result.status === "ok" ? resultOfferGroups(answers, models, today, ownChoices.map(c => c.model.id)) : null;

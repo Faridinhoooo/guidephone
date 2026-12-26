@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { Answers, Choice } from "@/lib/engine";
 import { CONDITION_LABELS, formatMatches, rangeEvidence, rangeMode, waterDigit } from "@/lib/engine";
 import { PREMIUM_AUTO_FROM } from "@/lib/weights";
-import { SIZE_LABELS } from "@/lib/size";
+import { isFoldable, SIZE_LABELS } from "@/lib/size";
 import { dateFr, euros, storageLabel } from "@/lib/format";
 import { CHIP_LEVELS, percentileBelow, position, type Scales } from "@/lib/scales";
 import { normalizeChip } from "@/lib/chips";
@@ -132,7 +132,7 @@ function forWhoFacts(c: Choice, forWho: "enfant" | "senior"): string {
     if (w !== null) return `résistance à l'eau limitée (${sp.ip})${drop}. Une coque et une protection d'écran sont conseillées.`;
     return "étanchéité non communiquée. Une coque et une protection d'écran sont conseillées.";
   }
-  const inch = c.model.form_factor === "pliable" ? null : num(sp.screen_in), mah = num(sp.battery_mah);
+  const inch = isFoldable(c.model) ? null : num(sp.screen_in), mah = num(sp.battery_mah);
   const bits = [inch !== null ? `écran de ${dec(inch)}″` : null, mah !== null ? `batterie de ${mah.toLocaleString("fr-FR")} mAh` : null].filter(Boolean);
   return bits.length ? `${bits.join(", ")}.` : "taille d'écran et batterie non communiquées.";
 }
@@ -167,7 +167,7 @@ function profileNotes(c: Choice, answers: Answers, s: Scales): string[] {
   } else if (answers.usage === "leger") {
     out.push("Pour un usage léger, inutile de payer une puissance que tu n'utiliserais pas : il couvre tes besoins.");
   }
-  if (answers.size && (inch !== null || c.model.form_factor === "pliable")) {
+  if (answers.size && (inch !== null || isFoldable(c.model))) {
     const ok = formatMatches(c.model, answers.size);
     const shown = inch !== null ? `Écran de ${dec(inch)}″` : "Format pliable";
     out.push(ok ? `${shown} : le format ${SIZE_LABELS[answers.size]} que tu cherches.`

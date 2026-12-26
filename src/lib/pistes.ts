@@ -1,6 +1,7 @@
 // Écran « pas encore d'offre vérifiée » : où chercher quand GuidePhone n'a aucun prix qui convient.
 // Rien n'est inventé : aucun prix n'est attribué à un modèle sans relevé, aucune fourchette n'est promise.
 // Les liens sont des recherches neutres (sans affiliation) déjà filtrées sur le budget quand le site le permet.
+import { isFoldable } from "./size";
 import { segmentOf, type Segment } from "./chips";
 import { meetsModelRequirements, type Answers, type CandidateModel } from "./engine";
 
@@ -53,7 +54,7 @@ export function catalogLeads<T extends LeadInput>(models: T[], answers: Answers,
 /** Version d'un modèle, de la moins chère à la plus chère : base, « Pro » ou « Plus », « Pro Max » ou « Ultra », pliable. */
 export function modelTier(m: Pick<LeadInput, "id" | "form_factor">): "base" | "pro" | "max" | "pliable" {
   const id = m.id.toLowerCase();
-  if (m.form_factor === "pliable" || /(fold|flip|razr)/.test(id)) return "pliable";
+  if (isFoldable(m) || /(fold|flip|razr)/.test(id)) return "pliable";
   if (/(pro-max|ultra|ultimate)/.test(id)) return "max";
   if (/(^|-)(pro|plus)(-|$)|\+/.test(id)) return "pro";
   return "base";

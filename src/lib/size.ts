@@ -9,9 +9,14 @@ export type SizePref = "compact" | "standard" | "grand" | "pliable";
  */
 export const SIZE_BOUNDS = { compactMax: 6.3, grandMin: 6.7 } as const;
 
+/** Les formats livre et clapet sont réservés au choix explicite « pliable ». */
+export function isFoldable(m: { form_factor: string | null }): boolean {
+  return m.form_factor === "pliable" || m.form_factor === "clapet";
+}
+
 /** Format d'un modèle d'après les données publiées ; null si la diagonale est inconnue. Arrondi au centième (6,30 = 6,3). */
 export function sizeClass(m: { form_factor: string | null; specs: Record<string, unknown> }): SizePref | null {
-  if (m.form_factor === "pliable") return "pliable";
+  if (isFoldable(m)) return "pliable";
   const raw = typeof m.specs.screen_in === "number" && Number.isFinite(m.specs.screen_in) ? m.specs.screen_in : null;
   if (raw === null) return null;
   const inch = Math.round(raw * 100) / 100;
