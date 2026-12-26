@@ -864,6 +864,24 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "poco-x8-pro": [
+      {
+        "id": "BNliiAoH_D0",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "poco-x8-pro-max": [
+      {
+        "id": "RJEJesrC2OY",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "realme-14-pro-5g": [
       {
         "id": "xYe5LDgu8JI",
@@ -936,6 +954,24 @@
         "commercial": "Commission Amazon déclarée"
       }
     ],
+    "redmi-note-17-5g": [
+      {
+        "id": "I5UpypUXaVo",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée par le constructeur déclarée"
+      }
+    ],
+    "redmi-note-17-pro-5g": [
+      {
+        "id": "IKhZGmpkkkk",
+        "channel": "Les Numériques",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "samsung-galaxy-a15": [
       {
         "id": "fU72wID_c9Y",
@@ -952,6 +988,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Liens affiliés possibles, commission déclarée"
+      }
+    ],
+    "samsung-galaxy-a27-5g": [
+      {
+        "id": "fB7BJYwzsMI",
+        "channel": "GSMArena",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
       }
     ],
     "samsung-galaxy-a33-5g": [
@@ -979,6 +1024,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a37-5g": [
+      {
+        "id": "OjpQOJSGG3I",
+        "channel": "GSMArena",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
       }
     ],
     "samsung-galaxy-a53-5g": [
@@ -1015,6 +1069,15 @@
         "manual": true,
         "checked": "2026-12-23",
         "commercial": "Sponsor déclaré : Dreame"
+      }
+    ],
+    "samsung-galaxy-a57-5g": [
+      {
+        "id": "96-0e7nN3As",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée par le constructeur déclarée"
       }
     ],
     "samsung-galaxy-s21-fe-5g": [
