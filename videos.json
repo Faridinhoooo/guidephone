@@ -2060,6 +2060,24 @@
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
+    ],
+    "motorola-moto-g77": [
+      {
+        "id": "Imj9LgYZkuk",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "poco-m8-pro": [
+      {
+        "id": "iHDlQcW-aeQ",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
     ]
   }
 }
