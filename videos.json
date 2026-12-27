@@ -2303,6 +2303,24 @@
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
+    ],
+    "samsung-galaxy-a18": [
+      {
+        "id": "1kDyJyEQudE",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens d'affiliation"
+      }
+    ],
+    "poco-c85": [
+      {
+        "id": "DRW-PF_GyCQ",
+        "channel": "Daniele Pintus",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'affiliation déclarés"
+      }
     ]
   }
 }
