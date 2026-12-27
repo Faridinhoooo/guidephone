@@ -78,7 +78,7 @@ export default function Home() {
             Choisir devient <span className="pj-fade-text">simple.</span>
           </h1>
           <p className="rise rise-2 text-lg sm:text-xl text-muted mt-6 max-w-2xl mx-auto leading-relaxed">
-            Choisis ton budget. Trois questions suffisent pour trouver jusqu’à trois modèles selon tes priorités.
+            Compare les smartphones selon ton budget et tes priorités. <Link href="/trouver" className="underline underline-offset-4 hover:text-text">Lance le questionnaire</Link> : trois questions pour obtenir jusqu’à trois recommandations.
           </p>
 
           <div className="rise rise-2 mt-8 max-w-xl mx-auto text-left">
