@@ -2132,6 +2132,24 @@
         "checked": "2026-12-27",
         "commercial": "Lien marchand ; commission non vérifiée"
       }
+    ],
+    "realme-16-5g": [
+      {
+        "id": "7ro_YDRiHlY",
+        "channel": "batista70",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g57": [
+      {
+        "id": "EMbCZzSEkvw",
+        "channel": "Scimmiati di Tecnologia - Alessandro Fiorilla",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien Amazon ; affiliation non vérifiée"
+      }
     ]
   }
 }
