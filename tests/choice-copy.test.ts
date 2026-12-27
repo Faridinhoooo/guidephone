@@ -23,6 +23,46 @@ it("une mesure indirecte ne devient pas un essai du téléphone", () => {
   c.model.specs.photo_dxomark_jumeau = 150;
   expect(choiceCopy(c,c,a,TODAY)).toContain("modèle voisin");
 });
+
+it("distingue les essais spécialisés d’un score DXOMARK intégré", () => {
+  const c = phone("Realme", 350);
+  c.model.specs.ois = true;
+  c.coverage = {photo:"fiche"};
+  c.model.reviews = {photo:{verdict:"tres_bon",count:2,sources:[
+    {source:"Labo Fnac",url:"https://leclaireur.fnac.com/test/616455-test-labo-du-realme-14-pro-un-milieu-de-gamme-qui-en-veut/",level:"tres_bon"},
+    {source:"Connect",url:"https://www.connect.de/testbericht/realme-14-pro-test-3210155.html",level:"tres_bon"}
+  ]}};
+  const reason = choiceCopy(c,c,a,TODAY);
+  expect(reason).toContain("Des essais spécialisés existent");
+  expect(reason).toContain("aucun score DXOMARK en photo n’est intégré pour ce modèle");
+  expect(reason).not.toMatch(/pas de mesure directe|manquons de tests/i);
+  c.model.reviews = {};
+  expect(choiceCopy(c,c,a,TODAY)).toContain("Aucun score DXOMARK en photo n’est intégré pour ce modèle.");
+  expect(choiceCopy(c,c,a,TODAY)).not.toContain("Des essais spécialisés");
+});
+it("n’attribue pas un manque d’essais vidéo à l’absence de score", () => {
+  const c = phone("x", 350);
+  c.model.reviews = {video:{verdict:"correct",count:2,sources:[
+    {source:"A",url:"https://a.example.test",level:"correct"},
+    {source:"B",url:"https://b.example.test",level:"correct"}
+  ]}};
+  const video: Answers = {...a, priorities:["video","photo"]};
+  expect(choiceCopy(c,c,video,TODAY)).toContain("Des essais spécialisés existent ; aucun score DXOMARK en vidéo");
+  c.model.specs.video_dxomark_jumeau = 155;
+  expect(choiceCopy(c,c,video,TODAY)).toContain("Le score DXOMARK en vidéo provient d’un modèle voisin");
+  expect(choiceCopy(c,c,video,TODAY)).not.toContain("aucun score");
+  c.model.measured.video_dxomark = 156;
+  expect(choiceCopy(c,c,video,TODAY)).toContain("DXOMARK lui attribue 156 points en vidéo sur ce modèle.");
+});
+it("préserve le zoom optique demandé et la mesure photo exacte", () => {
+  const c = phone("x", 350);
+  c.model.specs.optical_zoom = 3;
+  c.coverage = {photo:"fiche"};
+  expect(choiceCopy(c,c,{...a,preferZoom:true},TODAY)).toBe("Avec son téléobjectif 3×, tu peux cadrer un sujet de loin.");
+  const measured = phone("photo",350,150);
+  expect(choiceCopy(measured,measured,a,TODAY)).toBe("DXOMARK lui attribue 150 points en photo sur ce modèle.");
+});
+
 it("compare le zoom et la charge annoncés sans déduire une meilleure autonomie", () => {
   const base = phone("Pixel", 360, 163), c = phone("POCO", 320);
   base.model.specs = {optical_zoom:5,charge_w:37};
