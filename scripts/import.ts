@@ -1327,20 +1327,71 @@ export async function reportProblems(db: DatabaseSync, since: string) {
  * aucun flux marchand, aucune offre manuelle, aucune cote/annonce eBay.
  * Le catalogue connu est initialisé depuis les seules données versionnées avant les boutiques.
  */
+/** Identités des trois marques des boutiques : dernier inventaire versionné, pas le réseau.
+ * N'ajouter que des modèles déjà documentés en France, jamais un modèle ou une capacité
+ * inférés de l'offre du jour. Les capacités restent celles d'importSpecs/du registre vérifié.
+ */
+function importOfficialSnapshotModels(db: DatabaseSync) {
+  const run = startRun(db, "identités officielles (inventaire versionné)");
+  const proofs = readJson("catalog-proofs.json");
+  const acquired = readJson("preuves-acquises.json").models;
+  for (const product of ["iphone", "samsung-mobile", "pixel"]) {
+    const info = EOL_PRODUCTS[product];
+    if (isExcludedBrand(info.brand)) continue;
+    const snap = readSourceSnapshot<{ result: { releases: { label: string; releaseDate: string; isDiscontinued?: boolean }[]; links: { html: string } } }>(`endoflife-${product}`);
+    if (!snap || !Array.isArray(snap.data?.result?.releases)) throw new Error(`Inventaire versionné absent ou invalide : ${product}`);
+    for (const r of snap.data.result.releases) {
+      if (!r.releaseDate || r.releaseDate < "2023-01-01" || !r.label || excludedFromFrance(product, r.label)) continue;
+      const name = displayName(product, r.label);
+      const id = modelSlug(info.brandName, name);
+      const manual = proofs.models[id];
+      if (manual?.decision || proofs.rejected?.some((p: { id: string }) => p.id === id)) continue;
+      const france = manual?.france ?? acquired[id]?.france;
+      if (typeof france?.url !== "string" || !/^https:\/\//.test(france.url)) continue;
+      const { series, form } = seriesFor(product, name);
+      upsertModel(db, { brand: info.brand, brandName: info.brandName, name, series, form,
+        os: product === "iphone" ? "ios" : "android", release: r.releaseDate,
+        releaseSource: `endoflife.date (inventaire versionné du ${snap.releve_le})`,
+        frStatus: "a_verifier", discontinued: !!r.isDiscontinued }, run.stats);
+    }
+  }
+  // Les nouveaux modèles absents du dernier inventaire peuvent être admis par
+  // une preuve constructeur France versionnée, jamais par la boutique du jour.
+  for (const r of (readJson("capacites-pilote-officiel.json").identites ?? []) as { model_id: string; brand: string; name: string; release: string; source_url: string }[]) {
+    const product = Object.keys(EOL_PRODUCTS).find(p => ["iphone", "samsung-mobile", "pixel"].includes(p) && EOL_PRODUCTS[p].brand === r.brand);
+    if (!product || isExcludedBrand(r.brand) || !/^https:\/\//.test(r.source_url) || !r.release || r.release < "2023-01-01" || excludedFromFrance(product, r.name)) continue;
+    if (modelSlug(EOL_PRODUCTS[product].brandName, r.name) !== r.model_id || proofs.models[r.model_id]?.decision || proofs.rejected?.some((p: { id: string }) => p.id === r.model_id)) continue;
+    if (db.prepare("SELECT 1 FROM models WHERE id=?").get(r.model_id)) continue;
+    const { series, form } = seriesFor(product, r.name);
+    upsertModel(db, { brand: r.brand, brandName: EOL_PRODUCTS[product].brandName, name: r.name, series, form, os: product === "iphone" ? "ios" : "android", release: r.release, releaseSource: r.source_url, frStatus: "a_verifier", releaseLevel: "officiel" }, run.stats);
+  }
+  run.finish();
+}
+
 /** Baseline collector only; no merchant/network imports. */
 export function prepareOfficialCatalog(db: DatabaseSync) {
     importBrands(db);
+    importOfficialSnapshotModels(db);
     importEditorial(db);
     importFrInventory(db);
     importVerifiedAdditions(db);
     importSpecs(db);
     // Capacités explicites et versionnées. Pas d'ajout de modèle en déduisant le nom d'une offre.
-    const list = (readJson("capacites-verifiees.json").capacites ?? []) as { model_id: string; stockage_go: number[] }[];
+    const list = [...(readJson("capacites-verifiees.json").capacites ?? []), ...(readJson("capacites-pilote-officiel.json").capacites ?? [])] as { model_id: string; stockage_go: number[] }[];
     for (const c of list) {
       if (!db.prepare("SELECT 1 FROM models WHERE id=? AND is_test=0").get(c.model_id)) continue;
       if (db.prepare("SELECT 1 FROM configs WHERE model_id=? AND storage_gb>0").get(c.model_id)) continue;
       for (const gb of c.stockage_go.filter((gb) => Number.isInteger(gb) && gb > 0))
         db.prepare("INSERT INTO configs (id, model_id, storage_gb) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING").run(`${c.model_id}-${gb}`, c.model_id, gb);
+    }
+    // Les fiches Open Icecat déjà vérifiées par référence exacte (Europe) constituent
+    // un dernier secours indépendant pour les capacités absentes, pas une preuve de stock.
+    const variants = readJson("icecat-variantes.json").variants as { model_id: string; storage_gb: number; mpn: string; region: string }[];
+    const missing = new Set((db.prepare("SELECT id FROM models WHERE is_test=0 AND brand_id='samsung' AND NOT EXISTS (SELECT 1 FROM configs WHERE model_id=models.id AND storage_gb>0)").all() as { id: string }[]).map(r => r.id));
+    const put = db.prepare("INSERT INTO configs (id, model_id, storage_gb) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING");
+    for (const v of variants) {
+      if (!missing.has(v.model_id) || !/^(EUB|EEB)$/.test(v.region) || !/^SM-[A-Z0-9]+(?:EUB|EEB)$/.test(v.mpn) || !v.mpn.endsWith(v.region) || !Number.isInteger(v.storage_gb) || v.storage_gb <= 0) continue;
+      put.run(`${v.model_id}-${v.storage_gb}`, v.model_id, v.storage_gb);
     }
 }
 

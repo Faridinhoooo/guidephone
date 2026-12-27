@@ -237,7 +237,8 @@ describe("artefact local et manifeste de provenance (Git de fixture)",()=>{
     const root=fs.mkdtempSync(path.join(os.tmpdir(),"gp-artifact-test-"));temps.push(root);
     const repo=path.join(root,"repo"), temp=path.join(root,"runner");fs.mkdirSync(path.join(repo,"data/sources"),{recursive:true});fs.mkdirSync(temp);
     const { db, baseline }=setup();
-    const names=["releves-prix.json","sources-prix.json","price-history.json","shipping-policies.json","specs.json","editorial-models.json","fr-inventory.json","catalog-proofs.json","brands.json","brand-policy.json","capacites-verifiees.json"];
+    const names=["releves-prix.json","sources-prix.json","price-history.json","shipping-policies.json","specs.json","editorial-models.json","fr-inventory.json","catalog-proofs.json","brands.json","brand-policy.json","capacites-verifiees.json","preuves-acquises.json","capacites-pilote-officiel.json","icecat-variantes.json","releves-sources/endoflife-iphone.json","releves-sources/endoflife-samsung-mobile.json","releves-sources/endoflife-pixel.json"];
+    fs.mkdirSync(path.join(repo,"data/sources/releves-sources"));
     for(const n of names)fs.writeFileSync(path.join(repo,"data/sources",n),JSON.stringify(n==="sources-prix.json"?{sources}:n==="releves-prix.json"?{_about:"fixture",observations:[]}:{}));
     const git=(...args:string[])=>execFileSync("git",args,{cwd:repo,encoding:"utf8"}).trim();
     git("init","-q");git("add","data");git("-c","user.name=Fixture","-c","user.email=fixture@example.test","-c","commit.gpgsign=false","commit","-qm","fixture");
@@ -250,6 +251,10 @@ describe("artefact local et manifeste de provenance (Git de fixture)",()=>{
     expect(manifest.files["observations.json"].sha256).toBe(createHash("sha256").update(data).digest("hex"));
     expect(manifest.history.state).toBe("omitted");expect(JSON.parse(data.toString()).observations).toHaveLength(1);
     expect(git("status","--short")).toBe("");
+    const snapshot=path.join(repo,"data/sources/releves-sources/endoflife-iphone.json");
+    fs.writeFileSync(snapshot,"{\"tampered\":true}");
+    expect(()=>writeOfficialArtifact(repo,temp,"124","1",sha,db,baseline,start,end)).toThrow("fichier de référence");
+    fs.writeFileSync(snapshot,"{}");
     expect(()=>writeOfficialArtifact(repo,temp,"123","1",sha,db,baseline,start,end)).toThrow();
     fs.writeFileSync(path.join(repo,"data/sources/releves-prix.json"),"{}");
     expect(()=>writeOfficialArtifact(repo,temp,"124","1",sha,db,baseline,start,end)).toThrow("fichier de référence");
