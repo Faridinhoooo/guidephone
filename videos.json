@@ -2159,6 +2159,15 @@
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
+    ],
+    "realme-12-plus-5g": [
+      {
+        "id": "reDXOgqPQ6c",
+        "channel": "Cyberport",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Vidéo d'un revendeur ; lien produit commercial"
+      }
     ]
   }
 }
