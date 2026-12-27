@@ -2105,6 +2105,33 @@
         "checked": "2026-12-27",
         "commercial": "Liens d'achat ; affiliation non vérifiée"
       }
+    ],
+    "poco-m8": [
+      {
+        "id": "Nf38FBCsdSg",
+        "channel": "SmartphoneMan",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Article avec liens affiliés ; mentions vidéo non vérifiées"
+      }
+    ],
+    "samsung-galaxy-xcover7-pro": [
+      {
+        "id": "wpn_Gw13Yh0",
+        "channel": "TCS GmbH",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Chaîne professionnelle ; mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-a6-pro-5g": [
+      {
+        "id": "lPX0LAW4lGE",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
     ]
   }
 }
