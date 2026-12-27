@@ -603,6 +603,33 @@
         "commercial": "Voyage HONOR et téléphone prêté ; non sponsorisé déclaré ; liens affiliés"
       }
     ],
+    "motorola-edge-50": [
+      {
+        "id": "v1GTQqZ1WzM",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-edge-50-fusion": [
+      {
+        "id": "WwzoPjaU0IM",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "motorola-edge-50-neo": [
+      {
+        "id": "BpulTjv-FV8",
+        "channel": "iBordelais",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
     "motorola-edge-60": [
       {
         "id": "168LwZNUWNs",
@@ -1287,6 +1314,15 @@
         "commercial": "Liens affiliés possibles, commission déclarée"
       }
     ],
+    "samsung-galaxy-a26-5g": [
+      {
+        "id": "XgTMUdNOgdU",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés, vidéo non sponsorisée"
+      }
+    ],
     "samsung-galaxy-a27-5g": [
       {
         "id": "fB7BJYwzsMI",
@@ -1602,6 +1638,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "samsung-galaxy-z-flip7-fe": [
+      {
+        "id": "Yr_9yyrSsss",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés, vidéo non sponsorisée"
+      }
+    ],
     "samsung-galaxy-z-flip8": [
       {
         "id": "r60U24WvoDs",
@@ -1789,6 +1834,15 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Sponsor déclaré : Bitdefender ; liens affiliés déclarés"
+      }
+    ],
+    "xiaomi-17t": [
+      {
+        "id": "jduJX0JDhK4",
+        "channel": "Discoverdex",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Déplacement et prêt de Xiaomi, non sponsorisé, liens marchands"
       }
     ],
     "xiaomi-17t-pro": [
