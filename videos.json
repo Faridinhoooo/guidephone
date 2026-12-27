@@ -2348,6 +2348,51 @@
         "checked": "2026-12-27",
         "commercial": "Comparatif 4G/5G en polonais ; partenariat Play déclaré"
       }
+    ],
+    "oppo-a5-pro-5g": [
+      {
+        "id": "8qmpCylf1xY",
+        "channel": "Urban Tecno",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test en espagnol ; promotion rémunérée et liens affiliés déclarés"
+      }
+    ],
+    "honor-400-smart-5g": [
+      {
+        "id": "gIdgMoWiv3s",
+        "channel": "Monsieur GRrr",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Promotion rémunérée déclarée"
+      }
+    ],
+    "motorola-moto-g05": [
+      {
+        "id": "N4cHPr6DF4U",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test en anglais (Royaume-Uni) ; aucune mention commerciale repérée"
+      }
+    ],
+    "motorola-moto-g06-power": [
+      {
+        "id": "v1n1yOfhPdQ",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test en anglais, version Royaume-Uni 64 Go ; aucune mention commerciale repérée"
+      }
+    ],
+    "redmi-17": [
+      {
+        "id": "0r60DSnv7kM",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
     ]
   }
 }
