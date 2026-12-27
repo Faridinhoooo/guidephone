@@ -2393,6 +2393,24 @@
         "checked": "2026-12-27",
         "commercial": "Liens affiliés déclarés"
       }
+    ],
+    "redmi-a7-pro": [
+      {
+        "id": "A4v8olOBqI8",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "realme-note-50": [
+      {
+        "id": "pZEwbHMS_-o",
+        "channel": "OffTech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test en polonais, variante 3 Go/64 Go ; appareil fourni et conservé, aucune obligation envers la marque déclarée"
+      }
     ]
   }
 }
