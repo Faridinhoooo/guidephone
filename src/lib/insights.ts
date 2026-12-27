@@ -10,6 +10,7 @@ import { segmentOf } from "./chips";
 import { untilPhrase, type Deadline } from "./support";
 import type { CatalogCardPrice } from "./catalog-price";
 import type { PressReviews } from "./reviews";
+import { positioning } from "./duelContext";
 
 const num = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const dec = (v: number) => String(v).replace(".", ",");
@@ -145,6 +146,9 @@ export interface AltCandidate {
   name: string;
   os: "ios" | "android" | null;
   form_factor: string | null;
+  release_date: string | null;
+  /** Gamme de lancement, distincte de la puissance actuelle (avis relu ou famille). */
+  launchTier?: number;
   /** Prix le plus bas relevé (neuf, sinon reconditionné), null si aucun. */
   price: number | null;
   priceOffer?: CatalogCardPrice;
@@ -153,6 +157,7 @@ export interface AltCandidate {
 
 export interface Alternative {
   kind: "moins_cher" | "mieux" | "compact";
+  basis: "price" | "peer";
   title: string;
   model: AltCandidate;
   reason: string;
@@ -162,51 +167,77 @@ const priceOf = (m: AltCandidate) => m.price;
 const chip = (m: AltCandidate) => num(m.specs.chip_score);
 const eur = (n: number) => `${Math.round(n)} €`;
 
+/** Deux prix connus, de même état : un prix reconditionné ne doit pas servir de rabais sur du neuf.
+ * Les frais inconnus restent signalés comme tels, sans assimilation à un total garanti. */
+const comparablePrices = (a: AltCandidate, b: AltCandidate) =>
+  a.price !== null && b.price !== null &&
+  (!a.priceOffer || !b.priceOffer || a.priceOffer.condition === b.priceOffer.condition);
+const priceQualifier = (a: AltCandidate, b: AltCandidate) =>
+  a.priceOffer && b.priceOffer && (a.priceOffer.kind !== "total" || b.priceOffer.kind !== "total")
+    ? " sur les montants relevés (frais à vérifier)" : " au plus bas relevé";
+const knownFormat = (m: AltCandidate) => ["classique", "pliable", "clapet", "durci"].includes(m.form_factor ?? "");
+const position = (m: AltCandidate) => positioning(m.id, m.release_date, m.launchTier);
+
 /**
- * Trois alternatives au plus, chacune justifiée par des données publiées pour les deux modèles :
- *  - « Moins cher, presque aussi puissant » : au moins 15 % moins cher, indice de puce à 10 points près ou mieux ;
- *  - « Un cran au-dessus » : au plus 35 % plus cher, indice de puce supérieur d'au moins 8 points ;
- *  - « Plus compact » : écran plus petit d'au moins 0,3″, puce à 10 points près, au plus 20 % plus cher.
- * Même système (iOS / Android), mêmes formats (un pliant n'est proposé que face à un pliant).
+ * Trois alternatives au plus, chacune justifiée par des données connues pour les deux modèles.
+ * Les seuils de prix restent les mêmes dans un état comparable : -15 %, +35 %, +20 %.
+ * Sans prix de référence, une seule suggestion de format : même gamme de lancement,
+ * année de sortie à un an près et indice de puce à dix points près, jamais de prix imputé.
+ * Un livre pliant, un clapet, un classique ou un durci ne sont pas interchangeables.
  */
 export function alternatives(target: AltCandidate, pool: AltCandidate[]): Alternative[] {
   const p = priceOf(target), c = chip(target), inch = num(target.specs.screen_in);
-  const foldable = (m: AltCandidate) => /pliant|fold|flip/i.test(m.form_factor ?? "");
-  const same = pool.filter((m) => m.id !== target.id && m.os === target.os && foldable(m) === foldable(target) && chip(m) !== null);
+  if (!target.os || !knownFormat(target) || c === null) return [];
+  const same = pool.filter((m) => m.id !== target.id && m.os === target.os &&
+    m.form_factor === target.form_factor && chip(m) !== null);
   const out: Alternative[] = [];
   const used = new Set<string>();
-  if (p !== null && c !== null) {
+  if (p !== null) {
     const cheaper = same
-      .filter((m) => priceOf(m) !== null && priceOf(m)! <= p * 0.85 && chip(m)! >= c - 10)
-      .sort((a, b) => chip(b)! - chip(a)! || priceOf(a)! - priceOf(b)!)[0];
+      .filter((m) => comparablePrices(target, m) && priceOf(m)! <= p * 0.85 && chip(m)! >= c - 10)
+      .sort((a, b) => chip(b)! - chip(a)! || priceOf(a)! - priceOf(b)! || a.id.localeCompare(b.id))[0];
     if (cheaper) {
       used.add(cheaper.id);
       const gap = chip(cheaper)! - c;
       out.push({
-        kind: "moins_cher", title: "Moins cher, presque aussi puissant", model: cheaper,
-        reason: `${eur(p - priceOf(cheaper)!)} de moins au plus bas relevé, puce ${gap > 0 ? "plus puissante" : gap === 0 ? "aussi puissante" : "de niveau proche"}.`,
+        kind: "moins_cher", basis: "price", title: gap > 10 ? "Moins cher et plus puissant" : "Moins cher, presque aussi puissant", model: cheaper,
+        reason: `${eur(p - priceOf(cheaper)!)} de moins${priceQualifier(target, cheaper)}, puce ${gap > 0 ? "plus puissante" : gap === 0 ? "aussi puissante" : "de niveau proche"}.`,
       });
     }
     const better = same
-      .filter((m) => !used.has(m.id) && priceOf(m) !== null && priceOf(m)! > p && priceOf(m)! <= p * 1.35 && chip(m)! >= c + 8)
-      .sort((a, b) => chip(b)! - chip(a)! || priceOf(a)! - priceOf(b)!)[0];
+      .filter((m) => !used.has(m.id) && comparablePrices(target, m) && priceOf(m)! > p && priceOf(m)! <= p * 1.35 && chip(m)! >= c + 8)
+      .sort((a, b) => chip(b)! - chip(a)! || priceOf(a)! - priceOf(b)! || a.id.localeCompare(b.id))[0];
     if (better) {
       used.add(better.id);
       out.push({
-        kind: "mieux", title: "Un cran au-dessus", model: better,
-        reason: `Pour ${eur(priceOf(better)! - p)} de plus au plus bas relevé, une puce nettement plus puissante.`,
+        kind: "mieux", basis: "price", title: "Un cran au-dessus", model: better,
+        reason: `Pour ${eur(priceOf(better)! - p)} de plus${priceQualifier(target, better)}, une puce nettement plus puissante.`,
       });
     }
   }
-  if (inch !== null && c !== null) {
+  if (inch !== null) {
+    const t = position(target);
     const compact = same
-      .filter((m) => !used.has(m.id) && num(m.specs.screen_in) !== null && num(m.specs.screen_in)! <= inch - 0.3 && chip(m)! >= c - 10
-        && (p === null || (priceOf(m) !== null && priceOf(m)! <= p * 1.2)))
-      .sort((a, b) => Math.abs((priceOf(a) ?? 0) - (p ?? 0)) - Math.abs((priceOf(b) ?? 0) - (p ?? 0)) || chip(b)! - chip(a)!)[0];
+      .filter((m) => {
+        if (used.has(m.id) || num(m.specs.screen_in) === null || Math.round((inch - num(m.specs.screen_in)!) * 100) < 30 ||
+          Math.abs(chip(m)! - c) > 10) return false;
+        if (p !== null) return comparablePrices(target, m) && priceOf(m)! <= p * 1.2;
+        const q = position(m);
+        return t.year !== null && q.year !== null && t.tier !== undefined && q.tier === t.tier && Math.abs(t.year - q.year) <= 1;
+      })
+      .sort((a, b) => {
+        if (p !== null) return Math.abs(priceOf(a)! - p) - Math.abs(priceOf(b)! - p) ||
+          Math.abs(chip(a)! - c) - Math.abs(chip(b)! - c) || a.id.localeCompare(b.id);
+        // Sans prix, ni bonus de gratuité, ni préférence pour un modèle coûteux.
+        return Math.abs(position(a).year! - t.year!) - Math.abs(position(b).year! - t.year!) ||
+          Math.abs(chip(a)! - c) - Math.abs(chip(b)! - c) || a.id.localeCompare(b.id);
+      })[0];
     if (compact)
       out.push({
-        kind: "compact", title: "Le même esprit, en plus petit", model: compact,
-        reason: `Écran de ${dec(num(compact.specs.screen_in)!)}″ au lieu de ${dec(inch)}″, puce de niveau proche${priceOf(compact) !== null && p !== null ? `, ${priceOf(compact)! <= p ? `${eur(p - priceOf(compact)!)} de moins` : `${eur(priceOf(compact)! - p)} de plus`}` : ""}.`,
+        kind: "compact", basis: p === null ? "peer" : "price", title: "Un modèle comparable, en plus petit", model: compact,
+        reason: `Écran de ${dec(num(compact.specs.screen_in)!)}″ au lieu de ${dec(inch)}″, puce de niveau proche${p === null
+          ? `, même gamme de lancement (${position(compact).year}).`
+          : `, ${priceOf(compact)! === p ? "même montant" : priceOf(compact)! < p ? `${eur(p - priceOf(compact)!)} de moins` : `${eur(priceOf(compact)! - p)} de plus`}${priceQualifier(target, compact)}.`}`,
       });
   }
   return out;

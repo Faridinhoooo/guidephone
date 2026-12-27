@@ -82,7 +82,7 @@ export function Alternatives({ id, items, thumbs }: { id: string; items: Alterna
   return (
     <section aria-labelledby="alternatives" className="mt-12">
       <h2 id="alternatives" className="display text-2xl sm:text-3xl">Et si tu regardais aussi…</h2>
-      <p className="text-sm text-muted mt-1">Comparaisons sur le plus bas prix relevé et le niveau de la puce, même système d&apos;exploitation.</p>
+      <p className="text-sm text-muted mt-1">{items.every(a => a.basis === "peer") ? "Modèles de gamme et d’année de sortie proches, sans comparaison de prix." : "Comparaisons sur les montants relevés et le niveau de la puce, à état comparable."}</p>
       <ul className="grid gap-4 mt-4 md:grid-cols-3">
         {items.map((a) => {
           const t = thumbs.get(a.model.id);

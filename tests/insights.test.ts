@@ -52,8 +52,8 @@ describe("verdict", () => {
   });
 });
 
-const phone = (id: string, price: number | null, chip: number, screen = 6.5, os: "ios" | "android" = "android", form = "classique"): AltCandidate =>
-  ({ id, name: id, os, form_factor: form, price, specs: { chip_score: chip, screen_in: screen } });
+const phone = (id: string, price: number | null, chip: number, screen = 6.5, os: "ios" | "android" = "android", form = "classique", release_date: string | null = "2024-02-25"): AltCandidate =>
+  ({ id, name: id, os, form_factor: form, release_date, price, specs: { chip_score: chip, screen_in: screen } });
 
 describe("alternatives", () => {
   const target = phone("cible", 600, 70);
@@ -66,12 +66,62 @@ describe("alternatives", () => {
   it("ne mélange ni les systèmes ni les pliants", () => {
     expect(alternatives(target, [target, phone("ios", 400, 90, 6.1, "ios"), phone("fold", 500, 80, 6.2, "android", "pliant")])).toEqual([]);
   });
-  it("sans prix, seulement l'alternative compacte, sans comparaison de prix", () => {
+  it("sans prix, aucun modèle de gamme ou d’année inconnues", () => {
     const t = phone("cible", null, 70);
-    const out = alternatives(t, [t, phone("eco", 300, 66), phone("mini", 300, 66, 6.0)]);
-    expect(out.map((a) => [a.kind, a.model.id])).toEqual([["compact", "mini"]]);
-    expect(out[0].reason).toBe("Écran de 6″ au lieu de 6,5″, puce de niveau proche.");
+    expect(alternatives(t, [t, phone("eco", 300, 66), phone("mini", 300, 66, 6.0)])).toEqual([]);
+    const h = phone("honor-magic6-pro", null, 78, 6.8);
+    expect(alternatives(h, [phone("xiaomi-14", null, 78, 6.36, "android", "classique", null)])).toEqual([]);
+    expect(alternatives({...h, release_date: null}, [phone("xiaomi-14", null, 78, 6.36)])).toEqual([]);
+    expect(alternatives({...h, form_factor: null}, [phone("xiaomi-14", null, 78, 6.36)])).toEqual([]);
+    expect(alternatives({...h, os: null}, [phone("xiaomi-14", null, 78, 6.36)])).toEqual([]);
   });
+  it("Magic6 Pro 2024 sans prix : Xiaomi18 Pro 2026 exclu, Xiaomi14/S24 proches possibles", () => {
+    const h = phone("honor-magic6-pro", null, 78, 6.8);
+    const x18 = phone("xiaomi-18-pro", 999, 99, 6.3, "android", "classique", "2026-10-01");
+    const yearsOnly = phone("xiaomi-18-pro", null, 79, 6.3, "android", "classique", "2026-10-01");
+    const x14 = phone("xiaomi-14", 500, 78, 6.36);
+    const s24 = phone("samsung-galaxy-s24", null, 77, 6.2);
+    const mid = phone("samsung-galaxy-a55", 400, 77, 6.4);
+    expect(alternatives(h, [x18, yearsOnly, mid])).toEqual([]);
+    expect(alternatives(h, [s24,mid,x18,x14]).map(a => [a.kind,a.model.id,a.basis])).toEqual([["compact","xiaomi-14","peer"]]);
+    expect(alternatives(h, [x18, x14])[0].reason).toBe("Écran de 6,36″ au lieu de 6,8″, puce de niveau proche, même gamme de lancement (2024).");
+    expect(alternatives(h,[s24])[0].model.id).toBe("samsung-galaxy-s24");
+    expect(alternatives(h,[{...x14,price:null}])[0].model.id).toBe("xiaomi-14");
+    expect(alternatives(h,[{...x14,launchTier:1}])).toEqual([]);
+    expect(alternatives(h,[{...x14,release_date:"2025-03-01"}])).toHaveLength(1);
+    expect(alternatives(h,[{...x14,release_date:"2023-12-01"}])).toHaveLength(1);
+    expect(duelPairs([h,yearsOnly])).toEqual([]);
+    expect(duelPairs([h,x14])).toEqual([["honor-magic6-pro","xiaomi-14"]]);
+    // La suppression d'un lien automatique ne retire pas une adresse de duel existante.
+    expect(parseDuel(duelSlug(h.id,x18.id))).toEqual([h.id,x18.id]);
+  });
+  it("indice de puce de niveau proche : écart absolu de dix points, même quand les prix sont connus", () => {
+    const t = phone("cible", 600, 70, 6.8);
+    const tooHigh = phone("mini-forte", 650, 81, 6.4);
+    const tooLow = phone("mini-faible", 650, 59, 6.4);
+    const edge = phone("mini-proche", 600, 80, 6.5);
+    expect(alternatives(t,[tooHigh,tooLow]).some(a=>a.kind==="compact")).toBe(false);
+    expect(alternatives(t,[edge]).find(a=>a.kind==="compact")?.reason).toContain("même montant");
+    const unknownPrice = phone("honor-magic6-pro", null,70,6.8);
+    expect(alternatives(unknownPrice,[phone("xiaomi-14", 600,81,6.4)])).toEqual([]);
+  });
+  it("clapet, pliable livre et classique restent séparés, même avec des prix connus", () => {
+    const t = phone("samsung-galaxy-z-flip6",600,70,6.8,"android","clapet");
+    const fold = phone("samsung-galaxy-z-fold6",400,80,6.1,"android","pliable");
+    const classic = phone("xiaomi-14",400,80,6.1);
+    const flip = phone("samsung-galaxy-z-flip5",400,70,6.5,"android","clapet");
+    expect(alternatives(t,[fold,classic,flip]).map(a=>a.model.id)).toEqual([flip.id]);
+    expect(alternatives({...t,price:null},[fold,classic,flip]).map(a=>a.model.id)).toEqual([flip.id]);
+    expect(alternatives(target,[fold,flip])).toEqual([]);
+  });
+  it("une économie ne compare pas le neuf au reconditionné, et les frais inconnus restent signalés", () => {
+    const t:AltCandidate={...target,priceOffer:{amount:600,kind:"total",condition:"neuf"}};
+    const reco:AltCandidate={...phone("reco",400,70),priceOffer:{amount:400,kind:"total",condition:"reconditionne"}};
+    const neuf:AltCandidate={...phone("neuf",480,70),priceOffer:{amount:480,kind:"hors_frais",condition:"neuf"}};
+    expect(alternatives(t,[reco])).toEqual([]);
+    expect(alternatives(t,[reco,neuf])[0].reason).toBe("120 € de moins sur les montants relevés (frais à vérifier), puce aussi puissante.");
+  });
+
 });
 
 describe("duels", () => {
