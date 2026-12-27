@@ -2078,6 +2078,33 @@
         "checked": "2026-12-27",
         "commercial": "Lien marchand ; commission non vérifiée"
       }
+    ],
+    "motorola-edge-60-fusion": [
+      {
+        "id": "ait4dNPyd_Q",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens marchands ; commission non vérifiée"
+      }
+    ],
+    "motorola-moto-g56-5g": [
+      {
+        "id": "8jHmbBGS_As",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-15-5g": [
+      {
+        "id": "BFipkH3JhQc",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'achat ; affiliation non vérifiée"
+      }
     ]
   }
 }
