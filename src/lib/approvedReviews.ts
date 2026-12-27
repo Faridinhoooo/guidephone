@@ -3725,6 +3725,41 @@ const reviews = new Map<string, Review>([
     }
   ],
   [
+    "honor-magic6-pro",
+    {
+      "summary": "Un ancien haut de gamme de 2024 encore très convaincant pour la photo, notamment les portraits, et pour son autonomie à neuf. Son format large et son poids sont les principaux compromis.",
+      "sections": [
+        {
+          "label": "Photo",
+          "text": "L’objectif principal à ouverture variable capture bien les visages et les scènes à fort contraste. Le téléobjectif 2,5x donne du recul en portrait et permet des recadrages plus poussés. Les couleurs peuvent être appuyées ; l’ultra grand-angle de nuit perd en détail et les portraits très sombres en mouvement restent difficiles."
+        },
+        {
+          "label": "Capture vidéo",
+          "text": "L’arrière filme en 4K à 60 i/s. Les Numériques apprécie la stabilité et les détails ; DXOMARK observe des écarts de netteté en marchant. Frandroid relève un son moins agréable sur sa séquence extérieure. La façade filme en 4K à 30 i/s."
+        },
+        {
+          "label": "Autonomie",
+          "text": "À neuf, les essais de 2024 mesurent 14 h 52 chez Frandroid et 21 h 32 chez Les Numériques selon leurs protocoles respectifs ; ce ne sont pas des durées d’écran comparables. Frandroid a aussi observé deux jours en usage actif. Charge complète en 49 min dans l’essai Les Numériques."
+        }
+      ],
+      "advice": "Un bon choix pour les photos de famille, le portrait et une batterie généreuse. En reconditionné, vérifie la capacité réelle de la batterie, l’état des optiques et la disponibilité des correctifs ; aucun prix n’est garanti.",
+      "sources": [
+        {
+          "name": "Frandroid",
+          "url": "https://www.frandroid.com/marques/honor/1944178_test-honor-magic-6-pro"
+        },
+        {
+          "name": "Les Numériques",
+          "url": "https://www.lesnumeriques.com/telephone-portable/honor-magic-6-pro-p74408/test.html"
+        },
+        {
+          "name": "DXOMARK",
+          "url": "https://www.dxomark.com/honor-magic6-pro-camera-test/"
+        }
+      ]
+    }
+  ],
+  [
     "honor-magic7-pro",
     {
       "summary": "Un haut de gamme de 2025 qui reste convaincant pour la photo, les portraits et un écran de qualité. Son autonomie française est moins impressionnante que celle de son prédécesseur.",

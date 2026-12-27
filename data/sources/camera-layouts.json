@@ -346,6 +346,16 @@
       "lenses": 3
     },
     {
+      "match": "^honor-magic6-pro$",
+      "island": "circle",
+      "position": "tc",
+      "arrange": "triangle",
+      "front": "pill",
+      "verified": "https://www.honor.com/fr/phones/honor-magic6-pro/",
+      "lenses": 3,
+      "rings": 3
+    },
+    {
       "match": "^honor-magic\\d",
       "island": "circle",
       "position": "tc",

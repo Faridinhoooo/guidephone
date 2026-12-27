@@ -249,7 +249,9 @@ models("honor","400-pro 600-smart-5g x5c-plus",{...tripleFlash,plate:[5,6,49,50]
 models("honor","600-lite",{...pairFlash,plate:[5,6,50,51],rounding:11});
 models("honor","magic5-lite x9b",{plate:[10,8,80,80],rounding:40,graphite:true,innerRing:true,
   optics:[[19,48,6.8],[81,48,6.8],[50,79,6.8]],flash:[50,17,3.8]});
-models("honor","magic5-pro magic6-pro",{plate:[10,8,80,80],rounding:40,optics:[[32,55,11],[68,55,11],[50,29,11]],flash:[50,68,4]});
+models("honor","magic5-pro",{plate:[10,8,80,80],rounding:40,optics:[[32,55,11],[68,55,11],[50,29,11]],flash:[50,68,4]});
+// Magic6 Pro : îlot en coussin, pilule avant définie dans camera-layouts.
+models("honor","magic6-pro",{plate:[13,14,74,73],rounding:27,optics:[[37,62,10],[63,62,10],[50,38,12]],flash:[30,37,3.8],laser:[70,38,3.8]});
 models("honor","magic6-lite x9c",details["honor-magic7-lite"]!);
 models("honor","magic-v3",details["honor-magic-v5"]!);
 models("honor","magic-v2 magic-v2-rsr-porsche-design",{plate:[6,5,28,69],rounding:8,optics:column,flash:[41,18,3]});

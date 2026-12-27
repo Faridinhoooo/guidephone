@@ -2,6 +2,46 @@
   "_about": "Corrections vérifiées sur la page officielle française, appliquées après toutes les sources par scripts/corrections.ts, en comparaison stricte (seulement si la base contient exactement ancienne_valeur ; null = champ vide). nouvelle_valeur null = inconnue vérifiée : le champ reste vide, toute valeur non officielle qui le remplirait est retirée. Les corrections des relevés mi.com sont dans xiaomi-archive-corrections.json. Résolution des contradictions du 04-12-2026 : export/consolidation-2026-12-04/14-decisions-contradictions.json.",
   "corrections": [
     {
+      "model_id": "honor-magic6-pro",
+      "key": "cameras",
+      "ancienne_valeur": "50 Mpx principal, 50 Mpx principal, 180 Mpx téléobjectif",
+      "nouvelle_valeur": "50 Mpx principal, 50 Mpx ultra grand-angle, 180 Mpx téléobjectif",
+      "citation": "HONOR France distingue trois optiques : principal 50 MP, ultra grand-angle 50 MP et téléobjectif périscope 180 MP.",
+      "source_url": "https://www.honor.com/fr/phones/honor-magic6-pro/spec/",
+      "relu_le": "2026-12-27",
+      "motif": "Fiche France BVL-N49 ; correction limitée au modèle exact."
+    },
+    {
+      "model_id": "honor-magic6-pro",
+      "key": "charge_w",
+      "ancienne_valeur": 100,
+      "nouvelle_valeur": 80,
+      "citation": "Le téléphone accepte 20 V / 4 A, soit 80 W ; 100 W désigne la puissance nominale du chargeur.",
+      "source_url": "https://www.honor.com/fr/phones/honor-magic6-pro/spec/",
+      "relu_le": "2026-12-27",
+      "motif": "Fiche France BVL-N49 ; correction limitée au modèle exact."
+    },
+    {
+      "model_id": "honor-magic6-pro",
+      "key": "video",
+      "ancienne_valeur": "3840 × 2160 pixels",
+      "nouvelle_valeur": "4K à 60 i/s",
+      "citation": "Le fabricant précise 4K à 60 i/s pour les caméras arrière.",
+      "source_url": "https://www.honor.com/fr/phones/honor-magic6-pro/spec/",
+      "relu_le": "2026-12-27",
+      "motif": "Fiche France BVL-N49 ; correction limitée au modèle exact."
+    },
+    {
+      "model_id": "honor-magic6-pro",
+      "key": "refresh_hz",
+      "ancienne_valeur": null,
+      "nouvelle_valeur": 120,
+      "citation": "Dalle LTPO 1–120 Hz officielle.",
+      "source_url": "https://www.honor.com/fr/shop/smartphone/magic6pro/",
+      "relu_le": "2026-12-27",
+      "motif": "Fiche France BVL-N49 ; correction limitée au modèle exact."
+    },
+    {
       "model_id": "asus-rog-phone-8",
       "key": "cameras",
       "ancienne_valeur": "50 Mpx principal, 13 Mpx ultra grand-angle, 32 Mpx téléobjectif, 5 Mpx macro",

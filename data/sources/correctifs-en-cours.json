@@ -175,6 +175,22 @@
     },
     {
       "fabricant": "HONOR",
+      "date": "2026-12-27",
+      "url": "https://www.honor.com/fr/support/bulletin/",
+      "relu_le": "2026-12-27",
+      "groupes": [
+        {
+          "libelle": "listé par HONOR France parmi les modèles à correctifs trimestriels",
+          "court": "Correctifs trimestriels (HONOR France)",
+          "rubrique": "Modèles bénéficiant de mises à jour de sécurité trimestrielles",
+          "modeles": [
+            "honor-magic6-pro"
+          ]
+        }
+      ]
+    },
+    {
+      "fabricant": "HONOR",
       "date": "2026-12-20",
       "url": "https://www.honor.com/de/support/bulletin/",
       "groupes": [
