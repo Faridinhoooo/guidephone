@@ -2,6 +2,13 @@
   "_about": "Dates ou périodes de lancement françaises ou européennes. « officiel » : communiqué ou page du fabricant (citation + adresse). « corrobore » : au moins deux sources fiables indépendantes et concordantes, portée française ou européenne. Précision au mois ou à l'année quand la source ne donne pas le jour de mise en vente : jamais de jour inventé. Remplace une date communautaire, jamais une date officielle. Retirer une entrée rend la date précédente à la prochaine reconstruction.",
   "checked_at": "2026-12-03",
   "models": {
+    "honor-magic6-pro": {
+      "date": "2024-02-25",
+      "scope": "fr",
+      "level": "officiel",
+      "quote": "HONOR France situe le lancement français au 25 février 2024.",
+      "url": "https://www.honor.com/fr/shop/buying-guide/introducing-honor-magic6-pro/"
+    },
     "samsung-galaxy-a17-5g": {
       "date": "2025-08",
       "scope": "fr",
