@@ -2258,6 +2258,33 @@
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
+    ],
+    "redmi-a5": [
+      {
+        "id": "gXODBChFCsE",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g06": [
+      {
+        "id": "C4gDd9u81Ac",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a07": [
+      {
+        "id": "OBtNsaa3OEk",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
     ]
   }
 }
