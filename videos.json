@@ -873,6 +873,114 @@
         "commercial": "Non sponsorisée par le constructeur déclarée"
       }
     ],
+    "oppo-reno13-f": [
+      {
+        "id": "Q59Uwq3tdYI",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens boutiques ; mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-reno13-fs-5g": [
+      {
+        "id": "OX1-waJsro0",
+        "channel": "vidatactil",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-reno13-pro": [
+      {
+        "id": "0c7ypRjNc6g",
+        "channel": "SmartWorld",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés Amazon déclarés"
+      }
+    ],
+    "oppo-reno14": [
+      {
+        "id": "CHxkSCtuyQE",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens OPPO et eMAG ; mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-reno14-f": [
+      {
+        "id": "WrO1YP8gX_4",
+        "channel": "Volkan Manav",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Partenariat publicitaire et prêt OPPO déclarés"
+      }
+    ],
+    "oppo-reno14-fs-5g": [
+      {
+        "id": "fy53b4rVDWw",
+        "channel": "Tecnoandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien Amazon ; mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-reno15": [
+      {
+        "id": "xLiH5GuSMr4",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
+      }
+    ],
+    "oppo-reno15-f": [
+      {
+        "id": "CgoP3fIcAkk",
+        "channel": "Mobile Phone Island",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés Amazon déclarés"
+      }
+    ],
+    "oppo-reno15-fs": [
+      {
+        "id": "fo0nU6ltZi8",
+        "channel": "Tecnoandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien Amazon ; mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-reno15-pro": [
+      {
+        "id": "YNBc9pf6UO8",
+        "channel": "Huramobil [Petr Hudec]",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens payants et affiliés déclarés ; boutique du créateur"
+      }
+    ],
+    "oppo-reno16-fs": [
+      {
+        "id": "XW49MeeqdWY",
+        "channel": "TELEFONINO.NET",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "oppo-reno16-pro": [
+      {
+        "id": "AnDdzB0mOCk",
+        "channel": "GualdoLab",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Partenariat Shale Deals et commission déclarés"
+      }
+    ],
     "poco-f7": [
       {
         "id": "JQbvBEq8Nj0",
