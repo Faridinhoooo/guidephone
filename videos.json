@@ -2339,6 +2339,15 @@
         "checked": "2026-12-27",
         "commercial": "Liens affiliés déclarés"
       }
+    ],
+    "redmi-note-17": [
+      {
+        "id": "i6In721SSK0",
+        "channel": "Mobileo PL",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Comparatif 4G/5G en polonais ; partenariat Play déclaré"
+      }
     ]
   }
 }
