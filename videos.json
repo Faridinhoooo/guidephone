@@ -2033,6 +2033,33 @@
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
+    ],
+    "oppo-reno13": [
+      {
+        "id": "0WyDOu9VIM4",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; affiliation non vérifiée"
+      }
+    ],
+    "realme-12-pro-plus-5g": [
+      {
+        "id": "Y6asRb20jDc",
+        "channel": "Eric V",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien Amazon ; affiliation non vérifiée"
+      }
+    ],
+    "motorola-moto-g87": [
+      {
+        "id": "OKPlXBK_118",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
     ]
   }
 }
