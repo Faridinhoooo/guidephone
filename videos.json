@@ -2204,6 +2204,33 @@
         "checked": "2026-12-27",
         "commercial": "Liens marchands ; commission non vérifiée"
       }
+    ],
+    "motorola-moto-g86-power-5g": [
+      {
+        "id": "AK2piBpBgrk",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand eMAG ; commission non vérifiée"
+      }
+    ],
+    "realme-14-5g": [
+      {
+        "id": "aidL4K_aqIw",
+        "channel": "HDblog",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Appareil fourni par la marque ; mentions vidéo non vérifiées"
+      }
+    ],
+    "samsung-galaxy-xcover7": [
+      {
+        "id": "GupEPjXwUqc",
+        "channel": "SmartWorld",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Affiliation déclarée sur le site ; mentions vidéo non vérifiées"
+      }
     ]
   }
 }
