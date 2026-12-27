@@ -603,6 +603,24 @@
         "commercial": "Voyage HONOR et téléphone prêté ; non sponsorisé déclaré ; liens affiliés"
       }
     ],
+    "motorola-edge-60": [
+      {
+        "id": "168LwZNUWNs",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
+      }
+    ],
+    "motorola-edge-60-neo": [
+      {
+        "id": "i-Djbd3Yy24",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens utiles ; mentions commerciales non vérifiées"
+      }
+    ],
     "motorola-edge-60-pro": [
       {
         "id": "CnM7g3IHddY",
@@ -936,6 +954,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "poco-x8": [
+      {
+        "id": "49ldqLZ8cho",
+        "channel": "Fenix 🐦‍🔥",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien d'achat ; mentions commerciales non vérifiées"
+      }
+    ],
     "poco-x8-pro": [
       {
         "id": "BNliiAoH_D0",
@@ -952,6 +979,15 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "poco-x8s": [
+      {
+        "id": "1g8FW9ka1tI",
+        "channel": "Andro-news.com",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Promotion boutique propre et concours mentionnés"
       }
     ],
     "realme-14-pro-5g": [
@@ -1008,6 +1044,15 @@
         "commercial": "Liens affiliés déclarés"
       }
     ],
+    "realme-gt-7t": [
+      {
+        "id": "GVkSit56mVI",
+        "channel": "Kapsologicznie (Kacper Żarski)",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Prêt agence déclaré ; aucun sponsor déclaré"
+      }
+    ],
     "realme-gt-8-pro": [
       {
         "id": "8tlbW8k_7ww",
@@ -1042,6 +1087,51 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Commission Amazon déclarée"
+      }
+    ],
+    "redmi-note-15": [
+      {
+        "id": "4lFAc3dBBwk",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "redmi-note-15-5g": [
+      {
+        "id": "V9moNwgz4-M",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée par le constructeur déclarée"
+      }
+    ],
+    "redmi-note-15-pro": [
+      {
+        "id": "LMaYjX6dlhc",
+        "channel": "YanNick TECH",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-note-15-pro-5g": [
+      {
+        "id": "j3Ak1TQLFEg",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
+      }
+    ],
+    "redmi-note-15-pro-plus-5g": [
+      {
+        "id": "5czChGVIPeE",
+        "channel": "Bart Check",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
       }
     ],
     "redmi-note-17-5g": [
@@ -1483,6 +1573,24 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "sony-xperia-10-vii": [
+      {
+        "id": "9DfbDbU9Ul0",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
+      }
+    ],
+    "sony-xperia-10-viii": [
+      {
+        "id": "oULnsOPfnFI",
+        "channel": "TechEdit",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Sponsor déclaré : UGREEN NAS"
       }
     ],
     "xiaomi-14": [
