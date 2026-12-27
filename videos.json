@@ -2330,6 +2330,15 @@
         "checked": "2026-12-27",
         "commercial": "Lien d’achat ; commission non vérifiée"
       }
+    ],
+    "motorola-moto-g67": [
+      {
+        "id": "hjNCBqlamNA",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
     ]
   }
 }
