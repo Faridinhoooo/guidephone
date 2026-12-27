@@ -2195,6 +2195,15 @@
         "checked": "2026-12-27",
         "commercial": "Liens d'affiliation ; commission déclarée"
       }
+    ],
+    "motorola-moto-g86-5g": [
+      {
+        "id": "NhphNbU5at4",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens marchands ; commission non vérifiée"
+      }
     ]
   }
 }
