@@ -2231,6 +2231,33 @@
         "checked": "2026-12-27",
         "commercial": "Affiliation déclarée sur le site ; mentions vidéo non vérifiées"
       }
+    ],
+    "motorola-moto-g15": [
+      {
+        "id": "F4iWYvku7M0",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Produit tagué ; mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-15": [
+      {
+        "id": "Ce7kH3UIAao",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-15c": [
+      {
+        "id": "ysAvWbxCXX0",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
     ]
   }
 }
