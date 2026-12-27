@@ -1,3 +1,4 @@
+import { HONOR_MAGIC9_ANNOUNCED_ID } from "@/components/AnnouncedPhone";
 // Duel « X vs Y » : une page indexable par paire de modèles (adresse canonique dans l'ordre alphabétique),
 // avec un résumé factuel en tête puis le tableau du comparateur.
 import type { Metadata } from "next";
@@ -21,6 +22,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const d = load(slug);
   if (!d) return { title: "Duel introuvable", robots: { index: false } };
+  if ([d.a.id,d.b.id].includes(HONOR_MAGIC9_ANNOUNCED_ID)) return {
+    title: `${d.a.name} ou ${d.b.name} : différences annoncées`,
+    description: `${d.a.name} contre ${d.b.name} : caractéristiques disponibles, lancement France et premiers essais, sans verdict prématuré.`,
+    alternates: { canonical: `/duel/${duelSlug(d.a.id, d.b.id)}` },
+  };
   return {
     title: `${d.a.name} ou ${d.b.name} : lequel choisir ?`,
     description: `${d.a.name} contre ${d.b.name} : prix relevés en France, puce, écran, batterie, photo et durée des mises à jour, avec la source de chaque valeur.`,

@@ -1,3 +1,4 @@
+import { AnnouncedPhone, HONOR_MAGIC9_ANNOUNCED_ID, HONOR_MAGIC9_LAUNCH } from "./AnnouncedPhone";
 import { directListing } from "@/lib/buying";
 import { BuyingLink } from "@/components/BuyingLink";
 import { IconBack } from "@/components/Icons";
@@ -175,6 +176,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
   }
   const sizes=items.map(i=>({name:i.m.name,h:toNum(i.specs.height_mm),w:toNum(i.specs.width_mm)}));
   const names = items.map((i) => i.m.name);
+  const announced = items.some(i=>i.m.id===HONOR_MAGIC9_ANNOUNCED_ID);
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
@@ -189,14 +191,14 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
         </p>
       )}
       <JumpTo target="caracteristiques" className="inline-block underline mt-3">Voir les caractéristiques en détail ↓</JumpTo>
-      <Duel colors={COMPARE_COLORS} priority={answers?.priorities[0] ?? "general"} priorities={answers?.priorities} size={answers?.size} current={typeof sp.current==="string" ? sp.current : ""}
+      {announced ? <AnnouncedPhone withOppo={items.some(i=>i.m.id==="oppo-find-x10-pro-max")} /> : <Duel colors={COMPARE_COLORS} priority={answers?.priorities[0] ?? "general"} priorities={answers?.priorities} size={answers?.size} current={typeof sp.current==="string" ? sp.current : ""}
         phones={items.map(i=>({
           id:i.m.id, name:i.m.name, release:i.m.release_date, formFactor:i.m.form_factor, editorial:approvedReview(i.m.id), evidence:evidence(i.m.id,i.specs.battery_mah), visual:cardVisual(i.thumb,i.m.form_factor,i.m.brand_id,i.m.id),
           specs:{...i.specs, autonomy_h:i.measured.autonomy_h, charge_measured:i.measured.charge_measured ?? i.specs.charge_measured}, reviews:pressReviewsFor(i.m.id),
           months:securityDeadline(i.support,today).monthsLeft, monthsAtLeast:!!securityDeadline(i.support,today).atLeast, storage:i.sel?.storage_gb ?? null,
           price:i.ref ? offerTotal(i.ref) : null, condition:i.ref?.condition ?? null,
           href:ficheHref(i)
-        }))}/>
+        }))}/>}
             <ol className={`grid gap-4 mt-6 items-stretch ${items.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-[1fr_auto_1fr]"}`}>
         {items.map((i, n) => [
           n === 1 && items.length === 2 && (
@@ -212,11 +214,11 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
             <div>
               <p className="text-sm font-semibold" style={{ color: `color-mix(in srgb, ${COMPARE_COLORS[n]} 55%, var(--text))` }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
               <h2 className="display text-2xl sm:text-3xl leading-tight mt-1"><Link href={ficheHref(i)} className="hover:underline">{i.m.name}</Link></h2>
-              {i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p>
+              {i.m.id===HONOR_MAGIC9_ANNOUNCED_ID ? <p className="mt-1 text-sm text-muted">{`Ventes annoncées le ${HONOR_MAGIC9_LAUNCH}`}</p> : i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p>
                 : i.dated ? <div className="mt-1" data-price-kind="date"><p className="font-semibold tabular-nums">{euros(i.dated.amount)}</p><p className="text-sm text-muted">{DATED_LABELS.lastSeenDate(dateFr(i.dated.observedAt))} · {i.dated.condition === "neuf" ? "Neuf" : "Reconditionné"}</p><p className="text-sm font-semibold text-warn">{DATED_LABELS.verify}</p></div>
                 : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
             </div>
-            {i.configs.length > 0 && (
+            {i.m.id!==HONOR_MAGIC9_ANNOUNCED_ID && i.configs.length > 0 && (
               <div className="flex flex-wrap justify-center gap-1.5" role="group" aria-label={elide(`Capacité du ${i.m.name}`)}>
                 {i.configs.map((c) => (
                   <Link key={c.id} href={href(param({ id: i.m.id, go: c.storage_gb }))} aria-current={c.id === i.sel?.id ? "true" : undefined}
@@ -226,7 +228,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
                 ))}
               </div>
             )}
-            {items.length===3 && strengths[n].length > 0 && (
+            {!announced && items.length===3 && strengths[n].length > 0 && (
               <ul className="grid gap-1.5 text-sm text-left rounded-2xl bg-panel-2 p-3" aria-label={elide(`Points forts du ${i.m.name}`)}>
                 {strengths[n].map((t) => (
                   <li key={t} className="flex gap-2 items-start">
@@ -237,11 +239,11 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
               </ul>
             )}
             <div className="grid gap-2 mt-auto">
-              {!i.ref && !i.dated && <BuyingLink model={i.m} config={i.sel} condition={i.cond} today={today} />}
-              {!i.ref && i.dated && <a href={i.dated.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost min-h-[44px] text-sm">
+              {i.m.id!==HONOR_MAGIC9_ANNOUNCED_ID && !i.ref && !i.dated && <BuyingLink model={i.m} config={i.sel} condition={i.cond} today={today} />}
+              {i.m.id!==HONOR_MAGIC9_ANNOUNCED_ID && !i.ref && i.dated && <a href={i.dated.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost min-h-[44px] text-sm">
                 Vérifier chez {i.dated.seller}{i.dated.platform ? ` sur ${i.dated.platform}` : ""}
               </a>}
-              {i.ref && (
+              {i.m.id!==HONOR_MAGIC9_ANNOUNCED_ID && i.ref && (
                 <a href={i.ref.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary min-h-[44px] text-sm !whitespace-normal">
                   {offerTotal(i.ref) === null ? "Vérifier le total chez " : "Voir l’offre chez "}{i.ref.seller}{i.ref.platform ? ` sur ${i.ref.platform}` : ""}<span className="sr-only"> (nouvel onglet)</span>
                 </a>
@@ -252,11 +254,11 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
         ])}
       </ol>
       <p className="compare-note">Quand la photo du modèle manque, un visuel générique prend sa place. Les coloris peuvent varier.</p>
-      <details className="mt-8 rounded-2xl border border-line bg-panel p-3 sm:p-5" id="caracteristiques" style={{scrollMarginTop:90}}>
+      {!announced && <details className="mt-8 rounded-2xl border border-line bg-panel p-3 sm:p-5" id="caracteristiques" style={{scrollMarginTop:90}}>
         <summary className="cursor-pointer min-h-11 py-2 font-semibold">Caractéristiques techniques détaillées</summary>
         <div className="mt-3"><DiffTable names={names} rows={rows} colors={COMPARE_COLORS} /></div>
-      </details>
-      {(sizes.every(m=>m.h && m.w) || radar.length >= 3) && <details className="mt-3 rounded-2xl border border-line bg-panel p-3 sm:p-5">
+      </details>}
+      {!announced && (sizes.every(m=>m.h && m.w) || radar.length >= 3) && <details className="mt-3 rounded-2xl border border-line bg-panel p-3 sm:p-5">
         <summary className="cursor-pointer min-h-11 py-2 font-semibold">Voir les tailles et les chiffres comparés</summary>
       {sizes.every(m=>m.h && m.w) && (
         <section className="pj-sizes mt-8 bg-panel rounded-3xl border border-line p-5 sm:p-8">

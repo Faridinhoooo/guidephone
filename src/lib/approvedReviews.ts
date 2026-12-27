@@ -2378,15 +2378,15 @@ const reviews = new Map<string, Review>([
       "sections": [
         {
           "label": "Photo",
-          "text": "Les trois capteurs 200 Mpx permettent un niveau de détail particulièrement intéressant, notamment sur l’ultra grand-angle selon Frandroid. Le téléobjectif 3x est pratique pour la macro et les portraits."
+          "text": "Le grand-angle de 24 mm restitue de beaux détails et des couleurs naturelles en journée. Le 13 mm ouvre le champ pour les paysages ; le téléobjectif 70 mm (3x optique) est idéal pour les portraits et la macro. Le capteur multispectral de 3,2 Mpx aide à ajuster les couleurs. De nuit, le rendu devient plus chaud et les textures fines sont lissées ; au-delà du recadrage 6x, la netteté décroît."
         },
         {
           "label": "Capture vidéo",
-          "text": "Les trois caméras filment en 4K à 60 ou 120 i/s et en 8K à 30 i/s. Les profils Log et la capture Open Gate constituent un vrai atout pour ceux qui veulent monter et retravailler leurs séquences."
+          "text": "Les trois focales filment en 4K jusqu’à 120 i/s et en 8K à 30 i/s, avec Dolby Vision. Le profil O-Log2 et la capture Open Gate offrent de la latitude au montage, notamment pour produire des vidéos verticales et horizontales à partir d’une seule prise. En Open Gate, la stabilisation électronique est désactivée : pour filmer en marchant, mieux vaut le mode classique ou un stabilisateur externe."
         },
         {
           "label": "Autonomie",
-          "text": "Frandroid mesure 20 h 24 sur PCMark jusqu’à 20 %, avec deux jours en usage courant. Les Numériques relève 26 h 05 sur son protocole sur la batterie européenne 7150 mAh."
+          "text": "Deux jours en usage modéré sont envisageables selon les essais. Sur la batterie européenne de 7 150 mAh, Les Numériques a mesuré 26 h 05 avec viSer et 1 h 33 pour une recharge complète, malgré les 80 W annoncés. Le résultat varie avec le chargeur et les usages."
         }
       ],
       "advice": "Pour la création de contenu et une batterie généreuse, il est très bien armé. Pour filmer longtemps, la chauffe du téléphone mérite d’être prise en compte.",
@@ -8239,7 +8239,7 @@ const reviews = new Map<string, Review>([
   [
     "honor-magic9-pro-max",
     {
-      "summary": "Un flagship 2026 conçu pour l’image et le multimédia grâce à sa collaboration ARRI et à sa grande batterie. À distinguer de la version Magic9 Pro.",
+      "summary": "Un haut de gamme présenté à l’international en 2026, conçu pour l’image et le multimédia. Les premiers essais portent sur des variantes étrangères ; la fiche technique française reste à confirmer.",
       "sections": [
         {
           "label": "Photo",
@@ -8251,7 +8251,7 @@ const reviews = new Map<string, Review>([
         },
         {
           "label": "Autonomie",
-          "text": "PhoneArena teste la version 8 000 mAh et mesure 28 h 50 de navigation. Digital Camera World indique 7 030 mAh pour la version européenne : ne pas transposer ce résultat sans vérifier la variante."
+          "text": "PhoneArena mesure 28 h 50 de navigation sur la version internationale de 8 000 mAh. HONOR n’a pas confirmé la capacité française. Ce résultat ne peut donc pas servir d’estimation pour la France."
         }
       ],
       "advice": "Vous filmez en réglant vos couleurs et en montant vos séquences ? Les modes ARRI sont un vrai argument. Si vous voulez plutôt filmer immédiatement sans réglage, comparez aux meilleurs vidéophones de 2026, notamment l’iPhone 18 Pro Max.",

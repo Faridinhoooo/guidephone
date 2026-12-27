@@ -130,16 +130,16 @@ export function Duel({ phones, current, priority, priorities, size, colors = [] 
           ))}
         </section>
       )}
-      <div className="pj-advice rounded-xl p-4" data-buyer-advice="true">
-        <h3 className="font-bold"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>L’avis GuidePhone</h3>
+      <div className="pj-advice gp-opinion-card rounded-xl p-4" data-buyer-advice="true">
+        <h3 className="font-bold gp-opinion-title"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>L’avis GuidePhone</h3>
         {questionnaire && <p className="mt-2 text-sm font-medium">{priorityContext(order,format)}</p>}
         <p className="mt-2">{advice}</p>
         {secondary && <p className="mt-2">{elide(secondary)}</p>}
         {notes.length>0 && <div className="grid gap-3 mt-4 sm:grid-cols-2" aria-label="Les avis GuidePhone selon ton usage">
           {notes.map(({p,points})=><div key={p.id} className="min-w-0 border border-line rounded-xl p-3 bg-panel">
             <h4 className="font-bold"><span aria-hidden className="inline-block w-2 h-2 rounded-full mr-2" style={{background:color(p)}}/>{p.name}</h4>
-            {points.map(point=><p className="text-sm mt-2 leading-relaxed" key={point.label}><b>{point.label} :</b> {point.text}</p>)}
-            {p.editorial && <details className="mt-2 text-xs"><summary className="cursor-pointer min-h-8">Sources de l’avis</summary><ul className="flex flex-wrap gap-x-3">{p.editorial.sources.map(s=><li key={s.url}><a href={s.url} className="underline min-h-11 inline-flex items-center">{s.name}</a></li>)}</ul><a href={p.href} className="underline min-h-11 inline-flex items-center">Lire l’avis complet</a></details>}
+            <dl className="gp-opinion-points">{points.map(point=><div key={point.label}><dt>{point.label}</dt><dd>{point.text}</dd></div>)}</dl>
+            {p.editorial && <details className="gp-opinion-sources"><summary>Sources de l’avis</summary><ul className="flex flex-wrap gap-x-3">{p.editorial.sources.map(s=><li key={s.url}><a href={s.url} className="underline min-h-11 inline-flex items-center">{s.name}</a></li>)}</ul><a href={p.href} className="underline min-h-11 inline-flex items-center">Lire l’avis complet</a></details>}
           </div>)}
         </div>}
       </div>

@@ -962,8 +962,8 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 
 /* Comparateur : distinguer le niveau d’avantage du modèle concerné. */
 /* Signature éditoriale commune aux comparaisons et aux fiches, indépendante du verdict. */
-.pj-duel,.pj-editorial {--pj-ink:#10633e;--pj-tint:#e7f6ec;--pj-wash:#f2f8f4}
-[data-theme=dark] :is(.pj-duel,.pj-editorial) {--pj-ink:#86e4b1;--pj-tint:#163c2e;--pj-wash:#132a22}
+.pj-duel,.pj-editorial,.gp-opinion-card {--pj-ink:#10633e;--pj-tint:#e7f6ec;--pj-wash:#f2f8f4}
+[data-theme=dark] :is(.pj-duel,.pj-editorial,.gp-opinion-card) {--pj-ink:#86e4b1;--pj-tint:#163c2e;--pj-wash:#132a22}
 /* Chaque critère : titre et modèle qui fait mieux, jauge d'écart, puis l'explication et les avis presse. */
 .pj-criterion {padding:24px 0;border-top:1px solid var(--line)}
 .pj-criterion-heading,.pj-duel .pj-advice h3 {display:flex;align-items:baseline}
@@ -1571,6 +1571,21 @@ body { letter-spacing: -0.011em; }
 .pj-editorial-sections dd { font-size:15.5px;line-height:1.65;color:var(--text);text-wrap:pretty; }
 .pj-editorial-sections .pj-editorial-conseil dt { color:var(--pj-ink); }
 @media (max-width:640px) { .pj-editorial-lead{font-size:16px}.pj-editorial-sections dd{font-size:15px}.pj-advice-list{gap:10px} }
+
+/* Une seule identité visuelle pour l’avis éditorial, quel que soit le parcours. */
+.premium .gp-opinion-card,.premium .gp-opinion-card:hover,.premium .pj-duel .gp-opinion-card{min-width:0;border-radius:20px;border:1px solid color-mix(in srgb,var(--pj-ink) 15%,transparent);background:var(--pj-wash);color:var(--text);overflow-wrap:anywhere;}
+.pj-detail>.gp-opinion-card{display:grid;gap:12px;padding:14px;margin:6px 0 16px;}
+.pj-detail .gp-opinion-title,.pj-duel .gp-opinion-title{font-size:16px;font-weight:650;line-height:1.35;color:var(--pj-ink);}
+.gp-opinion-points{display:grid;gap:0;min-width:0;margin:0;}
+.gp-opinion-points>div{min-width:0;padding:10px 0;border-top:1px solid var(--line);}
+.gp-opinion-points>div:first-child{padding-top:0;border-top:0;}
+.gp-opinion-points>div:last-child{padding-bottom:0;}
+.gp-opinion-points dt{font-size:14px;font-weight:650;color:var(--text);line-height:1.4;margin-bottom:4px;}
+.gp-opinion-points dd{font-size:14px;line-height:1.6;color:var(--text);margin:0;text-wrap:pretty;overflow-wrap:anywhere;}
+.gp-opinion-sources{margin-top:0;border-top:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--muted);}
+.gp-opinion-sources summary,.pj-editorial>details>summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:550;}
+.gp-opinion-sources summary:focus-visible,.gp-opinion-sources a:focus-visible,.pj-editorial>details>summary:focus-visible{outline:2px solid var(--pj-blue);outline-offset:2px;border-radius:4px;}
+@media (min-width:640px){.pj-detail>.gp-opinion-card{padding:16px;}.gp-opinion-points dd{font-size:15px;}}
 
 /* Questionnaire : trois choix essentiels, le détail reste facultatif et accessible. */
 .pj-quiz-flow .pj-quiz-mode { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; margin-bottom:12px; }

@@ -19,6 +19,7 @@ import type { MediaRow, UsedMarketOption } from "@/lib/queries";
 import { concessions, explainChoices, le } from "@/lib/explain";
 import { reviewChoices } from "@/lib/review";
 import { choiceCopy } from "./choice-copy";
+import { priorityDisplay, priorityPressDetails } from "./priority-display";
 import { approvedReview } from "@/components/ApprovedReview";
 import { buyerPoints } from "@/lib/buyerBrief";
 import { toParams, withPatch } from "@/lib/answers";
@@ -347,6 +348,8 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
           const href = ficheHref(c);
           const item = ex.items[i];
           const rv = reviews[i];
+          const repères = rv.notes.map(note=>({note,display:priorityDisplay(note,c.model,answers)})).filter(({display})=>display.kind!=="hidden");
+          const pressDetails = priorityPressDetails(rv.notes,c.model,answers);
           const reason = choiceCopy(c, choices[0], answers, today);
           const editorial=approvedReview(c.model.id);
           const buyerNotes=buyerPoints({id:c.model.id,name:c.model.name,release:c.model.release_date,specs:sp,formFactor:c.model.form_factor,condition:c.offer.condition,editorial},answers.priorities,answers.size);
@@ -407,10 +410,12 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
                   Avis, notes et détails <span aria-hidden className="pj-chev group-open:rotate-180"><IconDown /></span>
                 </summary>
                 <div className="pj-detail">
-                  {editorial && buyerNotes.length>0 && <section className="grid gap-2 text-sm leading-relaxed rounded-xl border border-line bg-panel p-3" aria-label="Avis GuidePhone selon tes priorités" data-buyer-advice="true">
-                    <p className="font-bold">L’avis GuidePhone pour toi</p>
-                    {buyerNotes.map(point=><p key={point.label}><b>{point.label} :</b> {point.text}</p>)}
-                    <details className="text-xs text-muted"><summary className="cursor-pointer min-h-8">Sources et avis complet</summary><ul className="flex flex-wrap gap-x-3">{editorial.sources.map(source=><li key={source.url}><a className="underline inline-flex items-center min-h-11" href={source.url}>{source.name}</a></li>)}</ul><Link href={href} className="underline inline-flex items-center min-h-11">Lire l’avis complet</Link></details>
+                  {editorial && buyerNotes.length>0 && <section className="gp-opinion-card" aria-label="Avis GuidePhone selon tes priorités" data-buyer-advice="true">
+                    <h4 className="gp-opinion-title">L’avis GuidePhone pour toi</h4>
+                    <dl className="gp-opinion-points">
+                      {buyerNotes.map(point=><div key={point.label}><dt>{point.label}</dt><dd>{point.text}</dd></div>)}
+                    </dl>
+                    <details className="gp-opinion-sources"><summary>Sources et avis complet</summary><ul className="flex flex-wrap gap-x-3">{editorial.sources.map(source=><li key={source.url}><a className="underline inline-flex items-center min-h-11" href={source.url}>{source.name}</a></li>)}</ul><Link href={href} className="underline inline-flex items-center min-h-11">Lire l’avis complet</Link></details>
                   </section>}
                   {!c.role && (item.lead || item.versus || (!leads && item.behind)) && <section className="pj-detail-block" aria-label="Pourquoi ce choix">
                     <h4>{first ? "Pourquoi il est N°1" : item.versus ? "Ce qu'il fait mieux que le N°1" : `Pourquoi il est N°${i + 1}`}</h4>
@@ -418,9 +423,6 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
                     {item.versus && <p>{item.versus}</p>}
                     {item.behind && !leads && <p>{item.behind}</p>}
                   </section>}
-                  {item.press && !/avis partagés/i.test(item.press) && (
-                    <p className="pj-detail-press"><b>Ce qu&apos;en dit la presse</b>{item.press.replace(/^Avis des tests \(\d+\)\s*:\s*/, "")}</p>
-                  )}
                   {(() => {
                     const notes = profileNotes(c, answers, scales);
                     return (
@@ -433,26 +435,30 @@ export function ChoicesSection({ photoNotes, showVerified, choices, answers, sca
                       </section>
                     );
                   })()}
-                  <section className="pj-detail-block" aria-label="Notes sur 10">
-                    <h4>Notes selon tes priorités</h4>
-                    <dl className="pj-notes" aria-label="Notes sur 10">
-                      {rv.notes.map((nt) => nt.key === "autonomie" && energyHours !== null ? (
+                  {(repères.length>0||pressDetails.length>0) && <section className="pj-detail-block" aria-label="Repères selon tes priorités">
+                    <h4>Repères selon tes priorités</h4>
+                    {repères.length>0 && <dl className="pj-notes">
+                      {repères.map(({note:nt,display})=>display.kind==="fact" ? (
                         <div key={nt.key} className="pj-note">
                           <dt>{nt.label}</dt>
-                          <dd className="pj-note-val col-span-2">{energyHours} h <span className="text-muted">UE</span></dd>
+                          <dd className="pj-note-val col-span-2 !whitespace-normal min-w-0 break-words">{display.text}{display.basis && <span className="block text-muted">{display.basis}</span>}</dd>
                         </div>
-                      ) : (
+                      ) : display.kind==="index" ? (
                         <div key={nt.key} className="pj-note">
                           <dt>{nt.label}</dt>
-                          <dd className="pj-note-bar" aria-hidden><span style={{ width: `${(nt.value ?? 0) * 10}%` }} /></dd>
-                          <dd className="pj-note-val">{nt.value === null ? <span className="text-muted">{nt.key==="autonomie" ? "non notée" : nt.estimate ? "non mesurée" : "non évalué"}</span> : <>{nt.value}<span className="text-muted">/10</span></>}</dd>
+                          <dd className="pj-note-bar" aria-hidden><span style={{ width: `${(display.value ?? 0) * 10}%` }} /></dd>
+                          <dd className="pj-note-val">{display.value === null ? <span className="text-muted">{nt.estimate ? "non mesurée" : "non évalué"}</span> : <>{display.value}<span className="text-muted">/10</span></>}</dd>
                         </div>
-                      ))}
-                    </dl>
+                      ) : null)}
+                    </dl>}
                     {energyHours !== null && rv.notes.some(n => n.key === "autonomie") &&
-                      <p className="text-sm text-muted">Autonomie UE mesurée sur le cycle standard de l’étiquette énergie, appareil neuf. L’autonomie réelle dépend de l’usage et de l’état de la batterie.</p>}
-                    {rv.photoContext && <p className="text-sm text-muted">{rv.photoContext}</p>}
-                  </section>
+                      <p className="text-sm text-muted">Autonomie UE déclarée selon le cycle standard de l’étiquette énergie, appareil neuf. L’autonomie réelle dépend de l’usage et de l’état de la batterie.</p>}
+                    {repères.some(({display})=>display.kind==="index" && display.value!==null) && <p className="text-xs text-muted">Les indices GuidePhone sur 10 situent les caractéristiques dans le catalogue, ce ne sont pas des notes de tests.</p>}
+                    {pressDetails.length>0 && <details className="text-xs text-muted">
+                      <summary className="cursor-pointer min-h-8">Sources des tests{pressDetails.some(p=>p.observation)?" et autres observations":""}</summary>
+                      {pressDetails.map(p=><p key={p.aspect} className="mt-1 break-words"><b>{p.label}</b>{p.observation? ` · ${p.observation}`:""} · {p.sources.map((source,i)=><span key={source.url}>{i>0?", ":""}<a href={source.url} className="underline">{source.source}</a></span>)}</p>)}
+                    </details>}
+                  </section>}
                   <section className="pj-detail-block">
                     <h4>En chiffres</h4>
                     <dl className="pj-detail-specs">
