@@ -7,7 +7,7 @@ import { EDITORIAL_GUIDES, editorialGuideHref } from "@/lib/editorial-guides";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Meilleurs smartphones par budget et conseils d’achat",
+  title: { absolute: "Meilleurs smartphones par budget | GuidePhone" },
   description: "Quel smartphone acheter à 150, 200, 400, 500, 800 € ou plus ? Compare les offres relevées en France et découvre nos conseils photo, vidéo, autonomie et reconditionné.",
   alternates: { canonical: "/meilleurs-smartphones" },
 };
@@ -18,7 +18,8 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
       <h1 className="display text-4xl sm:text-6xl">Meilleurs smartphones <span className="text-red">par budget</span></h1>
-      <p className="text-muted mt-3 max-w-3xl">Pour chaque plafond : une sélection selon les données disponibles et les offres relevées récemment. Tu peux aussi explorer une tranche de prix précise ou partir de ton usage. Les prix et la disponibilité finale restent à vérifier chez le vendeur.</p>
+      <p className="text-muted mt-3 max-w-3xl">Quel smartphone choisir selon ton budget et ton usage ? Pour chaque plafond, retrouve une sélection fondée sur les données disponibles et les offres relevées récemment en France. Les prix et la disponibilité finale restent à vérifier chez le vendeur.</p>
+      <Link href="/trouver" className="inline-flex items-center min-h-[44px] underline underline-offset-4 text-sm font-semibold">Trouver un smartphone selon mon budget et mes priorités</Link>
       <section aria-labelledby="tranches" className="mt-8">
         <h2 id="tranches" className="display text-2xl sm:text-3xl">Explorer une tranche de prix</h2>
         <ul className="grid sm:grid-cols-2 gap-4 mt-4">

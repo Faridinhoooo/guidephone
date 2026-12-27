@@ -662,7 +662,7 @@ header nav[aria-label] a{padding-inline:3px}
 :root:has(.premium){--pj-blue:#3954b8;--pj-violet:#7241ba;--pj-aura:#6f94fa;--glow:#7596f64a;--pj-grad:var(--pj-blue)}
 :root[data-theme=dark]:has(.premium){--page:#0c0d10;--panel:#191b20;--panel-2:#23262d;--panel-hover:#242b41;--text:#f4f6ff;--muted:#aeb8d0;--line:#ffffff1a;--pj-blue:#92c3ff;--pj-violet:#c2aaff}
 .premium header{backdrop-filter:blur(22px) saturate(145%);background:color-mix(in srgb,var(--page) 83%,transparent)}
-.premium main:not(:has(.studio)) h1.display,#choix, .pj-sizes h2{color:var(--text);padding-bottom:.08em}
+.premium main:not(:has(.studio)) :is(h1.display,.pj-step-heading),#choix, .pj-sizes h2{color:var(--text);padding-bottom:.08em}
 .premium .btn{transition:box-shadow .22s,transform .22s,background-color .22s}
 .premium .btn:not(:disabled):hover{box-shadow:0 6px 22px var(--glow);transform:translateY(-1px)}
 .premium .btn:disabled{opacity:.55}
@@ -762,7 +762,7 @@ body:has(.pj-saved-panel[open]){overflow:hidden}
 .pj-signal{display:grid;gap:8px;border-radius:18px;padding:16px;margin:12px 0}
 .pj-signal b{color:var(--text)}
 @media(max-width:640px){.up-read{grid-template-columns:1fr;gap:18px}.upgrade button{font-size:13px;padding:8px 12px}.home-upgrade{padding:22px}.up-pair{gap:6px}.up-bar>div{gap:4px}}
-@media(prefers-reduced-motion:no-preference){.pj-pick,.pj-quiz h1,.up-read{animation:pj-appear .16s ease-out both}}
+@media(prefers-reduced-motion:no-preference){.pj-pick,.pj-quiz .pj-step-heading,.up-read{animation:pj-appear .16s ease-out both}}
 @keyframes pj-appear{from{opacity:1;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.up-bar i{transition:none}}
 #historique,#baisses{scroll-margin-top:84px}
@@ -799,7 +799,7 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 [data-theme=dark] [data-range] .pj-card>p:last-child{color:var(--tint-range)}
 [data-theme=dark] nav[aria-label="Marques"] [aria-current=true]{background:var(--red-soft);color:#e0eaff}
 /* Le dégradé doit couvrir le débord optique du dernier glyphe. */
-.premium main:not(:has(.studio)) h1.display,#choix,.pj-sizes h2,.studio .pj-fade-text{padding-inline-end:.13em;margin-inline-end:-.13em;overflow-wrap:anywhere}
+.premium main:not(:has(.studio)) :is(h1.display,.pj-step-heading),#choix,.pj-sizes h2,.studio .pj-fade-text{padding-inline-end:.13em;margin-inline-end:-.13em;overflow-wrap:anywhere}
 #gammes{scroll-margin-top:115px}
 .range-pics:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,32%));justify-content:center}
 .range-pics:has(>div:only-child){grid-template-columns:minmax(0,32%);justify-content:center}
@@ -926,13 +926,13 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 :root .premium main .btn:focus-visible { outline: 3px solid var(--pj-blue); outline-offset: 3px; }
 .home .studio form .btn { font-size: 17px; padding-inline: 24px; }
 
-.premium main:not(:has(.studio)) h1.display {
+.premium main:not(:has(.studio)) :is(h1.display,.pj-step-heading) {
   font-size:clamp(2rem,4vw,3.5rem);
   line-height:1.1;
   letter-spacing:-.025em;
   text-wrap:balance;
 }
-.premium main .pj-quiz h1.display { font-size:clamp(1.8rem,3.5vw,2.75rem); }
+.premium main .pj-quiz .pj-step-heading.display { font-size:clamp(1.8rem,3.5vw,2.75rem); }
 .pj-quiz .choice { padding:1.15rem; line-height:1.4; }
 .pj-quiz .choice .text-lg { font-weight:600; line-height:1.3; }
 .pj-quiz .choice .text-muted { margin-top:.375rem; }
@@ -1123,7 +1123,7 @@ body { letter-spacing: -0.011em; }
 .premium .display, .premium :is(h1, h2) { font-family: var(--font-display); }
 .premium .display { font-weight: 600; letter-spacing: -0.012em; }
 .studio h1.display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.015em; }
-.premium main:not(:has(.studio)) h1.display { letter-spacing: -0.015em; }
+.premium main:not(:has(.studio)) :is(h1.display,.pj-step-heading) { letter-spacing: -0.015em; }
 
 /*
  * Questionnaire façon boutique Apple (mesuré le 18-12-2026) : bordure fine qui devient un contour bleu de 2 px sans
@@ -1150,7 +1150,7 @@ body { letter-spacing: -0.011em; }
   transition: translate .15s var(--ease-apple-out);
   @starting-style { translate: 0 4px; }
 }
-.pj-quiz .pj-step h1 { animation: none; }
+.pj-quiz .pj-step .pj-step-heading { animation: none; }
 .pj-quiz [role=radiogroup] [role=radio]:not(.choice), .pj-quiz details button {
   transition: background-color .3s var(--ease-apple), border-color .3s var(--ease-apple), color .3s var(--ease-apple), transform .2s var(--ease-apple-out);
 }
@@ -1227,7 +1227,7 @@ body { letter-spacing: -0.011em; }
   .pj-quiz .pj-quiz-budget .pj-long { display: none; }
   .pj-quiz .pj-quiz-budget input { width: 5.75rem; min-height: 44px; font-size: 16px; padding-top: 5px; padding-bottom: 5px; }
   .pj-quiz .pj-quiz-bar { height: 4px; margin-bottom: 16px; }
-  .premium main .pj-quiz h1.display { font-size: 26px; line-height: 1.15; margin-bottom: 4px; }
+  .premium main .pj-quiz .pj-step-heading.display { font-size: 26px; line-height: 1.15; margin-bottom: 4px; }
   .pj-quiz .pj-quiz-hint { font-size: 15px; line-height: 1.35; margin-bottom: 12px; }
   .pj-quiz .grid.gap-3 { gap: 8px; }
   .pj-quiz .choice { padding: 9px 14px; min-height: 48px; gap: 12px; border-radius: 14px; align-items: center; line-height: 1.3; }
@@ -1593,7 +1593,7 @@ body { letter-spacing: -0.011em; }
 .pj-quiz-flow .pj-quiz-text-action { min-height:44px; padding:4px 0; color:var(--muted); font-size:14px; text-decoration:underline; text-underline-offset:3px; }
 .pj-quiz-flow .pj-quiz-text-action:focus-visible { outline:2px solid var(--pj-blue); outline-offset:3px; border-radius:4px; }
 .pj-quiz-flow .pj-quiz-saved { margin-block:8px 12px; line-height:1.45; }
-.premium main .pj-quiz-flow h1.display { font-weight:600; letter-spacing:-.03em; }
+.premium main .pj-quiz-flow .pj-step-heading.display { font-weight:600; letter-spacing:-.03em; }
 /* Le titre reste focalisé pour annoncer la nouvelle question et reprendre le parcours clavier.
    Seul le repère du titre programmatique est discret après un appui souris/tactile. */
 .pj-quiz-flow .pj-step-heading[data-focus-origin="pointer"]:focus { outline:none; }
@@ -1973,7 +1973,7 @@ body { letter-spacing: -0.011em; }
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quiz-top {margin-bottom:6px;gap:8px}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quiz-budget input {min-height:44px;padding-block:6px}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quiz-bar {height:5px;margin-bottom:12px}
-.premium main .pj-quiz-flow[data-quiz-mode="quick"] h1.display {font-size:clamp(26px,3vw,36px);line-height:1.15;margin-bottom:4px}
+.premium main .pj-quiz-flow[data-quiz-mode="quick"] .pj-step-heading.display {font-size:clamp(26px,3vw,36px);line-height:1.15;margin-bottom:4px}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quiz-hint {margin-bottom:10px;font-size:15px;line-height:1.35}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quiz-conditions {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quiz-systems {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -1982,7 +1982,7 @@ body { letter-spacing: -0.011em; }
 .pj-quiz-flow[data-quiz-mode="quick"] :is(.pj-quiz-conditions,.pj-quiz-systems) .choice .text-lg {font-size:16px;line-height:1.25}
 .pj-quiz-flow[data-quiz-mode="quick"] :is(.pj-quiz-conditions,.pj-quiz-systems) .choice .text-muted {font-size:13px;line-height:1.3;margin-top:3px}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quick-format {display:grid;min-width:0;gap:8px;margin-top:10px;padding:12px;border-radius:16px}
-.pj-quiz-flow[data-quiz-mode="quick"] .pj-quick-format h2 {font-size:16px;line-height:1.25}
+.pj-quiz-flow[data-quiz-mode="quick"] .pj-quick-format h3 {font-family:var(--font-display);font-size:16px;line-height:1.25}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quick-format p {font-size:13px;line-height:1.3}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-quick-format button {min-width:0;min-height:44px}
 .pj-quiz-flow[data-quiz-mode="quick"] .pj-priority-grid .pj-priority-tile {min-height:76px;padding:10px;gap:5px}
@@ -2049,4 +2049,13 @@ body { letter-spacing: -0.011em; }
   .pj-quiz-flow[data-quiz-mode="quick"] .pj-budget-ask-hint,.pj-quiz-flow[data-quiz-mode="quick"] .pj-budget-ask-quick {grid-column:1/-1}
   .pj-quiz-flow[data-quiz-mode="quick"] .pj-budget-ask-quick {margin:0}
   .pj-quiz-flow[data-quiz-mode="quick"] .pj-quiz-saved {margin:6px 0 0}
+}
+
+/* Titre de page stable, rendu côté serveur ; le titre de la question annonce l’étape active. */
+.gp-quiz-page-title {font-family:var(--font-display),system-ui,sans-serif;font-size:clamp(20px,2.4vw,27px);line-height:1.16;font-weight:600;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.gp-quiz-intro-copy {max-width:65ch;line-height:1.45}
+@media (max-width:639px) {
+  /* Une fois les questions commencées, leurs propres textes d’aide remplacent l’introduction,
+     sans retirer le titre de la page ou les repères de navigation clavier. */
+  .gp-quiz-page:has(.pj-quiz[data-quiz-step]) .gp-quiz-intro-copy {display:none}
 }

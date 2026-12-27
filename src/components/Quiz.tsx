@@ -451,7 +451,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   );
   if (choosing) return (
     <div className="pj-quiz pj-quiz-flow mx-auto max-w-3xl px-4 sm:px-6 py-8" data-quiz-mode="selection" {...capture}>
-      <h1 ref={heading} tabIndex={-1} className="display pj-step-heading text-3xl sm:text-5xl mb-2">Nouvelle recherche</h1>
+      <h2 ref={heading} tabIndex={-1} className="display pj-step-heading text-3xl sm:text-5xl mb-2">Nouvelle recherche</h2>
       <p className="text-muted mb-6">Choisis le parcours qui te convient.{initial.budget ? ` Ton budget maximum : ${budgetInput(initial.budget)} €.` : ""}</p>
       <div className="grid gap-3">
         <button type="button" className={card} onClick={() => begin("quick")}>
@@ -555,9 +555,9 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       )}
 
       <div key={stepIdentity} className="pj-step">
-      <h1 ref={heading} tabIndex={-1} className="display pj-step-heading text-3xl sm:text-5xl mb-2">
+      <h2 ref={heading} tabIndex={-1} className="display pj-step-heading text-3xl sm:text-5xl mb-2">
         {TITLES[current]}
-      </h1>
+      </h2>
       <p className="pj-quiz-hint text-muted mb-6">{HINTS[current]}</p>
 
       {current === "intensite" && (
@@ -694,7 +694,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
           ))}
         </div>
         {s.mode === "quick" && <div className="pj-quick-format bg-panel rounded-2xl border border-line">
-          <h2 id="pj-quick-format-title" className="font-semibold">Format du téléphone</h2>
+          <h3 id="pj-quick-format-title" className="font-semibold">Format du téléphone</h3>
           <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="pj-quick-format-title" aria-describedby="pj-quick-format-help" onKeyDown={radioKeys}>
             {[{ foldable: false, label: "Classique" }, { foldable: true, label: "Pliable" }].map(({ foldable, label }) => {
               const on = (s.size === "pliable") === foldable;
