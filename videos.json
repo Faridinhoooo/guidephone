@@ -540,6 +540,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "honor-400-lite": [
+      {
+        "id": "QMTFKsyk_gM",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
     "honor-400-pro": [
       {
         "id": "PfYkqf_B2NM",
@@ -585,6 +594,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "honor-magic7-lite": [
+      {
+        "id": "NTZvz_PguLk",
+        "channel": "Mobzilla",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Partenariat x-kom déclaré"
+      }
+    ],
     "honor-magic7-pro": [
       {
         "id": "Jde68ORa5ok",
@@ -592,6 +610,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Prêt presse déclaré ; non sponsorisée déclarée ; liens affiliés"
+      }
+    ],
+    "honor-magic8-lite": [
+      {
+        "id": "fzo276Gd36o",
+        "channel": "iBordelais",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés, vidéo non sponsorisée"
       }
     ],
     "honor-magic8-pro": [
@@ -1215,6 +1242,15 @@
         "commercial": "Liens d’affiliation déclarés sur le site du testeur ; relation constructeur non vérifiée"
       }
     ],
+    "redmi-note-14-pro": [
+      {
+        "id": "9cezcbW-1K4",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés, vidéo non sponsorisée"
+      }
+    ],
     "redmi-note-14-pro-5g": [
       {
         "id": "gS7V7FGJKCE",
@@ -1222,6 +1258,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Commission Amazon déclarée"
+      }
+    ],
+    "redmi-note-14-pro-plus-5g": [
+      {
+        "id": "1FgUpRuqqS8",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens marchands, affiliation non confirmée"
       }
     ],
     "redmi-note-15": [
@@ -1314,6 +1359,15 @@
         "commercial": "Liens affiliés possibles, commission déclarée"
       }
     ],
+    "samsung-galaxy-a25-5g": [
+      {
+        "id": "8B8UrYrLPJE",
+        "channel": "Jérémy Dufour",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
     "samsung-galaxy-a26-5g": [
       {
         "id": "XgTMUdNOgdU",
@@ -1357,6 +1411,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a36-5g": [
+      {
+        "id": "-9e_JrpHQgw",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
       }
     ],
     "samsung-galaxy-a37-5g": [
