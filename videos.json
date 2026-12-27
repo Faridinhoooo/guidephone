@@ -684,6 +684,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "motorola-edge-70": [
+      {
+        "id": "43ABU-eEOJE",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés, vidéo non sponsorisée"
+      }
+    ],
     "motorola-edge-70-fusion": [
       {
         "id": "ewsdZhbnPX8",
