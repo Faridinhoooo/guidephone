@@ -2150,6 +2150,15 @@
         "checked": "2026-12-27",
         "commercial": "Lien Amazon ; affiliation non vérifiée"
       }
+    ],
+    "realme-14t-5g": [
+      {
+        "id": "wAckOTVw6nE",
+        "channel": "Techitnews",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
     ]
   }
 }
