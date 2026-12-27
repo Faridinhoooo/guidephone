@@ -3417,7 +3417,7 @@ const reviews = new Map<string, Review>([
   [
     "xiaomi-17t",
     {
-      "summary": "Un smartphone de 2026 qui rapproche un zoom 5x de la gamme T, particulièrement intéressant pour la photo de voyage sans passer aux tarifs de l’Ultra. Il est équilibré mais pas imbattable en autonomie.",
+      "summary": "Le Xiaomi 17T intègre un zoom optique 5×, particulièrement intéressant pour la photo de voyage sans passer aux tarifs de l’Ultra. Il est équilibré mais pas imbattable en autonomie.",
       "sections": [
         {
           "label": "Photo",
