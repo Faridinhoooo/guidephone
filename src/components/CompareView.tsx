@@ -47,7 +47,7 @@ const AXES: { key: string; up: boolean; label: string; fmt: (v: number) => strin
 ];
 
 /** Tableau comparatif (page /comparer et pages de duel /duel/a-vs-b). */
-export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<string, string | string[] | undefined>; heading?: string; intro?: ReactNode }) {
+export function CompareView({ sp, heading = "Comparer", intro, generationIntro }: { sp: Record<string, string | string[] | undefined>; heading?: string; intro?: ReactNode; generationIntro?: ReactNode }) {
   const ids = [(Array.isArray(sp.ids) ? sp.ids[0] : sp.ids),typeof sp.second==="string"?sp.second:null].filter(Boolean).join(",");
   const today = new Date();
   // Contexte des résultats (budget, priorité, état…) : transmis par « Comparer mes choix », absent depuis le catalogue.
@@ -191,7 +191,7 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
         </p>
       )}
       <JumpTo target="caracteristiques" className="inline-block underline mt-3">Voir les caractéristiques en détail ↓</JumpTo>
-      {announced ? <AnnouncedPhone withOppo={items.some(i=>i.m.id==="oppo-find-x10-pro-max")} /> : <Duel colors={COMPARE_COLORS} priority={answers?.priorities[0] ?? "general"} priorities={answers?.priorities} size={answers?.size} current={typeof sp.current==="string" ? sp.current : ""}
+      {announced ? <AnnouncedPhone withOppo={items.some(i=>i.m.id==="oppo-find-x10-pro-max")} /> : generationIntro ?? <Duel colors={COMPARE_COLORS} priority={answers?.priorities[0] ?? "general"} priorities={answers?.priorities} size={answers?.size} current={typeof sp.current==="string" ? sp.current : ""}
         phones={items.map(i=>({
           id:i.m.id, name:i.m.name, release:i.m.release_date, formFactor:i.m.form_factor, editorial:approvedReview(i.m.id), evidence:evidence(i.m.id,i.specs.battery_mah), visual:cardVisual(i.thumb,i.m.form_factor,i.m.brand_id,i.m.id),
           specs:{...i.specs, autonomy_h:i.measured.autonomy_h, charge_measured:i.measured.charge_measured ?? i.specs.charge_measured}, reviews:pressReviewsFor(i.m.id),
@@ -199,16 +199,16 @@ export function CompareView({ sp, heading = "Comparer", intro }: { sp: Record<st
           price:i.ref ? offerTotal(i.ref) : null, condition:i.ref?.condition ?? null,
           href:ficheHref(i)
         }))}/>}
-            <ol className={`grid gap-4 mt-6 items-stretch ${items.length === 3 ? "lg:grid-cols-3" : "sm:grid-cols-[1fr_auto_1fr]"}`}>
+            <ol className={`grid gap-4 mt-6 items-stretch ${items.length === 3 ? "lg:grid-cols-3" : generationIntro ? "sm:grid-cols-2" : "sm:grid-cols-[1fr_auto_1fr]"}`}>
         {items.map((i, n) => [
-          n === 1 && items.length === 2 && (
+          n === 1 && items.length === 2 && !generationIntro && (
             <li key="vs" aria-hidden className="hidden sm:grid place-items-center">
               <span className="display grid place-items-center w-14 h-14 rounded-full bg-panel border border-line text-lg">VS</span>
             </li>
           ),
           <li key={i.m.id} className="relative bg-panel rounded-3xl border border-line p-5 grid gap-4 content-start text-center overflow-hidden">
             <span aria-hidden className="absolute inset-x-0 top-0 h-1" style={{ background: COMPARE_COLORS[n] }} />
-            {items.length===3 && <Link href={ficheHref(i)} tabIndex={-1} aria-hidden className="compare-art" data-brand={i.m.brand_id}>
+            {(items.length===3 || generationIntro) && <Link href={ficheHref(i)} tabIndex={-1} aria-hidden className="compare-art" data-brand={i.m.brand_id}>
               <PhoneVisual visual={cardVisual(i.thumb, i.m.form_factor, i.m.brand_id, i.m.id)} alt={i.m.name} stage showcase eager className="w-full h-full" />
             </Link>}
             <div>
