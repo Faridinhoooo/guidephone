@@ -549,6 +549,24 @@
         "commercial": "Téléphone envoyé par Phonedroid ; lien marchand, relation commerciale non précisée"
       }
     ],
+    "honor-600": [
+      {
+        "id": "Uol5nMhRVYg",
+        "channel": "Mathieu Dos Santos",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "honor-600-pro": [
+      {
+        "id": "iP95NKHxTEY",
+        "channel": "Niccolò Roli",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "honor-magic-v5": [
       {
         "id": "ciodWaZtRRI",
@@ -556,6 +574,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Vidéo déclarée non sponsorisée par le créateur"
+      }
+    ],
+    "honor-magic-v6": [
+      {
+        "id": "m1Eyae0dv4o",
+        "channel": "Urban Tecno",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
       }
     ],
     "honor-magic7-pro": [
@@ -603,6 +630,15 @@
         "commercial": "Produit déclaré acheté ; mentions commerciales non vérifiées"
       }
     ],
+    "motorola-razr-60": [
+      {
+        "id": "wYptwgyqZ2w",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés Amazon et AliExpress déclarés"
+      }
+    ],
     "motorola-razr-60-ultra": [
       {
         "id": "zX-LI-YME40",
@@ -619,6 +655,15 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-razr-70-plus": [
+      {
+        "id": "4FCZI7IXPXo",
+        "channel": "SmartWorld",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Prêt presse déclaré sans compensation ; liens affiliés Amazon"
       }
     ],
     "motorola-razr-70-ultra": [
@@ -682,6 +727,24 @@
         "manual": true,
         "checked": "2026-12-24",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "nothing-phone-4a": [
+      {
+        "id": "bokE1STAprk",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée par le constructeur déclarée"
+      }
+    ],
+    "nothing-phone-4a-pro": [
+      {
+        "id": "v1ED84gFBuk",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée par le constructeur déclarée"
       }
     ],
     "oneplus-13": [
@@ -763,6 +826,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "oppo-find-x9": [
+      {
+        "id": "ZWSdM5lejQw",
+        "channel": "Mihai Jeliu",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens vers les vendeurs ; mentions commerciales non vérifiées"
       }
     ],
     "oppo-find-x9-pro": [
@@ -891,6 +963,24 @@
         "commercial": "Commission Amazon déclarée"
       }
     ],
+    "realme-16-pro-5g": [
+      {
+        "id": "k1vG9YvqFYM",
+        "channel": "TopForPhone",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "realme-16-pro-plus-5g": [
+      {
+        "id": "-Fr92fITpO0",
+        "channel": "Mathieu Dos Santos",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
     "realme-gt-6": [
       {
         "id": "KH6ClYq7QZ4",
@@ -970,6 +1060,15 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-note-17-pro-max-5g": [
+      {
+        "id": "ZrRb1vmkXnQ",
+        "channel": "Tamás Zsolt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Code coupon mentionné ; mentions commerciales non vérifiées"
       }
     ],
     "samsung-galaxy-a15": [
@@ -1305,6 +1404,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "samsung-galaxy-z-flip8": [
+      {
+        "id": "r60U24WvoDs",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
     "samsung-galaxy-z-fold4": [
       {
         "id": "5C8dBhFjoEQ",
@@ -1492,6 +1600,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Code promotionnel Xiaomi et liens affiliés déclarés"
+      }
+    ],
+    "xiaomi-mix-flip": [
+      {
+        "id": "-qRSbe5zrfU",
+        "channel": "ben’s gadget reviews",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
       }
     ]
   }
