@@ -2006,6 +2006,15 @@
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
       }
+    ],
+    "honor-magic6-pro": [
+      {
+        "id": "Q0Q0De3Sy20",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Appareil prêté, mentions commerciales non vérifiées"
+      }
     ]
   }
 }
