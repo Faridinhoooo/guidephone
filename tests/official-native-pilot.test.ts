@@ -50,7 +50,10 @@ describe("independent catalogue, no source collection",()=>{
  it("matches the producer SQLite identity/capacities on exact versioned source files",()=>{
   const network=vi.fn(()=>{throw new Error("network blocked in fixture")});vi.stubGlobal("fetch",network);
   const c=independentOfficialCatalog(process.cwd()),db=openDb(":memory:");
-  try {prepareOfficialCatalog(db);const p=captureKnownCatalog(db);expect([...c.models].sort()).toEqual([...p.models].sort());expect([...c.configs].sort()).toEqual([...p.configs].sort());expect(c.models.size).toBeGreaterThan(200);expect(network).not.toHaveBeenCalled();console.log("Catalogue independent: "+c.models.size+" models / "+c.configs.size+" configurations");}
+  try {prepareOfficialCatalog(db);const p=captureKnownCatalog(db);expect([...c.models].sort()).toEqual([...p.models].sort());expect([...c.configs].sort()).toEqual([...p.configs].sort());expect(c.models.size).toBeGreaterThan(270);
+   for(const id of ["apple-iphone-16-pro-256","samsung-galaxy-s25-128","google-pixel-9a-128","google-pixel-10-pro-fold-512","apple-iphone-18-pro-max-2048","samsung-galaxy-s26-ultra-512","samsung-galaxy-s26-ultra-1024","google-pixel-10a-256","samsung-galaxy-a18-128"])expect(c.configs.has(id),id).toBe(true);
+   expect(c.models.has("samsung-galaxy-m47-5g")).toBe(false);expect(c.models.has("google-pixel-tablet")).toBe(false);
+   expect(c.configs.has("samsung-galaxy-s25-1024")).toBe(false);expect(network).not.toHaveBeenCalled();console.log("Catalogue independent: "+c.models.size+" models / "+c.configs.size+" configurations");}
   finally {db.close();}
  });
 });
@@ -121,11 +124,22 @@ describe("sealed local proposal",()=>{
   fs.mkdirSync(path.join(out,key));expect(()=>sealLocalProposal(out,repo,key,{},{})).toThrow(/incomplet/);
  });
 });
+function writeFixtureSources(repo:string,data:Record<string,unknown>,snapshot=false) {
+ const folder=path.join(repo,"data/sources");
+ fs.mkdirSync(path.join(folder,"releves-sources"),{recursive:true});
+ const release=snapshot?[{label:"Galaxy Fixture",releaseDate:"2026-01-01"}]:[];
+ const extra:Record<string,unknown>={"preuves-acquises.json":{models:{}},"capacites-pilote-officiel.json":{capacites:[]},"icecat-variantes.json":{variants:[]},
+  "catalog-proofs.json":{additions:[],models:snapshot?{"samsung-galaxy-fixture":{france:{url:"https://www.samsung.com/fr/fixture"}}}:{}},
+  "releves-sources/endoflife-iphone.json":{data:{result:{releases:[]}}},
+  "releves-sources/endoflife-samsung-mobile.json":{data:{result:{releases:release}}},
+  "releves-sources/endoflife-pixel.json":{data:{result:{releases:[]}}}};
+ for(const [name,value] of Object.entries({...data,...extra}))fs.writeFileSync(path.join(folder,name),JSON.stringify(value,null,1)+"\n");
+}
 describe("end-to-end local pilot entrypoint, no true collection",()=>{
  it("verify native fixture + committed baseline + review-only ledger; identical run no duplicate write",async()=>{
   const repo=temp(),out=temp();fs.mkdirSync(path.join(repo,"data/sources"),{recursive:true});fs.mkdirSync(path.join(repo,".github/workflows"),{recursive:true});
   const data:Record<string,unknown>={"brands.json":{brands:[{id:"samsung",name:"Samsung"}]},"brand-policy.json":{excluded:[]},"editorial-models.json":{brands:{samsung:[["Galaxy Fixture","A","2026","classique"]]}},"fr-inventory.json":{models:[]},"catalog-proofs.json":{additions:[]},"specs.json":{fields:["storage"],models:{"samsung-galaxy-fixture":[[128]]}},"capacites-verifiees.json":{capacites:[]},"releves-prix.json":{_about:"fixture",observations:[]},"sources-prix.json":{sources:[]},"price-history.json":{},"shipping-policies.json":{}};
-  for(const [name,value] of Object.entries(data))fs.writeFileSync(path.join(repo,"data/sources",name),JSON.stringify(value,null,1)+"\n");
+  writeFixtureSources(repo,data);
   fs.writeFileSync(path.join(repo,workflowPath),"# fixture, not runnable\n");
   const git=(...args:string[])=>execFileSync("git",args,{cwd:repo,encoding:"utf8"}).trim();
   git("init","-q");git("add",".");git("-c","user.name=Fixture","-c","user.email=fixture@example.test","-c","commit.gpgsign=false","commit","-qm","fixture");
@@ -143,7 +157,8 @@ describe("end-to-end local pilot entrypoint, no true collection",()=>{
   const sources=names.map(id=>({id,label:id,kind:"boutique_officielle",reuse:"approuvee",basis:"fixture",conditions:"",scope:"",frequency:"",reviewedAt:null}));
   const sourcesJson={sources};
   const data:Record<string,unknown>={"brands.json":{brands:[{id:"samsung",name:"Samsung"}]},"brand-policy.json":{excluded:[]},"editorial-models.json":{brands:{samsung:[["Galaxy Fixture","A","2026","classique"]]}},"fr-inventory.json":{models:[]},"catalog-proofs.json":{additions:[]},"specs.json":{fields:["storage"],models:{"samsung-galaxy-fixture":[[128]]}},"capacites-verifiees.json":{capacites:[]},"releves-prix.json":{_about:"fixture",observations:[]},"sources-prix.json":sourcesJson,"price-history.json":{},"shipping-policies.json":{}};
-  for(const [name,value] of Object.entries(data))fs.writeFileSync(path.join(repo,"data/sources",name),JSON.stringify(value,null,1)+"\n");
+  data["editorial-models.json"]={brands:{}}; // this model is known only through the versioned snapshot and France proof
+  writeFixtureSources(repo,data,true);
   fs.writeFileSync(path.join(repo,workflowPath),"# fixture, not runnable\n");
   const git=(...args:string[])=>execFileSync("git",args,{cwd:repo,encoding:"utf8"}).trim();
   git("init","-q");git("add",".");git("-c","user.name=Fixture","-c","user.email=fixture@example.test","-c","commit.gpgsign=false","commit","-qm","fixture");

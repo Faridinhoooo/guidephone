@@ -262,6 +262,10 @@ const SOURCE_FILES = [
   "data/sources/shipping-policies.json", "data/sources/specs.json", "data/sources/editorial-models.json",
   "data/sources/fr-inventory.json", "data/sources/catalog-proofs.json", "data/sources/brands.json",
   "data/sources/brand-policy.json", "data/sources/capacites-verifiees.json",
+  "data/sources/preuves-acquises.json", "data/sources/capacites-pilote-officiel.json", "data/sources/icecat-variantes.json",
+  "data/sources/releves-sources/endoflife-iphone.json",
+  "data/sources/releves-sources/endoflife-samsung-mobile.json",
+  "data/sources/releves-sources/endoflife-pixel.json",
 ] as const;
 const hash = (bytes: Buffer | string) => createHash("sha256").update(bytes).digest("hex");
 export function bindBase(root: string, expectedCommit: string) {
