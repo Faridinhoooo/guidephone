@@ -2285,6 +2285,24 @@
         "checked": "2026-12-27",
         "commercial": "Lien marchand ; commission non vérifiée"
       }
+    ],
+    "samsung-galaxy-a05s": [
+      {
+        "id": "MBwujxROi44",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'affiliation ; mentions vidéo non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a06": [
+      {
+        "id": "jwrRHnYIID4",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
     ]
   }
 }
