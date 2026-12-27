@@ -2168,6 +2168,33 @@
         "checked": "2026-12-27",
         "commercial": "Vidéo d'un revendeur ; lien produit commercial"
       }
+    ],
+    "samsung-galaxy-a17-5g": [
+      {
+        "id": "18elsCTsihI",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
+    ],
+    "samsung-galaxy-a15-5g": [
+      {
+        "id": "MP-aGSJJsvk",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a16": [
+      {
+        "id": "vTTaiQIt4WI",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'affiliation ; commission déclarée"
+      }
     ]
   }
 }
