@@ -43,6 +43,9 @@ export function choiceCopy(c: Choice, first: Choice, a: Answers, today: Date): s
   if (p === "photo" || p === "video") {
     const test = camera(p,c), peer = camera(p,first), z = zoom(c), z0 = zoom(first);
     const aspect = p === "photo" ? "photo" : "vidéo";
+    const noScore = c.model.reviews?.[p]?.sources.length
+      ? `Des essais spécialisés existent ; aucun score DXOMARK en ${aspect} n’est intégré pour ce modèle.`
+      : `Aucun score DXOMARK en ${aspect} n’est intégré pour ce modèle.`;
     if (p === "photo" && z) fact = !other && !c.weakPrimary && !unknown && test && !test.twin
       ? `Pour les sujets éloignés, je te conseille ${le(c.model.name)}. Son téléobjectif ${fr(z)}× te permet de cadrer plus serré sans te rapprocher.`
       : `Avec son téléobjectif ${fr(z)}×, tu peux cadrer un sujet de loin.`;
@@ -53,18 +56,18 @@ export function choiceCopy(c: Choice, first: Choice, a: Answers, today: Date): s
         limit ||= `En ${aspect}, DXOMARK lui donne ${test.score} points contre ${peer.score} pour ${le(ref)}.`;
       else if (other && peer && !peer.twin && !limit) fact = `En ${aspect}, DXOMARK lui donne ${test.score} points contre ${peer.score} pour ${le(ref)}.`;
       else if (!fact || (other && (!peer || peer.twin))) fact = `DXOMARK lui attribue ${test.score} points en ${aspect} sur ce modèle.`;
-    } else if (test?.twin) limit ||= `Le test ${aspect} porte sur un modèle voisin, pas sur cet appareil.`;
+    } else if (test?.twin) limit ||= `Le score DXOMARK en ${aspect} provient d’un modèle voisin, pas d’un test DXOMARK de cet appareil.`;
     if (other && p === "photo" && z && z0 && z < z0) {
       limit ||= `Pour les sujets éloignés, ${le(ref)} garde l’avantage avec son zoom ${fr(z0)}× contre ${fr(z)}×.`;
       fact = s.ois === true ? "Sa stabilisation optique aide à photographier à main levée." : "";
     }
-    if (!test && !fact && !limit) limit = `Nous manquons de tests pour juger la qualité ${aspect}.`;
+    if (!test && !fact && !limit) limit = noScore;
     if (!benefit && other && !test?.twin && a.priorities.includes("autonomie") && number(s.charge_w) && number(first.model.specs.charge_w) &&
         Number(s.charge_w) > Number(first.model.specs.charge_w))
       benefit = `Pour la recharge, il accepte jusqu’à ${s.charge_w} W contre ${first.model.specs.charge_w} W pour ${le(ref)}.`;
     if (benefit && limit && !unknown && !test?.twin) fact = "";
     if (!test && !limit && c.coverage?.[p] === "fiche" && !(p === "photo" && a.preferZoom && z))
-      limit = p === "photo" ? "Nous n’avons pas de mesure directe du rendu photo." : "Nous n’avons pas de mesure directe du rendu vidéo.";
+      limit = noScore;
   } else if (p === "autonomie") {
     if (hours) fact = `L’étiquette énergie indique ${fr(hours)} h d’autonomie à neuf.`;
     else if (number(s.battery_mah)) fact = `La batterie offre ${fr(Number(s.battery_mah))} mAh, sans durée mesurée comparable.`;

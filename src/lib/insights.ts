@@ -258,11 +258,32 @@ export function parseDuel(slug: string): [string, string] | null {
   return [parts[0], parts[1]];
 }
 
-/** Paires de duels à publier : chaque modèle face à ses alternatives, sans doublon. */
+// Sélection éditoriale limitée aux duels utiles même sans prix comparable.
+const EDITORIAL_DUEL_PAIRS = [
+  ["redmi-17-5g", "redmi-note-17-5g"],
+  ["apple-iphone-17-pro", "apple-iphone-18-pro"],
+] as const;
+
+function editorialDuelPairs(pool: readonly AltCandidate[]): [string, string][] {
+  const available = new Set(pool.map(m => m.id));
+  return EDITORIAL_DUEL_PAIRS.filter(([a, b]) => available.has(a) && available.has(b))
+    .map(([a, b]) => [a, b]);
+}
+
+export function editorialDuelPeers(id: string, pool: readonly AltCandidate[]): AltCandidate[] {
+  const byId = new Map(pool.map(m => [m.id, m]));
+  return editorialDuelPairs(pool).flatMap(([a, b]) => a === id ? [byId.get(b)!] : b === id ? [byId.get(a)!] : []);
+}
+
+/** Paires de duels à publier : alternatives et sélection éditoriale, sans doublon. */
 export function duelPairs(pool: AltCandidate[]): [string, string][] {
   const seen = new Map<string, [string, string]>();
   for (const m of pool) for (const a of alternatives(m, pool)) {
     const slug = duelSlug(m.id, a.model.id);
+    if (!seen.has(slug)) seen.set(slug, slug.split(DUEL_SEP) as [string, string]);
+  }
+  for (const [a, b] of editorialDuelPairs(pool)) {
+    const slug = duelSlug(a, b);
     if (!seen.has(slug)) seen.set(slug, slug.split(DUEL_SEP) as [string, string]);
   }
   return [...seen.values()];

@@ -51,7 +51,7 @@ import { buildFaq } from "@/lib/faq";
 import { productJsonLd } from "@/lib/product-json-ld";
 import { zoomGlance } from "@/lib/photo-language";
 import { hasEditorialAutonomy } from "@/lib/autonomyReading";
-import { alternatives, verdict } from "@/lib/insights";
+import { alternatives, duelSlug, editorialDuelPeers, verdict } from "@/lib/insights";
 import { altPool } from "@/lib/alt-pool";
 import { loadHistory } from "@/lib/price-history";
 import { PriceHistory } from "@/components/PriceHistory";
@@ -311,6 +311,7 @@ export default async function Page({ params, searchParams }: Params) {
   const pool = altPool();
   const self = pool.find((x) => x.id === id);
   const alts = self ? alternatives(self, pool) : [];
+  const editorialPeers = editorialDuelPeers(id, pool).filter(peer => !alts.some(a => a.model.id === peer.id));
   const history = sel ? loadHistory()[sel.id] ?? {} : {};
   const affiliate = siteConfig().affiliate;
 
@@ -672,6 +673,20 @@ export default async function Page({ params, searchParams }: Params) {
       </div>}
 
       {!announced && <Alternatives id={id} items={alts} thumbs={thumbnails()} />}
+      {!announced && editorialPeers.length > 0 && (
+        <section aria-labelledby="duels-editoriaux" className="mt-12">
+          <h2 id="duels-editoriaux" className="display text-2xl sm:text-3xl">À comparer aussi</h2>
+          <ul className="mt-3 space-y-2">
+            {editorialPeers.map(peer => (
+              <li key={peer.id}>
+                <Link href={`/duel/${duelSlug(id, peer.id)}`} className="inline-flex min-h-[44px] items-center gap-1 text-sm underline underline-offset-2 hover:text-red">
+                  Comparer avec {peer.name} <IconNext />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {!announced && faqBlock}
       <CompareTray />
     </div>

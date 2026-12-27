@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alternatives, duelPairs, duelSlug, parseDuel, verdict, type AltCandidate } from "../src/lib/insights";
+import { alternatives, duelPairs, duelSlug, editorialDuelPeers, parseDuel, verdict, type AltCandidate } from "../src/lib/insights";
 import { record, stats, type History } from "../src/lib/price-history";
 import { securityDeadline } from "../src/lib/support";
 import { support, TODAY } from "./fixtures";
@@ -132,6 +132,32 @@ describe("duels", () => {
     expect(parseDuel("nimporte-quoi")).toBeNull();
     const pool = [phone("x", 600, 70), phone("y", 480, 64)];
     expect(duelPairs(pool)).toEqual([["x", "y"]]);
+  });
+  it("publie les deux duels éditoriaux exacts sans prix et relie les quatre fiches", () => {
+    const redmi = phone("redmi-17-5g", null, 50);
+    const note = phone("redmi-note-17-5g", null, 65);
+    const iphone17 = phone("apple-iphone-17-pro", null, 85, 6.3, "ios");
+    const iphone18 = phone("apple-iphone-18-pro", null, 90, 6.3, "ios");
+    const pool = [redmi, note, iphone17, iphone18];
+    expect(duelPairs(pool).map(([a,b]) => duelSlug(a,b))).toEqual([
+      "redmi-17-5g-vs-redmi-note-17-5g",
+      "apple-iphone-17-pro-vs-apple-iphone-18-pro"
+    ]);
+    for (const [a,b] of [[redmi,note],[note,redmi],[iphone17,iphone18],[iphone18,iphone17]]) {
+      expect(editorialDuelPeers(a.id,pool).map(m => m.id)).toEqual([b.id]);
+      expect(editorialDuelPeers(a.id,[b])).toEqual([]);
+      expect(editorialDuelPeers(a.id,[a])).toEqual([]);
+    }
+    const homonym = {...phone("redmi-note-17-pro-5g",null,90),name:"redmi-note-17-5g"};
+    expect(duelPairs([redmi,homonym])).toEqual([]);
+    expect(editorialDuelPeers(redmi.id,[redmi,homonym])).toEqual([]);
+    expect(editorialDuelPeers(homonym.id,[redmi,note,homonym])).toEqual([]);
+  });
+  it("ne duplique pas un duel éditorial déjà créé par les alternatives tarifaires", () => {
+    const a=phone("redmi-17-5g",600,70), b=phone("redmi-note-17-5g",480,64);
+    expect(alternatives(a,[a,b]).map(x => x.model.id)).toContain(b.id);
+    expect(duelPairs([a,b])).toEqual([[a.id,b.id]]);
+    expect(editorialDuelPeers(a.id,[a,b]).filter(peer => !alternatives(a,[a,b]).some(x => x.model.id === peer.id))).toEqual([]);
   });
 });
 
