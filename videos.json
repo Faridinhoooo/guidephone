@@ -531,6 +531,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "google-pixel-fold": [
+      {
+        "id": "paUyDfFERlU",
+        "channel": "Nils Ahrensmeier",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test allemand, modèle UE importé ; affiliation déclarée dans l’article associé"
+      }
+    ],
     "honor-400": [
       {
         "id": "XIno0J_JtC8",
@@ -556,6 +565,15 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Téléphone envoyé par Phonedroid ; lien marchand, relation commerciale non précisée"
+      }
+    ],
+    "honor-400-smart-5g": [
+      {
+        "id": "gIdgMoWiv3s",
+        "channel": "Monsieur GRrr",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Promotion rémunérée déclarée"
       }
     ],
     "honor-600": [
@@ -592,6 +610,15 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "honor-magic6-pro": [
+      {
+        "id": "Q0Q0De3Sy20",
+        "channel": "Frandroid",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Appareil prêté, mentions commerciales non vérifiées"
       }
     ],
     "honor-magic7-lite": [
@@ -666,6 +693,15 @@
         "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
       }
     ],
+    "motorola-edge-60-fusion": [
+      {
+        "id": "ait4dNPyd_Q",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens marchands ; commission non vérifiée"
+      }
+    ],
     "motorola-edge-60-neo": [
       {
         "id": "i-Djbd3Yy24",
@@ -720,6 +756,51 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "motorola-moto-e15": [
+      {
+        "id": "Gv3cqWUByzE",
+        "channel": "I'm CheCo Tech",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test anglais, variante 2/64 Go ; liens affiliés déclarés"
+      }
+    ],
+    "motorola-moto-g05": [
+      {
+        "id": "N4cHPr6DF4U",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test en anglais (Royaume-Uni) ; aucune mention commerciale repérée"
+      }
+    ],
+    "motorola-moto-g06": [
+      {
+        "id": "C4gDd9u81Ac",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g06-power": [
+      {
+        "id": "v1n1yOfhPdQ",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test en anglais, version Royaume-Uni 64 Go ; aucune mention commerciale repérée"
+      }
+    ],
+    "motorola-moto-g15": [
+      {
+        "id": "F4iWYvku7M0",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Produit tagué ; mentions commerciales non vérifiées"
+      }
+    ],
     "motorola-moto-g35-5g": [
       {
         "id": "NVDVSBnNDR0",
@@ -727,6 +808,87 @@
         "manual": true,
         "checked": "2026-12-26",
         "commercial": "Produit déclaré acheté ; mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g56-5g": [
+      {
+        "id": "8jHmbBGS_As",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g57": [
+      {
+        "id": "EMbCZzSEkvw",
+        "channel": "Scimmiati di Tecnologia - Alessandro Fiorilla",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien Amazon ; affiliation non vérifiée"
+      }
+    ],
+    "motorola-moto-g57-power": [
+      {
+        "id": "0HHq7V5QYJ8",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g67": [
+      {
+        "id": "hjNCBqlamNA",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "motorola-moto-g75-5g": [
+      {
+        "id": "mAYpvhS0eW8",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g77": [
+      {
+        "id": "Imj9LgYZkuk",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "motorola-moto-g86-5g": [
+      {
+        "id": "NhphNbU5at4",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens marchands ; commission non vérifiée"
+      }
+    ],
+    "motorola-moto-g86-power-5g": [
+      {
+        "id": "AK2piBpBgrk",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand eMAG ; commission non vérifiée"
+      }
+    ],
+    "motorola-moto-g87": [
+      {
+        "id": "OKPlXBK_118",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
       }
     ],
     "motorola-razr-60": [
@@ -918,6 +1080,60 @@
         "commercial": "Liens marchands, affiliation non confirmée"
       }
     ],
+    "oppo-a5-pro": [
+      {
+        "id": "W4NWyoSuxbE",
+        "channel": "S-DIMENSION",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Prise en main testée en thaï (8/128 Go, modèle CPH2711) ; partenariat non précisé"
+      }
+    ],
+    "oppo-a5-pro-5g": [
+      {
+        "id": "8qmpCylf1xY",
+        "channel": "Urban Tecno",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test en espagnol ; promotion rémunérée et liens affiliés déclarés"
+      }
+    ],
+    "oppo-a6-pro-5g": [
+      {
+        "id": "lPX0LAW4lGE",
+        "channel": "Mobilissimo.ro",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
+    ],
+    "oppo-a6k": [
+      {
+        "id": "DcQPfFnT_NI",
+        "channel": "izziALNO",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test ukrainien, modèle CPH2891 ; lien marchand et cashback, rémunération non précisée"
+      }
+    ],
+    "oppo-find-n5": [
+      {
+        "id": "eEL8-QZGHCw",
+        "channel": "YugaTech",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en anglais, modèle global importé ; partenariat non précisé"
+      }
+    ],
+    "oppo-find-n6": [
+      {
+        "id": "vGbXj2xBWm4",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Version globale importée ; partenariat non précisé"
+      }
+    ],
     "oppo-find-x10": [
       {
         "id": "uuoUqC-xw9c",
@@ -970,6 +1186,15 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Non sponsorisée par le constructeur déclarée"
+      }
+    ],
+    "oppo-reno13": [
+      {
+        "id": "0WyDOu9VIM4",
+        "channel": "DaddyFamtech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; affiliation non vérifiée"
       }
     ],
     "oppo-reno13-f": [
@@ -1080,6 +1305,15 @@
         "commercial": "Partenariat Shale Deals et commission déclarés"
       }
     ],
+    "poco-c85": [
+      {
+        "id": "DRW-PF_GyCQ",
+        "channel": "Daniele Pintus",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'affiliation déclarés"
+      }
+    ],
     "poco-f7": [
       {
         "id": "JQbvBEq8Nj0",
@@ -1143,6 +1377,24 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "poco-m8": [
+      {
+        "id": "Nf38FBCsdSg",
+        "channel": "SmartphoneMan",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Article avec liens affiliés ; mentions vidéo non vérifiées"
+      }
+    ],
+    "poco-m8-pro": [
+      {
+        "id": "iHDlQcW-aeQ",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
+    ],
     "poco-x7": [
       {
         "id": "aDbQEkf_VOA",
@@ -1197,6 +1449,33 @@
         "commercial": "Promotion boutique propre et concours mentionnés"
       }
     ],
+    "realme-12-plus-5g": [
+      {
+        "id": "reDXOgqPQ6c",
+        "channel": "Cyberport",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Vidéo d'un revendeur ; lien produit commercial"
+      }
+    ],
+    "realme-12-pro-plus-5g": [
+      {
+        "id": "Y6asRb20jDc",
+        "channel": "Eric V",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien Amazon ; affiliation non vérifiée"
+      }
+    ],
+    "realme-14-5g": [
+      {
+        "id": "aidL4K_aqIw",
+        "channel": "HDblog",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Appareil fourni par la marque ; mentions vidéo non vérifiées"
+      }
+    ],
     "realme-14-pro-5g": [
       {
         "id": "xYe5LDgu8JI",
@@ -1215,6 +1494,24 @@
         "commercial": "Liens affiliés déclarés, vidéo non sponsorisée"
       }
     ],
+    "realme-14t-5g": [
+      {
+        "id": "wAckOTVw6nE",
+        "channel": "Techitnews",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "realme-16-5g": [
+      {
+        "id": "7ro_YDRiHlY",
+        "channel": "batista70",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
     "realme-16-pro-5g": [
       {
         "id": "k1vG9YvqFYM",
@@ -1231,6 +1528,15 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "realme-c100": [
+      {
+        "id": "wGbtggvwDqA",
+        "channel": "batista70",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test court italien, UE 5G ; liens Amazon, rémunération non précisée"
       }
     ],
     "realme-gt-6": [
@@ -1285,6 +1591,87 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Non sponsorisée déclarée ; liens affiliés déclarés"
+      }
+    ],
+    "realme-note-50": [
+      {
+        "id": "pZEwbHMS_-o",
+        "channel": "OffTech",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Test polonais, 3 Go/64 Go ; appareil fourni et conservé, sans obligation envers la marque"
+      }
+    ],
+    "redmi-15": [
+      {
+        "id": "Ce7kH3UIAao",
+        "channel": "Cmonavis 🇫🇷",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-15-5g": [
+      {
+        "id": "BFipkH3JhQc",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'achat ; affiliation non vérifiée"
+      }
+    ],
+    "redmi-15c": [
+      {
+        "id": "ysAvWbxCXX0",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-15c-5g": [
+      {
+        "id": "j8vy8B9354M",
+        "channel": "Bart Check",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en polonais, version européenne ; collaboration Orange déclarée"
+      }
+    ],
+    "redmi-17": [
+      {
+        "id": "0r60DSnv7kM",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
+      }
+    ],
+    "redmi-17-5g": [
+      {
+        "id": "cx9guzYBHN8",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien d’achat ; commission non vérifiée"
+      }
+    ],
+    "redmi-a5": [
+      {
+        "id": "gXODBChFCsE",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "redmi-a7-pro": [
+      {
+        "id": "A4v8olOBqI8",
+        "channel": "Aboz Review",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens affiliés déclarés"
       }
     ],
     "redmi-note-14": [
@@ -1377,6 +1764,15 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "redmi-note-17": [
+      {
+        "id": "i6In721SSK0",
+        "channel": "Mobileo PL",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Comparatif 4G/5G en polonais ; partenariat Play déclaré"
+      }
+    ],
     "redmi-note-17-5g": [
       {
         "id": "I5UpypUXaVo",
@@ -1404,6 +1800,51 @@
         "commercial": "Code coupon mentionné ; mentions commerciales non vérifiées"
       }
     ],
+    "samsung-galaxy-a05s": [
+      {
+        "id": "MBwujxROi44",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'affiliation ; mentions vidéo non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a06": [
+      {
+        "id": "jwrRHnYIID4",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a07": [
+      {
+        "id": "OBtNsaa3OEk",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
+    ],
+    "samsung-galaxy-a14": [
+      {
+        "id": "HenwW9Vlx0c",
+        "channel": "OutOfBit",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en italien ; appareil acheté ; affiliation Amazon déclarée"
+      }
+    ],
+    "samsung-galaxy-a14-5g": [
+      {
+        "id": "ts3NWIYn2GQ",
+        "channel": "Monsieur GRrr",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Liens d’affiliation déclarés ; lien vers les coques RhinoShield"
+      }
+    ],
     "samsung-galaxy-a15": [
       {
         "id": "fU72wID_c9Y",
@@ -1413,6 +1854,24 @@
         "commercial": "Mentions commerciales non vérifiées"
       }
     ],
+    "samsung-galaxy-a15-5g": [
+      {
+        "id": "MP-aGSJJsvk",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Mentions commerciales non vérifiées"
+      }
+    ],
+    "samsung-galaxy-a16": [
+      {
+        "id": "vTTaiQIt4WI",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Liens d'affiliation ; commission déclarée"
+      }
+    ],
     "samsung-galaxy-a16-5g": [
       {
         "id": "kvDH7v98Y1U",
@@ -1420,6 +1879,24 @@
         "manual": true,
         "checked": "2026-12-25",
         "commercial": "Liens affiliés possibles, commission déclarée"
+      }
+    ],
+    "samsung-galaxy-a17-5g": [
+      {
+        "id": "18elsCTsihI",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Lien marchand ; commission non vérifiée"
+      }
+    ],
+    "samsung-galaxy-a18": [
+      {
+        "id": "1kDyJyEQudE",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Non sponsorisée déclarée ; liens d'affiliation"
       }
     ],
     "samsung-galaxy-a25-5g": [
@@ -1728,6 +2205,24 @@
         "commercial": "Partenaire déclaré : Back Market"
       }
     ],
+    "samsung-galaxy-xcover7": [
+      {
+        "id": "GupEPjXwUqc",
+        "channel": "SmartWorld",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Affiliation déclarée sur le site ; mentions vidéo non vérifiées"
+      }
+    ],
+    "samsung-galaxy-xcover7-pro": [
+      {
+        "id": "wpn_Gw13Yh0",
+        "channel": "TCS GmbH",
+        "manual": true,
+        "checked": "2026-12-27",
+        "commercial": "Chaîne professionnelle ; mentions commerciales non vérifiées"
+      }
+    ],
     "samsung-galaxy-z-flip4": [
       {
         "id": "3340gFnSpnU",
@@ -1872,6 +2367,24 @@
         "commercial": "Sponsor déclaré : UGREEN NAS"
       }
     ],
+    "vivo-x300-pro": [
+      {
+        "id": "lABtSfWnGb8",
+        "channel": "eSavants",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en espagnol, version européenne 5440 mAh importée ; partenariat non précisé"
+      }
+    ],
+    "vivo-x300-ultra": [
+      {
+        "id": "4rWE4OWdO-A",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test non sponsorisé ; liens affiliés ; modèle européen, import hors France"
+      }
+    ],
     "xiaomi-14": [
       {
         "id": "-DILshieajA",
@@ -2005,510 +2518,6 @@
         "manual": true,
         "checked": "2026-12-27",
         "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "honor-magic6-pro": [
-      {
-        "id": "Q0Q0De3Sy20",
-        "channel": "Frandroid",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Appareil prêté, mentions commerciales non vérifiées"
-      }
-    ],
-    "motorola-moto-g57-power": [
-      {
-        "id": "0HHq7V5QYJ8",
-        "channel": "DaddyFamtech",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "motorola-moto-g75-5g": [
-      {
-        "id": "mAYpvhS0eW8",
-        "channel": "DaddyFamtech",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "oppo-reno13": [
-      {
-        "id": "0WyDOu9VIM4",
-        "channel": "DaddyFamtech",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien marchand ; affiliation non vérifiée"
-      }
-    ],
-    "realme-12-pro-plus-5g": [
-      {
-        "id": "Y6asRb20jDc",
-        "channel": "Eric V",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien Amazon ; affiliation non vérifiée"
-      }
-    ],
-    "motorola-moto-g87": [
-      {
-        "id": "OKPlXBK_118",
-        "channel": "Tech Spurt",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "motorola-moto-g77": [
-      {
-        "id": "Imj9LgYZkuk",
-        "channel": "Tech Spurt",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "poco-m8-pro": [
-      {
-        "id": "iHDlQcW-aeQ",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien marchand ; commission non vérifiée"
-      }
-    ],
-    "motorola-edge-60-fusion": [
-      {
-        "id": "ait4dNPyd_Q",
-        "channel": "Mobilissimo.ro",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens marchands ; commission non vérifiée"
-      }
-    ],
-    "motorola-moto-g56-5g": [
-      {
-        "id": "8jHmbBGS_As",
-        "channel": "Cmonavis 🇫🇷",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "redmi-15-5g": [
-      {
-        "id": "BFipkH3JhQc",
-        "channel": "Aboz Review",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens d'achat ; affiliation non vérifiée"
-      }
-    ],
-    "poco-m8": [
-      {
-        "id": "Nf38FBCsdSg",
-        "channel": "SmartphoneMan",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Article avec liens affiliés ; mentions vidéo non vérifiées"
-      }
-    ],
-    "samsung-galaxy-xcover7-pro": [
-      {
-        "id": "wpn_Gw13Yh0",
-        "channel": "TCS GmbH",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Chaîne professionnelle ; mentions commerciales non vérifiées"
-      }
-    ],
-    "oppo-a6-pro-5g": [
-      {
-        "id": "lPX0LAW4lGE",
-        "channel": "Mobilissimo.ro",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien marchand ; commission non vérifiée"
-      }
-    ],
-    "realme-16-5g": [
-      {
-        "id": "7ro_YDRiHlY",
-        "channel": "batista70",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "motorola-moto-g57": [
-      {
-        "id": "EMbCZzSEkvw",
-        "channel": "Scimmiati di Tecnologia - Alessandro Fiorilla",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien Amazon ; affiliation non vérifiée"
-      }
-    ],
-    "realme-14t-5g": [
-      {
-        "id": "wAckOTVw6nE",
-        "channel": "Techitnews",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "realme-12-plus-5g": [
-      {
-        "id": "reDXOgqPQ6c",
-        "channel": "Cyberport",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Vidéo d'un revendeur ; lien produit commercial"
-      }
-    ],
-    "samsung-galaxy-a17-5g": [
-      {
-        "id": "18elsCTsihI",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien marchand ; commission non vérifiée"
-      }
-    ],
-    "samsung-galaxy-a15-5g": [
-      {
-        "id": "MP-aGSJJsvk",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "samsung-galaxy-a16": [
-      {
-        "id": "vTTaiQIt4WI",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens d'affiliation ; commission déclarée"
-      }
-    ],
-    "motorola-moto-g86-5g": [
-      {
-        "id": "NhphNbU5at4",
-        "channel": "Mobilissimo.ro",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens marchands ; commission non vérifiée"
-      }
-    ],
-    "motorola-moto-g86-power-5g": [
-      {
-        "id": "AK2piBpBgrk",
-        "channel": "Mobilissimo.ro",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien marchand eMAG ; commission non vérifiée"
-      }
-    ],
-    "realme-14-5g": [
-      {
-        "id": "aidL4K_aqIw",
-        "channel": "HDblog",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Appareil fourni par la marque ; mentions vidéo non vérifiées"
-      }
-    ],
-    "samsung-galaxy-xcover7": [
-      {
-        "id": "GupEPjXwUqc",
-        "channel": "SmartWorld",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Affiliation déclarée sur le site ; mentions vidéo non vérifiées"
-      }
-    ],
-    "motorola-moto-g15": [
-      {
-        "id": "F4iWYvku7M0",
-        "channel": "DaddyFamtech",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Produit tagué ; mentions commerciales non vérifiées"
-      }
-    ],
-    "redmi-15": [
-      {
-        "id": "Ce7kH3UIAao",
-        "channel": "Cmonavis 🇫🇷",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "redmi-15c": [
-      {
-        "id": "ysAvWbxCXX0",
-        "channel": "Aboz Review",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "redmi-a5": [
-      {
-        "id": "gXODBChFCsE",
-        "channel": "Aboz Review",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "motorola-moto-g06": [
-      {
-        "id": "C4gDd9u81Ac",
-        "channel": "Cmonavis 🇫🇷",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "samsung-galaxy-a07": [
-      {
-        "id": "OBtNsaa3OEk",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien marchand ; commission non vérifiée"
-      }
-    ],
-    "samsung-galaxy-a05s": [
-      {
-        "id": "MBwujxROi44",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens d'affiliation ; mentions vidéo non vérifiées"
-      }
-    ],
-    "samsung-galaxy-a06": [
-      {
-        "id": "jwrRHnYIID4",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Mentions commerciales non vérifiées"
-      }
-    ],
-    "samsung-galaxy-a18": [
-      {
-        "id": "1kDyJyEQudE",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Non sponsorisée déclarée ; liens d'affiliation"
-      }
-    ],
-    "poco-c85": [
-      {
-        "id": "DRW-PF_GyCQ",
-        "channel": "Daniele Pintus",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens d'affiliation déclarés"
-      }
-    ],
-    "redmi-17-5g": [
-      {
-        "id": "cx9guzYBHN8",
-        "channel": "Aboz Review",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Lien d’achat ; commission non vérifiée"
-      }
-    ],
-    "motorola-moto-g67": [
-      {
-        "id": "hjNCBqlamNA",
-        "channel": "Aboz Review",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens affiliés déclarés"
-      }
-    ],
-    "redmi-note-17": [
-      {
-        "id": "i6In721SSK0",
-        "channel": "Mobileo PL",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Comparatif 4G/5G en polonais ; partenariat Play déclaré"
-      }
-    ],
-    "oppo-a5-pro-5g": [
-      {
-        "id": "8qmpCylf1xY",
-        "channel": "Urban Tecno",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Test en espagnol ; promotion rémunérée et liens affiliés déclarés"
-      }
-    ],
-    "honor-400-smart-5g": [
-      {
-        "id": "gIdgMoWiv3s",
-        "channel": "Monsieur GRrr",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Promotion rémunérée déclarée"
-      }
-    ],
-    "motorola-moto-g05": [
-      {
-        "id": "N4cHPr6DF4U",
-        "channel": "Tech Spurt",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Test en anglais (Royaume-Uni) ; aucune mention commerciale repérée"
-      }
-    ],
-    "motorola-moto-g06-power": [
-      {
-        "id": "v1n1yOfhPdQ",
-        "channel": "Tech Spurt",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Test en anglais, version Royaume-Uni 64 Go ; aucune mention commerciale repérée"
-      }
-    ],
-    "redmi-17": [
-      {
-        "id": "0r60DSnv7kM",
-        "channel": "Aboz Review",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens affiliés déclarés"
-      }
-    ],
-    "redmi-a7-pro": [
-      {
-        "id": "A4v8olOBqI8",
-        "channel": "Aboz Review",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Liens affiliés déclarés"
-      }
-    ],
-    "realme-note-50": [
-      {
-        "id": "pZEwbHMS_-o",
-        "channel": "OffTech",
-        "manual": true,
-        "checked": "2026-12-27",
-        "commercial": "Test polonais, 3 Go/64 Go ; appareil fourni et conservé, sans obligation envers la marque"
-      }
-    ],
-    "motorola-moto-e15": [
-      {
-        "id": "Gv3cqWUByzE",
-        "channel": "I'm CheCo Tech",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test anglais, variante 2/64 Go ; liens affiliés déclarés"
-      }
-    ],
-    "samsung-galaxy-a14": [
-      {
-        "id": "HenwW9Vlx0c",
-        "channel": "OutOfBit",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test en italien ; appareil acheté ; affiliation Amazon déclarée"
-      }
-    ],
-    "realme-c100": [
-      {
-        "id": "wGbtggvwDqA",
-        "channel": "batista70",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test court italien, UE 5G ; liens Amazon, rémunération non précisée"
-      }
-    ],
-    "oppo-a5-pro": [
-      {
-        "id": "W4NWyoSuxbE",
-        "channel": "S-DIMENSION",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Prise en main testée en thaï (8/128 Go, modèle CPH2711) ; partenariat non précisé"
-      }
-    ],
-    "samsung-galaxy-a14-5g": [
-      {
-        "id": "ts3NWIYn2GQ",
-        "channel": "Monsieur GRrr",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Liens d’affiliation déclarés ; lien vers les coques RhinoShield"
-      }
-    ],
-    "google-pixel-fold": [
-      {
-        "id": "paUyDfFERlU",
-        "channel": "Nils Ahrensmeier",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test allemand, modèle UE importé ; affiliation déclarée dans l’article associé"
-      }
-    ],
-    "vivo-x300-ultra": [
-      {
-        "id": "4rWE4OWdO-A",
-        "channel": "GSMArena Official",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test non sponsorisé ; liens affiliés ; modèle européen, import hors France"
-      }
-    ],
-    "oppo-find-n6": [
-      {
-        "id": "vGbXj2xBWm4",
-        "channel": "Tech Spurt",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Version globale importée ; partenariat non précisé"
-      }
-    ],
-    "vivo-x300-pro": [
-      {
-        "id": "lABtSfWnGb8",
-        "channel": "eSavants",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test en espagnol, version européenne 5440 mAh importée ; partenariat non précisé"
-      }
-    ],
-    "oppo-find-n5": [
-      {
-        "id": "eEL8-QZGHCw",
-        "channel": "YugaTech",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test en anglais, modèle global importé ; partenariat non précisé"
-      }
-    ],
-    "oppo-a6k": [
-      {
-        "id": "DcQPfFnT_NI",
-        "channel": "izziALNO",
-        "manual": true,
-        "checked": "2026-12-28",
-        "commercial": "Test ukrainien, modèle CPH2891 ; lien marchand et cashback, rémunération non précisée"
       }
     ]
   }
