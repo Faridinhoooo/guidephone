@@ -2420,6 +2420,15 @@
         "checked": "2026-12-28",
         "commercial": "Test anglais, variante 2/64 Go ; liens affiliés déclarés"
       }
+    ],
+    "samsung-galaxy-a14": [
+      {
+        "id": "HenwW9Vlx0c",
+        "channel": "OutOfBit",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en italien ; appareil acheté ; affiliation Amazon déclarée"
+      }
     ]
   }
 }
