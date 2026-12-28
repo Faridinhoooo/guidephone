@@ -806,13 +806,13 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
 
 /* Jour : réserver le blanc aux surfaces de lecture et aux photos. */
 :root:not([data-theme=dark]):has(.premium) {
-  --page:#f6f7f9;
+  --page:#edf2f9;
   --panel:#fff;
-  --panel-2:#f0f2f5;
+  --panel-2:#e8eef7;
   --panel-hover:#dee9fc;
-  --band:#e9f0fc;
+  --band:#e2ebfa;
   --soft:#e6efff;
-  --line:#dce0e6;
+  --line:#cdd8e8;
   --line-strong:#8398bb;
   --text:#191b20;
   --muted:#525964;
@@ -1047,6 +1047,9 @@ ol:has(.compare-art [data-display=generic])+.compare-note{display:block;margin:1
  */
 .premium :is(section, div, li, aside, details, nav, article).border-line:is(.bg-panel, .bg-panel\/70, .bg-panel\/40, .bg-panel-2),
 .premium .pj-card, .premium .pj-card:hover { border-color: transparent; }
+/* Jour : distinguer les cartes blanches du fond bleuté sans changer les accents ni le thème sombre. */
+:root:not([data-theme=dark]) .premium :is(section, div, li, aside, details, nav, article).border-line:is(.bg-panel, .bg-panel\/70, .bg-panel\/40, .bg-panel-2):not(.pj-best):not([data-range] .pj-card),
+:root:not([data-theme=dark]) .premium .pj-card:not(.pj-best):not([data-range] .pj-card) { border-color: var(--line); }
 .premium .link-arrow { background: none; padding: 0; color: var(--pj-blue); font-weight: 500; font-size: 1rem; }
 .premium .link-arrow:hover { background: none; text-decoration: underline; text-underline-offset: 3px; }
 .premium .link-arrow::after { content: "›"; font-size: 1.25em; line-height: 1; }
@@ -1179,7 +1182,7 @@ body { letter-spacing: -0.011em; }
 .premium .btn:not(:disabled):hover,
 .premium :is(.btn-primary, .btn-red):hover { box-shadow: none; transform: none; }
 .premium :is(.halo, .pj-glow, .hero-halo) { background: none; display: none; }
-:root[data-theme=light] .premium .studio { background: #fafafa; }
+:root[data-theme=light] .premium .studio { background: var(--panel); }
 :root[data-theme=dark] .premium .studio { background: #101115; }
 :root .premium main .studio .btn-red:not(:disabled) { background: #1659c7; }
 :root .premium main .studio .btn-red:not(:disabled):hover { background: #1049a9; }
