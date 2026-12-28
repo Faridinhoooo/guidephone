@@ -6,7 +6,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import { loadObservationsIntoDb } from "../scripts/prix/charger";
-import type { PriceObservation } from "../src/lib/dated-prices";
+import { latestDated, type PriceObservation } from "../src/lib/dated-prices";
 
 const T = new Date("2026-12-19T14:00:00Z");
 function obs(p: Partial<PriceObservation> & { at: string; price: number }): PriceObservation {
@@ -213,5 +213,95 @@ describe("offres de place de marché", () => {
       expect(loadObservationsIntoDb(db, root, T).offers).toBe(0);
       expect(db.prepare("SELECT seller,platform FROM offers WHERE price=270").get()?.seller).toBe("Vendeur B");
     } finally { db.close(); fs.rmSync(root, { recursive: true }); }
+  });
+});
+
+describe("actualisation d'une offre manuelle stable", () => {
+  const baseId = "manuel:fiche-stable";
+  const oldAt = "2026-12-17T05:37:23.492Z", nextAt = "2026-12-19T13:00:00.000Z";
+  const old = { ...obs({ at: oldAt, price: 254, shipping: 0, ramGb: 8, variantLabel: "Exact 128 Go noir" }), id: `${baseId}@${oldAt}` };
+  const next = { ...old, id: `${baseId}@${nextAt}`, observedAt: nextAt, importedAt: nextAt, price: 239, shipping: null };
+  function seed(list: PriceObservation[]) {
+    const {db,root}=setup(list);
+    db.prepare(`INSERT INTO configs(id,model_id,storage_gb) VALUES ('fictif-a-128','fictif-a',128)`).run();
+    db.prepare(`INSERT INTO offers(id,config_id,condition,seller,platform,price,mandatory_fees,shipping,grade,url,available,checked_at,source,is_test,market,stock,capacity_status,first_seen_at,is_demo,currency,variant_label,ram_gb)
+      VALUES(?,?,?,?,?,?,?,?,?,?,1,?,'manuel',0,'FR','en_stock','confirmee',?,0,'EUR',?,?)`).run(baseId,"fictif-a-128",old.condition,old.seller,old.platform??null,old.price,old.mandatoryFees,old.shipping,old.grade??null,old.url,oldAt,oldAt,old.variantLabel??null,old.ramGb??null);
+    const raw = () => db.prepare("SELECT id,price,shipping,checked_at,available FROM offers ORDER BY id").all().map(row=>({...row}));
+    const history=()=>db.prepare("SELECT count(*) n FROM price_observations").get()?.n;
+    const close=()=>{db.close();fs.rmSync(root,{recursive:true});};
+    return {db,root,raw,history,close};
+  }
+  it("renouvelle la fiche exacte sans changer ID, ancien prix/date, historique ni inventer les frais; rechargement idempotent",()=>{
+    const t=seed([next,old]);try{
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({observations:2,offers:1,superseded:1});
+      expect(t.raw()).toEqual([{id:baseId,price:254,shipping:0,checked_at:oldAt,available:0},{id:`releve:${next.id}`,price:239,shipping:null,checked_at:nextAt,available:1}]);
+      expect(t.history()).toBe(2);
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:0,superseded:0});
+      expect(t.history()).toBe(2);
+      // Une importation manuelle remet l'ancienne ligne disponible : la reprise la masque à nouveau.
+      t.db.prepare("UPDATE offers SET available=1 WHERE id=?").run(baseId);
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:0,superseded:1});
+      expect(live(t.db)).toEqual([{price:239,shipping:null,grade:null}]);
+    }finally{t.close()}
+  });
+  it("une rupture plus récente masque la base sans créer d'offre et conserve le relevé",()=>{
+    const t=seed([old,{...next,stock:"rupture"}]);try{
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:0,superseded:1});
+      expect(live(t.db)).toEqual([]);expect(t.history()).toBe(2);
+    }finally{t.close()}
+  });
+  it("collision ID avec vendeur, état, capacité, RAM, grade, plateforme, URL ou libellé distincts: aucun remplacement",()=>{
+    for(const delta of [{seller:"Autre"},{condition:"reconditionne" as const},{storageGb:256},{ramGb:12},{grade:"A"},{platform:"Place"},{url:"https://example.test/other"},{variantLabel:"Autre couleur"}]){
+      const t=seed([old,{...next,...delta}]);try{
+        expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:0,superseded:0});
+        expect(live(t.db)).toEqual([{price:254,shipping:0,grade:null}]);expect(t.history()).toBe(2);
+      }finally{t.close()}
+    }
+  });
+  it("un autre ID légitime pour une autre variante reste indépendant (pas de contournement de collision)",()=>{
+    const other={...next,id:`manuel:autre-fiche@${nextAt}`,storageGb:256,variantLabel:"Exact 256 Go noir",url:"https://example.test/other",price:269,shipping:0};
+    const t=seed([old,next,other]);try{
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:2,superseded:1});
+      expect(live(t.db)).toEqual([{price:239,shipping:null,grade:null},{price:269,shipping:0,grade:null}]);
+    }finally{t.close()}
+  });
+  it("ne dédouble pas un relevé de même date, ignore un plus ancien et un futur; une observation incertaine ne remplace pas",()=>{
+    const older="2026-12-16T13:00:00.000Z",future="2026-12-19T14:01:00.000Z";
+    const t=seed([old,{...next,id:`${baseId}@${older}`,observedAt:older},{...next,id:`${baseId}@${future}`,observedAt:future},{...next,variantCheck:"incertaine"}]);try{
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:0,superseded:0});
+      expect(live(t.db)).toEqual([{price:254,shipping:0,grade:null}]);expect(t.history()).toBe(4);
+    }finally{t.close()}
+  });
+  it("ne retire pas le nouveau relevé valide quand un futur ou une collision variante arrive ensuite",()=>{
+    const future="2026-12-19T14:01:00.000Z",later="2026-12-19T13:30:00.000Z";
+    const t=seed([old,next,{...next,id:`${baseId}@${future}`,observedAt:future},{...next,id:`${baseId}@${later}`,observedAt:later,ramGb:12}]);try{
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:1,superseded:1});
+      expect(live(t.db)).toEqual([{price:239,shipping:null,grade:null}]);
+    }finally{t.close()}
+  });
+  it("le prix daté reprend le dernier constat complet après trois jours, jamais le prix précédent ni des frais inconnus",()=>{
+    const t=seed([old,{...next,shipping:7}]);try{
+      loadObservationsIntoDb(t.db,t.root,T);
+      const history=()=>t.db.prepare("SELECT data FROM price_observations").all().map(row=>JSON.parse(String(row.data)) as PriceObservation);
+      expect(latestDated(history(),T,new Set(["src-ok"]))).toBeNull();
+      const expired=new Date("2026-12-23T14:00:00Z");
+      expect(latestDated(history(),expired,new Set(["src-ok"]))).toMatchObject({amount:246,observedAt:nextAt});
+      expect(latestDated(history().map(o=>o.id===next.id?{...o,shipping:null}:o),expired,new Set(["src-ok"]))).toBeNull();
+    }finally{t.close()}
+  });
+  it("une offre native non manuelle reste produite par son flux et ne se dédouble pas",()=>{
+    const t=seed([old,next]);try{
+      t.db.prepare("UPDATE offers SET source='flux-test' WHERE id=?").run(baseId);
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:0,superseded:0});
+      expect(live(t.db)).toEqual([{price:254,shipping:0,grade:null}]);
+    }finally{t.close()}
+  });
+  it("une nouvelle base manuelle vérifiée plus tard retire sa projection antérieure sans doublon",()=>{
+    const t=seed([old,next]);try{
+      loadObservationsIntoDb(t.db,t.root,T);
+      t.db.prepare("UPDATE offers SET price=230, checked_at=?, available=1 WHERE id=?").run("2026-12-19T13:30:00.000Z",baseId);
+      expect(loadObservationsIntoDb(t.db,t.root,T)).toMatchObject({offers:0,superseded:1});
+      expect(live(t.db)).toEqual([{price:230,shipping:0,grade:null}]);expect(t.history()).toBe(2);
+    }finally{t.close()}
   });
 });

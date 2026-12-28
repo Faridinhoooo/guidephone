@@ -50,7 +50,12 @@ export function loadObservationsIntoDb(db: DatabaseSync, root: string, today = n
   // Réappliquer ou retirer la déduction au rechargement, sans recréer ni réactiver une offre.
   const syncShipping = db.prepare("UPDATE offers SET shipping=? WHERE id=? AND source='releve-manuel' AND (shipping IS NULL OR shipping=0) AND shipping IS NOT ?");
   const cfg = db.prepare("INSERT INTO configs (id, model_id, storage_gb) VALUES (?,?,?) ON CONFLICT(id) DO NOTHING");
-  const hasOffer = db.prepare("SELECT 1 FROM offers WHERE id=?");
+  // L'ID stable de offers-manual.json peut représenter un constat plus ancien. Ne pas le réécrire :
+  // le relevé daté garde son propre ID et l'ancien prix reste traçable, mais n'est plus une offre disponible.
+  const baseOffer = db.prepare(`SELECT id, source, config_id, condition, seller, platform, grade, url, checked_at,
+    variant_label, ram_gb, is_test, is_demo, market, currency, capacity_status FROM offers WHERE id=?`);
+  const hideBase = db.prepare("UPDATE offers SET available=0 WHERE id=? AND source='manuel' AND available=1");
+  const hideProjection = db.prepare("UPDATE offers SET available=0 WHERE id=? AND source='releve-manuel' AND available=1");
   const offer = db.prepare(`INSERT INTO offers (id, config_id, condition, seller, platform, price, mandatory_fees, shipping, grade, url, available,
     checked_at, source, is_test, market, stock, capacity_status, first_seen_at, is_demo, currency, price_conditions, variant_label, ram_gb, variant_check)
     VALUES (?,?,?,?,?,?,?,?,?,?,?,?, 'releve-manuel', 0, 'FR', ?, 'confirmee', ?, 0, ?, ?, ?, ?, 'ok') ON CONFLICT(id) DO NOTHING`);
@@ -61,8 +66,7 @@ export function loadObservationsIntoDb(db: DatabaseSync, root: string, today = n
   // Une fiche de place de marché peut changer de vendeur principal sans changer d’URL.
   // Deux liens distincts, spécifiques à chaque vendeur, restent deux offres comparables.
   const keyOf = (o: PriceObservation) => [`${o.modelId}-${o.storageGb}`, o.condition, o.platform ?? "", o.platform ? "" : o.seller, o.grade ?? "", o.url].join("\u0001");
-  for (const o of list) if (approved.has(o.sourceId)) { const k = keyOf(o), cur = latestKey.get(k); if (!cur || o.observedAt > cur) latestKey.set(k, o.observedAt); }
-  const retire = db.prepare("UPDATE offers SET available=0 WHERE id LIKE 'releve:%' AND config_id=? AND condition=? AND IFNULL(platform,'')=? AND (platform IS NOT NULL AND platform<>'' OR seller=?) AND IFNULL(grade,'')=? AND url=? AND checked_at < ? AND available=1");
+  const retire = db.prepare("UPDATE offers SET available=0 WHERE id LIKE 'releve:%' AND config_id=? AND condition=? AND IFNULL(platform,'')=? AND (platform IS NOT NULL AND platform<>'' OR seller=?) AND IFNULL(grade,'')=? AND url=? AND julianday(checked_at) < julianday(?) AND available=1");
   let observations = 0, offers = 0, skipped = 0, superseded = 0;
   for (const raw of list) {
     if (!approved.has(raw.sourceId) || !hasModel.get(raw.modelId)) { skipped++; continue; }
@@ -77,8 +81,37 @@ export function loadObservationsIntoDb(db: DatabaseSync, root: string, today = n
     ins.run(o.id, configId, o.modelId, o.observedAt, o.sourceId, JSON.stringify(o));
     observations++;
     // Relevé manuel ou importé encore récent : offre comme les autres (les collecteurs ont déjà la leur).
+    const reason = rejectReason(o, today, approved);
+    const base = baseOffer.get(o.id.split("@")[0]);
+    const at = Date.parse(o.observedAt);
+    if (!Number.isFinite(at) || at > today.getTime()) continue;
+    if (base?.source === "manuel") {
+      // Seul le rapprochement manuel exact autorise le remplacement. Une collision d'ID sur un autre vendeur,
+      // une autre variante (RAM/libellé compris) ou un flux collecteur n'autorise jamais à masquer l'offre existante.
+      const sameListing = base.source === "manuel" && o.method === "manuel" && base.config_id === configId
+        && base.condition === o.condition && base.seller === o.seller && (base.platform ?? null) === (o.platform ?? null)
+        && (base.grade ?? null) === (o.grade ?? null) && base.url === o.url
+        && (base.variant_label ?? null) === (o.variantLabel ?? null) && (base.ram_gb ?? null) === (o.ramGb ?? null)
+        && base.is_test === 0 && base.is_demo === 0 && base.market === "FR" && base.currency === "EUR" && base.capacity_status === "confirmee";
+      if (!sameListing) continue;
+      const oldAt = Date.parse(String(base.checked_at));
+      if (!Number.isFinite(oldAt)) continue;
+      if (at <= oldAt) {
+        // Le fichier manuel peut avoir été actualisé depuis un précédent import du registre.
+        superseded += Number(hideProjection.run("releve:" + o.id).changes);
+        continue;
+      }
+      if (freshOfferOk(reason) || reason === "rupture chez le vendeur") {
+        superseded += Number(hideBase.run(base.id).changes);
+      } else continue;
+    }
+    // Une collision rejetée ou un constat réellement futur ne doit pas non plus retirer une projection valide.
+    const k = keyOf(o), cur = latestKey.get(k);
+    if (!cur || at > Date.parse(cur)) latestKey.set(k, o.observedAt);
+    // Les flux/collecteurs conservent leur offre native : aucune projection doublonnée.
+    if (base && base.source !== "manuel") continue;
     if ((o.method === "manuel" || o.method === "api" || o.method === "flux") && freshness(o.observedAt, today) === "actuel"
-      && freshOfferOk(rejectReason(o, today, approved)) && !hasOffer.get(o.id.split("@")[0])) {
+      && freshOfferOk(reason)) {
       // Compte seulement les offres réellement insérées (ON CONFLICT DO NOTHING : un rechargement n'en crée aucune).
       offers += Number(offer.run(`releve:${o.id}`, configId, o.condition, o.seller, o.platform ?? null, o.price, o.mandatoryFees, o.shipping, o.grade ?? null, o.url,
         o.stock === "rupture" ? 0 : 1, o.observedAt, o.stock, o.observedAt, o.currency, o.conditions ?? null, o.variantLabel ?? null, o.ramGb ?? null).changes);
