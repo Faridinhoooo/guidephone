@@ -24,7 +24,7 @@ export function datedCatalogVariant(model: { id: string; storages: number[]; dat
 }
 
 /** Un montant est indissociable de la configuration exacte retenue, sans modifier la règle de tri. */
-export type CatalogOffer = { amount: number; kind: PriceKind; storageGb: number };
+export type CatalogOffer = { checkedAt?: string; amount: number; kind: PriceKind; storageGb: number };
 
 export function preferCatalogOffer(current: CatalogOffer | null, candidate: CatalogOffer): CatalogOffer {
   if (!current || candidate.amount < current.amount) return candidate;

@@ -1,3 +1,4 @@
+import "./cards.css";
 import { catalogCardPrices, catalogPrice, datedCatalogVariant, inPriceBand, primaryCatalogPrice } from "@/lib/catalog-price";
 import { phoneVariantHref, validCompareVariant } from "@/lib/compareMeta";
 import { LAST_KNOWN_LABELS } from "@/lib/last-known-price";
@@ -205,7 +206,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             const first = new Set(shown.slice(0, 6).map((m) => m.id));
             if (!groups.length) return <p className="text-muted py-10 text-center">Aucun modèle ne correspond à ces critères. <Link className="underline" href="/catalogue">Voir les {all.length} modèles</Link></p>;
             const grid = (items: ModelSummary[], inRange = false) => (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                 {items.map((m) => <Card key={m.id} m={m} offerState={sp.offre} inRange={inRange} eager={first.has(m.id)} />)}
               </ul>
             );
@@ -280,7 +281,7 @@ const shortFamily = (family: string, brandName: string) => {
   if (/^\(.*\)$/.test(rest)) rest = rest.slice(1, -1);
   return rest ? rest.charAt(0).toLocaleUpperCase("fr") + rest.slice(1) : family;
 };
-const SUB = "text-xs text-text/70";
+
 
 function Card({ m, offerState, inRange = false, eager = false }: { m: ModelSummary; offerState?: string; inRange?: boolean; eager?: boolean }) {
   const fam = placeModel(m).family;
@@ -293,59 +294,67 @@ function Card({ m, offerState, inRange = false, eager = false }: { m: ModelSumma
   const primaryVariant = primaryCatalogPrice(prices)?.variant ?? datedVariant ?? historicalVariant;
   const score = typeof m.specs.chip_score === "number" ? m.specs.chip_score : null;
   const visual = cardVisual(m.thumb, m.form_factor, m.brand_id, m.id);
+  const href = phoneVariantHref(m.id, primaryVariant);
+  const reference = prices.length ? null : m.dated ?? (historicalVariant ? historical : null);
+  const format = m.form_factor === "pliable" ? "Pliable" : m.form_factor === "clapet" ? "À clapet" : m.form_factor === "durci" ? "Durci" : null;
+  const conditionLabel = (state: string) => state === "neuf" ? "Neuf" : "Reconditionné";
+  const variantLabel = (v: typeof primaryVariant) =>
+    [v && storageLabel(v.storageGb), v?.condition && conditionLabel(v.condition), format].filter(Boolean).join(" · ");
+
   return (
-    <li data-brand={m.brand_id} className="card-link gp-retail-catalogue-card group relative bg-panel border border-line rounded-2xl p-3 flex gap-3 hover:border-text/30 transition-colors">
-      <div className="absolute top-3 right-3 z-10"><CompareToggle round id={m.id} name={m.name} visual={visual} variant={primaryVariant} /></div>
-      <div className="absolute bottom-2 right-2 z-10"><Favorite compact id={m.id} name={m.name}/></div>
-        <div className="relative shrink-0 w-[92px] self-center">
-        <div data-fly className={`w-[92px] h-[124px] ${visual.type === "photo" ? "rounded-xl overflow-hidden" : ""}`}>
+    <li data-brand={m.brand_id} className="card-link gp-retail-catalogue-card gp-catalog-card">
+      <div className="gp-card-product">
+        <div data-fly className="gp-card-art">
           <PhoneVisual visual={visual} alt={m.name} className="w-full h-full" caption={false} stage bare eager={eager} />
         </div>
-        {score !== null && <span className="block text-center text-xs text-muted mt-1">Puissance <strong className="text-text tabular-nums">{score}/100</strong></span>}
-      </div>
-      <div className="min-w-0 flex-1 flex flex-col gap-1 pb-8">
-        {/* Dans une section de gamme, marque et gamme sont déjà dans l'en-tête : pas de surtitre. */}
-        {!inRange && (
-          <p className="text-xs text-muted font-semibold truncate pr-10">
-            {fam ? (startsWithBrand(fam.label, m.brand_name) ? fam.label : `${m.brand_name} · ${fam.label}`) : m.brand_name}
-          </p>
-        )}
-        <h4 className="font-semibold text-base leading-tight -mt-0.5 pr-9">
-          <Link href={phoneVariantHref(m.id, primaryVariant)} className="after:absolute after:inset-0 group-hover:text-red focus-visible:outline-none">{m.name}</Link>
-        </h4>
-        <p className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 pr-10 ${SUB}`}>
-          <span>{shortRelease(m.release_date)}</span>
-          {launch && <span title="Positionnement à sa sortie">· {launch} à sa sortie</span>}
-          {m.net5g === "non" && <span className="font-semibold text-text">· 4G</span>}
-          {m.form_factor && m.form_factor !== "classique" && <span>· {m.form_factor === "pliable" ? "Pliable" : m.form_factor === "clapet" ? "À clapet" : "Durci"}</span>}
-        </p>
-        {prices.length ? (
-          <ul className="flex flex-wrap gap-1.5 mt-0.5">
-            {prices.map((b) => (
-              <li key={b.condition} className="max-w-full">
-                <Link href={phoneVariantHref(m.id, b.variant)} className={`gp-retail-offer relative z-[1] inline-flex max-w-full min-h-[44px] flex-wrap content-center items-baseline gap-x-1.5 border rounded-md px-1.5 py-1 hover:underline ${b.condition === "neuf" ? "border-text/25" : "border-ok/50"}`} title={b.kind === "total" ? "frais inclus" : b.kind === "depart" ? "prix de départ" : "hors frais, livraison à vérifier"}>
-                  <span className="text-xs text-muted font-semibold">{b.condition === "neuf" ? "Neuf" : "Reconditionné"}{b.variant && ` · ${storageLabel(b.variant.storageGb)}`}</span>
-                  <span className="gp-retail-price text-sm tabular-nums whitespace-nowrap">{euros(b.amount)}</span>
-                  {b.kind !== "total" && <span className="text-[11px] text-warn font-semibold">{b.kind === "depart" ? "dès" : "hors frais"}</span>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          m.dated ? (
-            <p className={`${SUB} mt-0.5`} data-price-kind="date">Dernier prix relevé le {dateFr(m.dated.observedAt)}{datedVariant && <> · {storageLabel(datedVariant.storageGb)} · {datedVariant.condition === "neuf" ? "Neuf" : "Reconditionné"}</>} · <span className="tabular-nums font-semibold">{euros(m.dated.amount)}</span> · <span className="text-warn font-semibold">Prix et disponibilité à vérifier</span></p>
-          ) : historical && historicalVariant ? (
-            <p className={`${SUB} mt-0.5`} data-price-kind="historique">
-              {LAST_KNOWN_LABELS.lastSeen(dateFr(historical.observedAt))} · {storageLabel(historical.storageGb)} · {historical.condition === "neuf" ? "Neuf" : "Reconditionné"} · <span className="tabular-nums font-semibold">{euros(historical.amount)}</span>{historical.kind === "hors_frais" && " hors frais à confirmer"} · <span className="text-warn font-semibold">{LAST_KNOWN_LABELS.status(historical.status)} (historique)</span>
-            </p>
+        <div className="min-w-0">
+          {!inRange && <p>{fam ? (startsWithBrand(fam.label, m.brand_name) ? fam.label : m.brand_name + " · " + fam.label) : m.brand_name}</p>}
+          <h4><Link href={href}>{m.name}</Link></h4>
+          {prices.length ? prices.map((price) => {
+            const checked = price.condition === "neuf" ? m.newCheckedAt : m.refurbCheckedAt;
+            return (
+              <Link className="gp-card-current" data-price-kind="actuel" key={price.condition} href={phoneVariantHref(m.id, price.variant)}>
+                <span>{variantLabel(price.variant) || conditionLabel(price.condition)}</span>
+                <strong className="gp-card-amount">{price.kind === "depart" && "Dès "}{euros(price.amount)}</strong>
+                <span className={price.kind === "total" ? "gp-card-confirmed" : "gp-card-warning"}>
+                  {price.kind === "total" ? "Frais inclus" : price.kind === "depart" ? "Prix de départ" : "Hors frais à confirmer"}
+                </span>
+                {checked && <ReadingDate iso={checked} />}
+              </Link>
+            );
+          }) : reference ? (
+            <div data-price-kind={historical ? "historique" : "date"}>
+              <span>{variantLabel(primaryVariant)}</span>
+              <strong className="gp-card-amount">{euros(reference.amount)}</strong>
+              <span className="gp-card-flag">{historical && "Historique · "}Prix à vérifier</span>
+              <ReadingDate iso={reference.observedAt} />
+            </div>
           ) : (
-            <p className={`${SUB} mt-0.5`}>{m.priceNote?.kind === "rupture" ? `En rupture chez ${m.priceNote.seller}` : m.priceNote?.kind === "depart" ? "Prix « à partir de » à vérifier" : "Prix inconnu"}</p>
-          )
-        )}
-        <SpecGrid r={m.reliable} storages={m.storages} />
+            <div data-price-kind="absent">
+              {format && <p>{format}</p>}
+              <p className="gp-card-flag">{m.priceNote?.kind === "rupture" ? "En rupture chez " + m.priceNote.seller : m.priceNote?.kind === "depart" ? "Prix de départ à vérifier" : "Prix inconnu"}</p>
+            </div>
+          )}
+        </div>
+      </div>
+      {reference && <p className="gp-card-warning">
+        {historical?.kind === "hors_frais" && "Hors frais à confirmer · "}
+        {historical && historical.status !== "a_verifier" ? LAST_KNOWN_LABELS.status(historical.status) : "Disponibilité à vérifier"}
+      </p>}
+      <p>{[shortRelease(m.release_date), launch && launch + " à sa sortie", m.net5g === "non" && "4G"].filter(Boolean).join(" · ")}</p>
+      <SpecGrid r={m.reliable} storages={m.storages} score={score} />
+      <div className="gp-card-actions">
+        <CompareToggle className="gp-card-compare" id={m.id} name={m.name} visual={visual} variant={primaryVariant} />
+        <Link href={href} aria-label={"Voir la fiche de " + m.name}>Voir la fiche →</Link>
+        <Favorite compact id={m.id} name={m.name} />
       </div>
     </li>
   );
+}
+
+function ReadingDate({iso}: {iso: string}) {
+  const day = iso.slice(0, 10);
+  return <time dateTime={day} title={dateFr(day)}>Relevé le {Number(day.slice(8))} {shortRelease(day)}</time>;
 }
 
 const MONTHS_SHORT = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
@@ -356,33 +365,14 @@ function shortRelease(d: string | null) {
 }
 
 
-const ICONS: Record<string, React.ReactNode> = {
-  screen: <path d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3" />,
-  ram: <><rect x="2" y="5" width="12" height="6" rx="1" /><path d="M5 11v2M8 11v2M11 11v2M5 5V3M8 5V3M11 5V3" /></>,
-  hz: <path d="M1.5 8h2l1.5-4 2 8 2-6 1.5 2h4" />,
-  battery: <><rect x="1.5" y="4.5" width="11" height="7" rx="1.5" /><path d="M14.5 7v2" /></>,
-  storage: <><ellipse cx="8" cy="4" rx="5.5" ry="2" /><path d="M2.5 4v8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2V4" /></>,
-};
-
-/** Caractéristiques clés en grille avec icônes, uniquement si elles viennent d'une source officielle. */
-function SpecGrid({ r, storages }: { r: Record<string, unknown>; storages: number[] }) {
-  const n = (k: string) => (typeof r[k] === "number" ? (r[k] as number) : null);
-  const st = storages.filter((g) => g > 0);
-  const items: [string, string][] = [];
-  if (n("screen_in") !== null) items.push(["screen", `${String(n("screen_in")).replace(".", ",")}″`]);
-  if (n("ram_gb") !== null) items.push(["ram", `${n("ram_gb")} Go RAM`]);
-  if (n("refresh_hz") !== null) items.push(["hz", `${n("refresh_hz")} Hz`]);
-  if (n("battery_mah") !== null) items.push(["battery", `${n("battery_mah")!.toLocaleString("fr-FR")} mAh`]);
-  if (items.length < 4 && st.length) items.push(["storage", st.map((g) => (g >= 1024 ? `${g / 1024} To` : `${g} Go`)).join(" / ")]);
-  if (!items.length) return null;
-  return (
-    <ul className="mt-auto pt-1.5 grid grid-cols-2 gap-x-3 gap-y-1.5">
-      {items.slice(0, 4).map(([k, v]) => (
-        <li key={k} className="flex items-center gap-1.5 text-xs text-text/75 min-w-0">
-          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-muted" aria-hidden>{ICONS[k]}</svg>
-          <span className="truncate tabular-nums">{v}</span>
-        </li>
-      ))}
-    </ul>
-  );
+function SpecGrid({r, storages, score}: {r: Record<string, unknown>; storages: number[]; score: number | null}) {
+  const values = [
+    score !== null && "Puissance " + score + "/100",
+    typeof r.screen_in === "number" && r.screen_in.toLocaleString("fr-FR") + "″",
+    typeof r.ram_gb === "number" && r.ram_gb + " Go RAM",
+    typeof r.refresh_hz === "number" && r.refresh_hz + " Hz",
+    typeof r.battery_mah === "number" && r.battery_mah.toLocaleString("fr-FR") + " mAh",
+    storages.filter(gb => gb > 0).map(gb => storageLabel(gb).replace(" ", "\u00a0")).join(" / "),
+  ].filter(Boolean);
+  return values.length ? <p>{values.join(" · ")}</p> : null;
 }

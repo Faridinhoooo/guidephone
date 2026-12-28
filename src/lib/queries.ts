@@ -447,6 +447,8 @@ export interface ModelSummary extends ModelRow {
   newKind: PriceKind | null;
   refurbKind: PriceKind | null;
   /** Capacité de l’offre exacte ayant produit chacun de ces montants. */
+  newCheckedAt?: string;
+  refurbCheckedAt?: string;
   newStorageGb: number | null;
   refurbStorageGb: number | null;
   security_end: string | null;
@@ -484,14 +486,14 @@ export function catalogSummaries(): ModelSummary[] {
   // Prix le plus bas par état, présenté comme partout ailleurs (src/lib/price.ts) : coût total si les frais sont connus,
   // sinon prix affiché « hors frais ». À montant égal, une offre frais inclus passe devant.
   const prices = new Map<string, { neuf: CatalogOffer | null; reco: CatalogOffer | null }>();
-  for (const r of rows<{ model_id: string; storage_gb: number; condition: string; price: number; mandatory_fees: number | null; shipping: number | null; capacity_status: string }>(
-    `SELECT c.model_id, c.storage_gb, o.condition, o.price, o.mandatory_fees, o.shipping, o.capacity_status FROM offers o
+  for (const r of rows<{ model_id: string; storage_gb: number; condition: string; price: number; mandatory_fees: number | null; shipping: number | null; capacity_status: string; checked_at: string }>(
+    `SELECT c.model_id, c.storage_gb, o.checked_at, o.condition, o.price, o.mandatory_fees, o.shipping, o.capacity_status FROM offers o
       JOIN configs c ON c.id=o.config_id WHERE ${reliableOfferSql(catalogPolicy())}`)) {
     if (r.condition !== "neuf" && r.condition !== "reconditionne") continue;
     const p = priceStatus(r);
     const e = prices.get(r.model_id) ?? { neuf: null, reco: null };
     const k = r.condition === "neuf" ? "neuf" : "reco";
-    e[k] = preferCatalogOffer(e[k], { amount:p.amount, kind:p.kind, storageGb:r.storage_gb });
+    e[k] = preferCatalogOffer(e[k], { amount:p.amount, kind:p.kind, storageGb:r.storage_gb, checkedAt:r.checked_at });
     prices.set(r.model_id, e);
   }
   const sup = new Map(rows<{ model_id: string; security_end: string | null; security_end_precision: string | null; security_end_confirmed: number; level: string }>(
@@ -538,6 +540,7 @@ export function catalogSummaries(): ModelSummary[] {
     return {
       ...m, thumb: thumbs.get(m.id) ?? null, net5g: net.get(m.id) === "oui" ? "oui" : net.get(m.id) === "non" ? "non" : null, minNew: prices.get(m.id)?.neuf?.amount ?? null, minRefurb: prices.get(m.id)?.reco?.amount ?? null,
       newKind: prices.get(m.id)?.neuf?.kind ?? null, refurbKind: prices.get(m.id)?.reco?.kind ?? null,
+      newCheckedAt: prices.get(m.id)?.neuf?.checkedAt, refurbCheckedAt: prices.get(m.id)?.reco?.checkedAt,
       newStorageGb: prices.get(m.id)?.neuf?.storageGb ?? null, refurbStorageGb: prices.get(m.id)?.reco?.storageGb ?? null,
       security_end: s?.security_end ?? null, security_end_precision: s?.security_end_precision ?? null, security_end_confirmed: s?.security_end_confirmed ?? 0,
       specs: specs.get(m.id) ?? {}, storages: storages.get(m.id) ?? [],
