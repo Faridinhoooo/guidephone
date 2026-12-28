@@ -2483,6 +2483,24 @@
         "checked": "2026-12-28",
         "commercial": "Version globale importée ; partenariat non précisé"
       }
+    ],
+    "vivo-x300-pro": [
+      {
+        "id": "lABtSfWnGb8",
+        "channel": "eSavants",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en espagnol, version européenne 5440 mAh importée ; partenariat non précisé"
+      }
+    ],
+    "oppo-find-n5": [
+      {
+        "id": "eEL8-QZGHCw",
+        "channel": "YugaTech",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en anglais, modèle global importé ; partenariat non précisé"
+      }
     ]
   }
 }
