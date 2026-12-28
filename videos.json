@@ -801,6 +801,15 @@
         "commercial": "Produit tagué ; mentions commerciales non vérifiées"
       }
     ],
+    "motorola-moto-g17": [
+      {
+        "id": "CWSUPwE9Bfc",
+        "channel": "Leos Tech",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en allemand, modèle européen ; liens d’affiliation Amazon déclarés"
+      }
+    ],
     "motorola-moto-g35-5g": [
       {
         "id": "NVDVSBnNDR0",
