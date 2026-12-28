@@ -1134,6 +1134,15 @@
         "commercial": "Test ukrainien, modèle CPH2891 ; lien marchand et cashback, rémunération non précisée"
       }
     ],
+    "oppo-a6x": [
+      {
+        "id": "2L_OLkrQyoM",
+        "channel": "КТС UA",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test comparatif en ukrainien, revendeur KTC et code promo déclarés ; variante matérielle compatible France"
+      }
+    ],
     "oppo-find-n5": [
       {
         "id": "eEL8-QZGHCw",
