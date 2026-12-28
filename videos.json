@@ -2456,6 +2456,15 @@
         "checked": "2026-12-28",
         "commercial": "Liens d’affiliation déclarés ; lien vers les coques RhinoShield"
       }
+    ],
+    "google-pixel-fold": [
+      {
+        "id": "paUyDfFERlU",
+        "channel": "Nils Ahrensmeier",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test allemand, modèle UE importé ; affiliation déclarée dans l’article associé"
+      }
     ]
   }
 }
