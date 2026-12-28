@@ -2465,6 +2465,24 @@
         "checked": "2026-12-28",
         "commercial": "Test allemand, modèle UE importé ; affiliation déclarée dans l’article associé"
       }
+    ],
+    "vivo-x300-ultra": [
+      {
+        "id": "4rWE4OWdO-A",
+        "channel": "GSMArena Official",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test non sponsorisé ; liens affiliés ; modèle européen, import hors France"
+      }
+    ],
+    "oppo-find-n6": [
+      {
+        "id": "vGbXj2xBWm4",
+        "channel": "Tech Spurt",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Version globale importée ; partenariat non précisé"
+      }
     ]
   }
 }
