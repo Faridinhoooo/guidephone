@@ -801,6 +801,15 @@
         "commercial": "Produit tagué ; mentions commerciales non vérifiées"
       }
     ],
+    "motorola-moto-g15-power": [
+      {
+        "id": "VVFgDEcC56c",
+        "channel": "ТОП чи НІ",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test en ukrainien, matériel correspondant à la version européenne ; partenariat non précisé"
+      }
+    ],
     "motorola-moto-g17": [
       {
         "id": "CWSUPwE9Bfc",
