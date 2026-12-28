@@ -2411,6 +2411,15 @@
         "checked": "2026-12-27",
         "commercial": "Test polonais, 3 Go/64 Go ; appareil fourni et conservé, sans obligation envers la marque"
       }
+    ],
+    "motorola-moto-e15": [
+      {
+        "id": "Gv3cqWUByzE",
+        "channel": "I'm CheCo Tech",
+        "manual": true,
+        "checked": "2026-12-28",
+        "commercial": "Test anglais, variante 2/64 Go ; liens affiliés déclarés"
+      }
     ]
   }
 }
