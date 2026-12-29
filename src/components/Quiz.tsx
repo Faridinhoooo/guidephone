@@ -10,6 +10,7 @@ import { PREMIUM_AUTO_FROM } from "@/lib/weights";
 import { parseAnswers, toParams } from "@/lib/answers";
 import { QUIZ_DRAFT_KEY, QUIZ_LEGACY_KEY, QUIZ_RESULT_KEY, QUICK_STEPS, stepsFor, restoreMode, migrateLegacyStep, readDraft, quickFormat, type Step, type Mode } from "@/lib/quiz-session";
 import { SIZE_HELP } from "@/lib/size";
+import { additionalUseCases } from "@/lib/quiz-usage";
 import { budgetInput, parseBudget } from "@/lib/money";
 
 /** Montants proposés quand le visiteur arrive sans budget (mêmes repères que l’accueil). */
@@ -33,7 +34,7 @@ const USES: { id: UseCase; label: string }[] = [
   { id: "photo", label: "Prendre des photos" },
   { id: "video", label: "Filmer" },
   { id: "jeux", label: "Jouer" },
-  { id: "media", label: "Vidéos et réseaux sociaux" },
+  { id: "media", label: "Regarder des vidéos et consulter les réseaux sociaux" },
   { id: "travail", label: "Travailler" },
   { id: "appels", label: "Surtout appels et messages" },
 ];
@@ -94,7 +95,7 @@ function radioKeys(e: KeyboardEvent<HTMLDivElement>) {
 const TITLES: Record<Step, string> = {
   intensite: "Comment utilises-tu ton téléphone ?",
   etat: "Dans quel état ?",
-  usages: "Tu t'en sers surtout pour…",
+  usages: "Quels autres usages sont importants pour toi ?",
   priorites: "Tes priorités",
   taille: "Quel format préfères-tu ?",
   os: "iPhone ou Android ?",
@@ -103,7 +104,7 @@ const TITLES: Record<Step, string> = {
 const HINTS: Record<Step, string> = {
   intensite: "Ça nous aide à viser la bonne puissance et la bonne batterie.",
   etat: "Plusieurs réponses possibles.",
-  usages: "Coche ce qui te correspond. Tu peux aussi passer cette question.",
+  usages: "Tes priorités sont déjà prises en compte. Ajoute seulement d’autres usages, ou passe cette question.",
   priorites: "Choisis jusqu’à 3 priorités, dans l’ordre de leur importance.",
   taille: "On mettra en avant les téléphones de ce format. Si tu ne veux que ce format, tu pourras l'exiger à la dernière question.",
   os: "Choisis ton système ou compare les deux avec « Peu importe ».",
@@ -296,6 +297,8 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
   const steps = stepsFor(s.mode);
   const step = Math.max(0, Math.min(s.step, steps.length - 1));
   const current = steps[step];
+  const extraUses = additionalUseCases(s);
+  const visibleUses = USES.filter((u) => extraUses.includes(u.id));
   const isLast = step === steps.length - 1;
   const stepIdentity = choosing ? "selection" : `${s.mode}:${step}`;
   useEffect(() => {
@@ -592,7 +595,8 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
 
       {current === "usages" && (
         <div className="pj-quiz-duo grid sm:grid-cols-2 gap-3" role="group" aria-label="Usages">
-          {USES.map((u) => {
+          {visibleUses.length === 0 && <p className="text-sm text-muted sm:col-span-2">Tes réponses précédentes couvrent déjà tous ces usages.</p>}
+          {visibleUses.map((u) => {
             const on = s.usages.includes(u.id);
             return (
               <button key={u.id} type="button" className={card} aria-pressed={on}
@@ -811,7 +815,7 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
           </button>
         )}
         <button type="button" className="btn btn-primary" onClick={next} disabled={!budgetCheck.ok && !askBudget} aria-disabled={!budgetCheck.ok}>
-          {isLast ? "Voir mes résultats" : current === "usages" && !s.usages.length ? "Passer" : "Continuer"}
+          {isLast ? "Voir mes résultats" : current === "usages" && !visibleUses.some((u) => s.usages.includes(u.id)) ? "Passer" : "Continuer"}
         </button>
         {s.mode === "quick" && isLast && <button type="button" className="btn btn-ghost pj-quiz-refine" onClick={refine}>Affiner mes critères</button>}
       </div>

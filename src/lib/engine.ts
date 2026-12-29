@@ -14,6 +14,8 @@ import { PREMIUM_AUTO_FROM, PRIORITY_FLOOR, PRIORITY_FLOOR_MIN, SECURITY_MIN_MON
 import { sizeClass, sizeDistance } from "./size";
 import { measuredPriorityLeader } from "./measured-screen-evidence";
 import { positioning } from "./duelContext";
+import { USAGE_METRICS } from "./quiz-usage";
+export { USAGE_METRICS } from "./quiz-usage";
 export { sizeClass, SIZE_BOUNDS, SIZE_HELP } from "./size";
 
 /** Un prix non revu depuis 3 jours sort des recommandations : relevé quotidien, une journée d'échec tolérée. */
@@ -767,11 +769,6 @@ export function videoClass(specs: Record<string, unknown>): VideoClass | null {
   return null;
 }
 
-/** Critères mesurés associés à chaque usage déclaré. */
-export const USAGE_METRICS: Record<UseCase, Priority[]> = {
-  // « appels » : l'autonomie seulement. Le prix n'est jamais une qualité implicite (priorité prix ou mode économie).
-  photo: ["photo"], video: ["video"], jeux: ["jeux"], media: ["ecran", "autonomie"], travail: ["fluidite", "autonomie"], appels: ["autonomie"],
-};
 
 /** Score détaillé d'une entrée : contribution de chaque qualité et de chaque part du profil (somme = score). */
 export interface Scored<E extends TechnicalEntry = Entry> {
