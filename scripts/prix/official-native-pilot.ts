@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { inflateRawSync } from "node:zlib";
 import { independentOfficialCatalog } from "./official-catalog";
 import { proposeFromCheckout,guardProposedDiff,type VerifiedRun } from "./official-consumer";
-const REPO="Faridinhoooo/pickjust",PREFIX="/repos/"+REPO,WORKFLOW=".github/workflows/actualisation.yml";
+const REPO="Faridinhoooo/guidephone",PREFIX="/repos/"+REPO,WORKFLOW=".github/workflows/actualisation.yml";
 const MAX_ZIP=12_000_000,MAX_ENTRY=10_000_000;
 const hash=(bytes:string|Buffer)=>createHash("sha256").update(bytes).digest("hex");
 const fail=(reason:string):never=>{throw new Error("Pilote refusé : "+reason)};

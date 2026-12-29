@@ -12,7 +12,7 @@ import {captureKnownCatalog,bindBase} from "../scripts/prix/official-artifact";
 import {nativeEvidence,nativeGitHubReadOnly,unpackOfficialZip,sealLocalProposal,reviewOfficialRun,type PilotApproval,type GitHubReadOnly} from "../scripts/prix/official-native-pilot";
 const hash=(x:string|Buffer)=>createHash("sha256").update(x).digest("hex");
 const now=new Date("2026-12-25T05:10:00.000Z"),start="2026-12-25T05:00:00.000Z",end="2026-12-25T05:05:00.000Z";
-const prefix="/repos/Faridinhoooo/pickjust",workflowPath=".github/workflows/actualisation.yml";
+const prefix="/repos/Faridinhoooo/guidephone",workflowPath=".github/workflows/actualisation.yml";
 const dirs:string[]=[];
 afterEach(()=>{vi.unstubAllGlobals();for(const d of dirs.splice(0))fs.rmSync(d,{recursive:true,force:true});});
 function temp(){const d=fs.mkdtempSync(path.join(os.tmpdir(),"gp-native-fixture-"));dirs.push(d);return d;}
@@ -31,7 +31,7 @@ function zip(entries:Record<string,string>,method=8) {
 }
 function fixture(manifest="{}",observations="{}",commit="a".repeat(40),workflowBlob="b".repeat(40)){
  const a:PilotApproval={repositoryId:"17",workflowId:"31",approvedCommit:commit,workflowBlob,runId:"101",attempt:"1",artifactId:"123"};
- const repo={id:17,full_name:"Faridinhoooo/pickjust"};
+ const repo={id:17,full_name:"Faridinhoooo/guidephone"};
  const run={id:101,run_attempt:1,workflow_id:31,head_sha:commit,head_branch:"main",status:"completed",conclusion:"success",event:"schedule",path:workflowPath,repository:repo,head_repository:repo,run_started_at:start,updated_at:end};
  const zipped=zip({"manifest.json":manifest,"observations.json":observations});
  const art={id:123,name:"guidephone-official-101-1",size_in_bytes:zipped.length,digest:"sha256:"+hash(zipped),expired:false,created_at:"2026-12-25T05:04:59.000Z",updated_at:end,expires_at:"2026-12-31T05:00:00.000Z",workflow_run:{id:101,repository_id:17,head_repository_id:17,head_branch:"main",head_sha:commit}};

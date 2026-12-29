@@ -17,7 +17,7 @@ import { slugify } from "../../src/lib/text";
 /** Exact first scheduled invocation of the approved pilot; no dispatch or replay. */
 export function assertOfficialSchedule(env: Record<string, string | undefined>, schedule: unknown) {
   if (env.GITHUB_ACTIONS !== "true" || env.GITHUB_EVENT_NAME !== "schedule" ||
-      env.GITHUB_REF !== "refs/heads/main" || env.GITHUB_REPOSITORY !== "Faridinhoooo/pickjust" ||
+      env.GITHUB_REF !== "refs/heads/main" || env.GITHUB_REPOSITORY !== "Faridinhoooo/guidephone" ||
       env.GITHUB_RUN_ATTEMPT !== "1" || schedule !== "17 5 * * *") {
     throw new Error("Seule la première exécution planifiée du pilote officiel est admise");
   }

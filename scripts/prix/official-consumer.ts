@@ -73,7 +73,7 @@ export function assertAppendOnly(before: Store, after: Store, accepted: PriceObs
 }
 export function proposeOfficialArtifact(manifestText: string, observationsText: string, ctx: Context) {
   const r=ctx.run, now=ctx.now.toISOString();
-  if (r.verifiedOrigin!==true || r.repository!=="Faridinhoooo/pickjust" || r.workflowPath!==".github/workflows/actualisation.yml" ||
+  if (r.verifiedOrigin!==true || r.repository!=="Faridinhoooo/guidephone" || r.workflowPath!==".github/workflows/actualisation.yml" ||
       r.branch!=="main" || r.conclusion!=="success" || !/^[1-9]\d{0,19}$/.test(r.runId) || !/^[1-9]\d{0,4}$/.test(r.attempt) ||
       r.headSha!==ctx.base.commit || ctx.currentMain!==ctx.base.commit || !inside(r.createdAt,"2000-01-01T00:00:00.000Z",now) ||
       !inside(r.completedAt,r.createdAt,now) || sha(manifestText)!==r.manifestSha256)

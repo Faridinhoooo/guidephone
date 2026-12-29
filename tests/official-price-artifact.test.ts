@@ -68,7 +68,7 @@ function setup(overrides: Record<string, Value> = {}, runStatus = "ok") {
 }
 describe("admission du pilote officiel sans dispatch ni rejeu", () => {
   const valid = { GITHUB_ACTIONS: "true", GITHUB_EVENT_NAME: "schedule", GITHUB_REF: "refs/heads/main",
-    GITHUB_REPOSITORY: "Faridinhoooo/pickjust", GITHUB_RUN_ATTEMPT: "1" };
+    GITHUB_REPOSITORY: "Faridinhoooo/guidephone", GITHUB_RUN_ATTEMPT: "1" };
   it("admet exactement le premier passage planifié", () => {
     expect(() => assertOfficialSchedule(valid, "17 5 * * *")).not.toThrow();
   });

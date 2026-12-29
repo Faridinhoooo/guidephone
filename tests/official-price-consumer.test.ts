@@ -18,7 +18,7 @@ function setup(rows:PriceObservation[]=[row],prior:PriceObservation[]=[old]) {
   const base={commit:"a".repeat(40),tree:"b".repeat(40),blobs:{}};
   const known={models:new Set([model]),configs:new Set([model+"-128",model+"-256"])};
   const ctx:Context={now,base,currentMain:base.commit,known,sources:structuredClone(sources),register:{_about:"fixture",observations:prior},
-    run:{repository:"Faridinhoooo/pickjust",workflowPath:".github/workflows/actualisation.yml",branch:"main",conclusion:"success",
+    run:{repository:"Faridinhoooo/guidephone",workflowPath:".github/workflows/actualisation.yml",branch:"main",conclusion:"success",
       runId:"111",attempt:"1",headSha:base.commit,createdAt:start,completedAt:end,manifestSha256:"",verifiedOrigin:true}};
   const manifest={schema:"guidephone-official-price-artifact/v1",state:"review_required",runId:"111",attempt:"1",base,
     window:{startedAt:start,finishedAt:end},verificationRun:5,baseline:{models:known.models.size,configs:known.configs.size,sha256:sha(JSON.stringify({models:[...known.models].sort(),configs:[...known.configs].sort()}))},
