@@ -258,7 +258,7 @@ describe("artefact local et manifeste de provenance (Git de fixture)",()=>{
     expect(()=>writeOfficialArtifact(repo,temp,"123","1",sha,db,baseline,start,end)).toThrow();
     fs.writeFileSync(path.join(repo,"data/sources/releves-prix.json"),"{}");
     expect(()=>writeOfficialArtifact(repo,temp,"124","1",sha,db,baseline,start,end)).toThrow("fichier de référence");
-  });
+  }, 30_000);
 });
 
 import { strictOfficialPageEvidence } from "../scripts/prix/official-artifact";

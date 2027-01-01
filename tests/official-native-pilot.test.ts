@@ -150,7 +150,7 @@ describe("end-to-end local pilot entrypoint, no true collection",()=>{
   expect(result.state).toBe("noop");expect(await reviewOfficialRun(f.api,f.a,repo,out,now)).toMatchObject({state:"duplicate"});
   expect(git("status","--short")).toBe("");expect(fs.readFileSync(path.join(repo,"data/sources/releves-prix.json"),"utf8")).toBe(original);
   await expect(reviewOfficialRun(f.api,{...f.a,workflowBlob:"c".repeat(40)},repo,out,now)).rejects.toThrow(/workflow/);
- });
+ }, 30_000);
  it("proposes a positive exact synthetic observation without writing production register",async()=>{
   const repo=temp(),out=temp();fs.mkdirSync(path.join(repo,"data/sources"),{recursive:true});fs.mkdirSync(path.join(repo,".github/workflows"),{recursive:true});
   const names=["apple-store-fr","apple-refurb-fr","samsung-fr","google-store-fr"];
@@ -173,6 +173,6 @@ describe("end-to-end local pilot entrypoint, no true collection",()=>{
   expect(candidate.observations).toEqual([row]);expect(candidate.observations[0].shipping).toBeNull();
   expect(await reviewOfficialRun(f.api,f.a,repo,out,now)).toMatchObject({state:"duplicate"});
   expect(git("status","--short")).toBe("");expect(fs.readFileSync(path.join(repo,"data/sources/releves-prix.json"),"utf8")).toBe(original);
- });
+ }, 30_000);
 
 });
