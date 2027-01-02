@@ -4,11 +4,18 @@ import { positioning } from "./duelContext";
 import { SEGMENT_LABELS, segmentOf } from "./chips";
 
 const initialCategory = /^(?:Un |Une |Le |La |Cet |Cette )?(?:(?:ancien|ancienne|grand|grands|petit|compact|très|smartphone|modèle|téléphone|photophone|appareil|clapet|gaming|POCO|des) )*(?:de |d[’'])?(haut de gamme|milieu de gamme supérieur|milieu de gamme|entrée de gamme)\b/i;
+// Gammes auparavant explicitées par le résumé relu (lot éditorial 5.5.5).
+// Elles restent identiques lorsque le nouveau texte ne commence plus par ce libellé.
+const approvedLaunchRanges = new Map([
+  ["samsung-galaxy-s23-fe", "Haut de gamme"],
+  ["realme-14-pro-plus-5g", "Milieu de gamme supérieur"],
+  ["motorola-edge-60-fusion", "Milieu de gamme"],
+]);
 export function launchRangeLabel(id: string, summary?: string): string | null {
   // Un positionnement annoncé au début de l'avis relu précise la famille (ex. Redmi Note Pro+, Galaxy A5x).
   const explicit = summary?.match(initialCategory)?.[1];
   if (explicit) return explicit[0].toUpperCase() + explicit.slice(1).toLowerCase();
-  return positioning(id).label || null;
+  return (summary && approvedLaunchRanges.get(id)) || positioning(id).label || null;
 }
 
 /** Pour les explications comparatives uniquement, la gamme explicitée par l’avis affine la famille. */

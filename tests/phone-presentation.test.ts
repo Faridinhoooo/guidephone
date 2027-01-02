@@ -14,6 +14,17 @@ describe("Positionnement à la sortie et puissance aujourd’hui",()=>{
     expect(launchRangeLabel("poco-f8-ultra",approvedReview("poco-f8-ultra")?.summary)).toBe("Haut de gamme");
     expect(launchPosition("poco-f8-ultra","2025-11",approvedReview("poco-f8-ultra")?.summary)).toMatchObject({tier:3,top:true});
   });
+  it("conserve les gammes explicites des avis réécrits, sans changer les familles par défaut",()=>{
+    for (const [id,label,defaultLabel,tier] of [
+      ["samsung-galaxy-s23-fe","Haut de gamme","Milieu de gamme supérieur",3],
+      ["realme-14-pro-plus-5g","Milieu de gamme supérieur","Milieu de gamme",2],
+      ["motorola-edge-60-fusion","Milieu de gamme","Milieu de gamme supérieur",1],
+    ] as const) {
+      expect(launchRangeLabel(id,approvedReview(id)?.summary)).toBe(label);
+      expect(launchPosition(id,undefined,approvedReview(id)?.summary).tier).toBe(tier);
+      expect(launchRangeLabel(id)).toBe(defaultLabel);
+    }
+  });
   it("ne prétend pas connaître le classement de puissance sans indice",()=>{
     expect(phoneIntroduction(phone("apple-iphone-18-pro-max","iPhone 18 Pro Max","Apple","novembre 2026"))).not.toContain("puissance se situe");
     expect(phoneIntroduction(phone("inconnu","Inconnu","Autre",null,50))).not.toContain("gamme");

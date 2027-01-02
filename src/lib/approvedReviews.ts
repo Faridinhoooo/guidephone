@@ -498,7 +498,7 @@ const reviews = new Map<string, Review>([
   [
     "apple-iphone-14-pro-max",
     {
-      "summary": "Un grand modèle premium de 2022, particulièrement convaincant pour voir ses images et filmer longtemps. Il offre une autonomie remarquable sur un exemplaire en bon état, au prix d’un format lourd.",
+      "summary": "Ce 14 Pro Max reste intéressant si tu filmes souvent tes enfants ou tes sorties. C’est la génération qui a introduit le mode Action : les deux essais saluent son efficacité pour filmer en mouvement, avec une définition allant jusqu’à 2,8K. Il a donc encore un vrai argument vidéo face à des modèles récents non Pro. En reconditionné, je privilégierais surtout un exemplaire avec une batterie en bon état.",
       "sections": [
         {
           "label": "Photo",
@@ -777,7 +777,7 @@ const reviews = new Map<string, Review>([
   [
     "apple-iphone-16e",
     {
-      "summary": "L’iPhone plus accessible de 2025 mise sur la puissance et une bonne autonomie dans un format 6,1 pouces. En échange, il n’a qu’une seule caméra arrière et ne dispose pas de MagSafe.",
+      "summary": "Le 16e n’est pas juste un iPhone 16 avec un objectif en moins. Son modem C1, une première chez Apple, est associé à une très bonne endurance dans l’essai de Frandroid ; Clubic a aussi mesuré un gain face au 16. C’est le choix raisonnable si tu veux garder iOS sans chercher toutes les nouveautés. En revanche, si tu utilises déjà un support voiture MagSafe, attention : il faudra une coque adaptée.",
       "sections": [
         {
           "label": "Photo",
@@ -1250,7 +1250,7 @@ const reviews = new Map<string, Review>([
   [
     "google-pixel-9-pro-xl",
     {
-      "summary": "Le grand Google premium de 2024 combine un écran confortable, une photo très polyvalente et une endurance en progrès. La charge et les performances de jeu prolongé ne sont pas ses arguments principaux.",
+      "summary": "Le Pixel 9 Pro XL réussit particulièrement les photos de voyage : son téléobjectif ×5 fournit de beaux détails, et le ×10 reste convaincant dans les essais. Attention toutefois au ×30 : Google Photos peut reconstruire des détails par IA après la prise, ce n’est plus uniquement ce que le capteur a vu. Pour un souvenir fidèle, je resterais plutôt sur les focales intermédiaires. Le jeu très exigeant n’est pas sa spécialité.",
       "sections": [
         {
           "label": "Photo",
@@ -1374,7 +1374,7 @@ const reviews = new Map<string, Review>([
   [
     "google-pixel-10-pro-fold",
     {
-      "summary": "Le pliable Google de 2025 privilégie la lecture, les applications côte à côte et le grand écran occasionnel. Le format est sa vraie raison d’achat, plutôt que les performances photo absolues.",
+      "summary": "Ce Pixel pliable de 2025 apporte une avancée qui compte plus que quelques millimètres gagnés : il est certifié IP68, notamment contre la poussière. C’est rassurant pour un téléphone qui s’ouvre et se ferme toute la journée, sans le rendre invulnérable. J’aime son intérêt pour suivre un itinéraire et lire un message côte à côte. Si tu n’exploites jamais ce grand écran, la recharge relativement lente et le poids sont moins faciles à accepter.",
       "sections": [
         {
           "label": "Photo",
@@ -1626,7 +1626,7 @@ const reviews = new Map<string, Review>([
   [
     "samsung-galaxy-s23-fe",
     {
-      "summary": "Un haut de gamme accessible de 2023 qui permet de profiter d’un vrai zoom optique sans choisir le S23 standard. Il est un peu moins rassurant en autonomie et en performances soutenues.",
+      "summary": "Le S23 FE porte le nom de la série S23, mais sa puce européenne Exynos 2200 vient de la génération du Galaxy S22. Samsung l’a optimisée : elle reste correcte au quotidien, sans atteindre le même confort sous forte sollicitation que les meilleurs modèles de la période. Son vrai zoom ×3 mérite néanmoins l’attention. À prix proches, je comparerais d’abord le S23 classique, surtout si tu joues beaucoup.",
       "sections": [
         {
           "label": "Photo",
@@ -1781,7 +1781,7 @@ const reviews = new Map<string, Review>([
   [
     "samsung-galaxy-s24-ultra",
     {
-      "summary": "Un grand haut de gamme de 2024 adapté aux jeux exigeants, au zoom et à la prise de notes. Son écran et sa puissance en font un modèle complet si tu apprécies les téléphones imposants.",
+      "summary": "Ce qui distingue encore le S24 Ultra du S23 Ultra, c’est surtout son écran antireflet, pas une simple augmentation de luminosité. Frandroid a comparé les deux sous une même source lumineuse et Les Numériques confirme l’efficacité du traitement en laboratoire. Si tu consultes ton GPS en plein jour, tu comprendras mieux l’intérêt que dans une liste de caractéristiques. Pour le zoom très long, le résultat reste également convaincant malgré l’abandon du téléobjectif optique ×10 de son prédécesseur.",
       "sections": [
         {
           "label": "Photo",
@@ -2250,7 +2250,7 @@ const reviews = new Map<string, Review>([
   [
     "oneplus-15",
     {
-      "summary": "Un haut de gamme de fin 2025 pensé pour des performances rapides, de longues sessions de jeu et une autonomie remarquable. La photographie est davantage un compromis que sur les meilleurs photophones.",
+      "summary": "Le OnePlus 15 est particulièrement intéressant si tu veux un smartphone rapide qui tient longtemps loin d’une prise. 01net a mesuré plus de 31 heures d’autonomie en usage mixte, et Frandroid a constaté une recharge complète en 39 minutes. Il excelle également dans les jeux compatibles avec les 165 images par seconde. En revanche, si la photo de nuit est ta priorité, le OnePlus 13 reste plus convaincant.",
       "sections": [
         {
           "label": "Photo",
@@ -2274,6 +2274,14 @@ const reviews = new Map<string, Review>([
         {
           "name": "Les Numériques",
           "url": "https://www.lesnumeriques.com/telephone-portable/oneplus-15-p77357/test.html"
+        },
+        {
+          "name": "01net",
+          "url": "https://www.01net.com/tests/test-oneplus-15-avis-smartphone-premium.html"
+        },
+        {
+          "name": "GSMArena",
+          "url": "https://www.gsmarena.com/oneplus_15_vs_oneplus_13_review_battery_camera_price_compared-news-70589.php"
         }
       ]
     }
@@ -2467,7 +2475,7 @@ const reviews = new Map<string, Review>([
   [
     "poco-x8-pro-max",
     {
-      "summary": "Un grand smartphone de 2026 orienté puissance et autonomie, qui permet d’enchaîner les jeux et le multimédia avec beaucoup de marge. La photo reste plus simple que sur un haut de gamme spécialisé.",
+      "summary": "La particularité du X8 Pro Max, c’est sa batterie de 8 500 mAh, dans la version française testée. Elle ne sert pas uniquement à jouer ou regarder des séries plus longtemps : tu peux même recharger un autre appareil par câble grâce à la charge inversée de 27 W. Pour un trajet long, c’est un vrai avantage. En revanche, côté photo, il reste moins complet que les POCO équipés d’un téléobjectif.",
       "sections": [
         {
           "label": "Photo",
@@ -2812,7 +2820,7 @@ const reviews = new Map<string, Review>([
   [
     "samsung-galaxy-a36-5g",
     {
-      "summary": "Un milieu de gamme de 2025 qui privilégie un grand écran agréable et une expérience Samsung complète. Il convient à des usages ordinaires, mais la photo nocturne et le jeu exigeant ne sont pas ses points forts.",
+      "summary": "Si tu viens d’un Galaxy A35, l’A36 te fait gagner une recharge filaire à 45 W, mais perdre le lecteur microSD. C’est un vrai recul si tu conserves des années de photos hors du cloud : choisis ta capacité dès l’achat. L’endurance dans le test PCMark de Frandroid passe de 13 h 17 en 60 Hz à 11 h 36 en mode adaptatif. Ce ne sont pas des heures d’écran réel, mais cela donne une raison de ne pas miser uniquement sur sa batterie.",
       "sections": [
         {
           "label": "Photo",
@@ -3855,7 +3863,7 @@ const reviews = new Map<string, Review>([
   [
     "motorola-edge-60-fusion",
     {
-      "summary": "Un milieu de gamme de 2025 qui propose un bel écran et une endurance confortable pour le streaming et les messages. La photo reste plus simple que sur le Edge 60 doté d’un téléobjectif.",
+      "summary": "Le Motorola Edge 60 Fusion réintroduit quelque chose que son prédécesseur n’avait pas : un lecteur microSD. Si tu gardes des films ou de grosses bibliothèques de photos sur ton appareil, tu peux étendre le stockage jusqu’à 1 To sans reprendre un abonnement cloud. Le bel écran et la prise en main confortable comptent aussi. En revanche, les photos nocturnes en ultra grand-angle restent son point faible.",
       "sections": [
         {
           "label": "Photo",
@@ -4382,7 +4390,7 @@ const reviews = new Map<string, Review>([
   [
     "poco-f7-ultra",
     {
-      "summary": "Ce POCO de 2025 cherche à se rapprocher de l’expérience premium avec une puissance élevée et un bloc photo plus polyvalent. La batterie est moins remarquable que celles de certains POCO orientés endurance.",
+      "summary": "Le F7 Ultra ne mise pas sur la même recette que les POCO à batterie géante. Il combine une vraie polyvalence photo et une recharge de 120 W, avec même 50 W sans fil. Les évaluations de l’endurance ne convergent pas : Frandroid la trouve plutôt limitée, Les Numériques la juge excellente. Je le vois davantage comme un bon choix pour jouer et photographier en alternance, avec une prise accessible, que comme une promesse de deux jours loin du chargeur.",
       "sections": [
         {
           "label": "Photo",
@@ -4413,7 +4421,7 @@ const reviews = new Map<string, Review>([
   [
     "poco-f8-pro",
     {
-      "summary": "Un POCO de fin 2025 adapté aux jeux et au multimédia qui devient aussi plus polyvalent en photo. Un bon candidat pour ceux qui veulent privilégier la puissance sans négliger totalement les portraits.",
+      "summary": "Le F8 Pro corrige un manque du F7 Pro : il ajoute enfin un véritable téléobjectif ×2,5. Si tu veux un POCO rapide sans renoncer à des portraits bien cadrés, c’est un progrès important. En revanche, les essais de Frandroid et Notebookcheck relèvent tous deux une forte perte de puissance sous charge prolongée. Pour de longues parties compétitives, je ne me fierais donc pas uniquement à sa grosse puce.",
       "sections": [
         {
           "label": "Photo",
@@ -6235,7 +6243,7 @@ const reviews = new Map<string, Review>([
   [
     "poco-x8s",
     {
-      "summary": "Le X8s vise un public différent des X8 Pro : il tient mieux en main et mise sur l’endurance et un vrai téléobjectif plutôt que la puissance graphique.",
+      "summary": "Le X8s se démarque des X8 Pro par un écran plus compact de 6,35 pouces et un vrai téléobjectif. Smartzone a obtenu 24 h 14 au test PCMark à 60 Hz sur son exemplaire : prometteur, mais ce n’est pas une durée réelle d’utilisation garantie. Attention à la vidéo : ce test constate des problèmes de mise au point en mouvement. La transcription du test Andro-news sur la version mondiale rapporte une autre manipulation 4K sans blocage, sans lever cette réserve.",
       "sections": [
         {
           "label": "Photo",
@@ -6255,6 +6263,10 @@ const reviews = new Map<string, Review>([
         {
           "name": "Smartzone",
           "url": "https://www.smartzone.de/poco-x8s-test/"
+        },
+        {
+          "name": "Andro-news (transcription, version mondiale)",
+          "url": "https://www.youtube.com/watch?v=1g8FW9ka1tI&t=683s"
         }
       ]
     }
@@ -7545,7 +7557,7 @@ const reviews = new Map<string, Review>([
   [
     "realme-14-pro-plus-5g",
     {
-      "summary": "Un milieu de gamme supérieur de 2025 particulièrement polyvalent grâce à son téléobjectif, avec une autonomie convaincante et un grand écran.",
+      "summary": "Le realme 14 Pro+ est surtout intéressant dans sa gamme pour son téléobjectif périscopique ×3 : les deux essais apprécient ce cadrage, rare parmi ses concurrents directs. Pour les portraits ou les façades, c’est plus utile qu’un gros chiffre de mégapixels. De nuit, le zoom conserve des détails mais lisse certaines textures ; les couleurs peuvent aussi être trop flatteuses. Si tu aimes les photos proches de ce que tu vois, regarde les exemples avant de choisir.",
       "sections": [
         {
           "label": "Photo",
@@ -8212,7 +8224,7 @@ const reviews = new Map<string, Review>([
   [
     "samsung-galaxy-z-fold6",
     {
-      "summary": "Un pliant façon livre de 2024 adapté au multitâche, à la lecture et au travail en déplacement, avec un bloc photo moins ambitieux que le S24 Ultra.",
+      "summary": "Le Fold6 peut remplacer une petite tablette pour relire un document et l’annoter au S Pen. Mais contrairement au S24 Ultra, il n’a aucun rangement intégré pour le stylet, qu’il faut acheter à part. Ce détail change l’usage au quotidien si tu veux le sortir rapidement entre deux rendez-vous. Pour de la lecture et du multitâche sans stylet, son grand écran intérieur garde tout son intérêt.",
       "sections": [
         {
           "label": "Photo",
