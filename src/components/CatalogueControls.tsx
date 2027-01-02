@@ -19,7 +19,7 @@ function SearchIcon() { return <svg viewBox="0 0 24 24" width="18" height="18" a
 function FilterIcon() { return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M3 7h18M3 17h18"/><circle cx="8" cy="7" r="2.5" fill="var(--panel)"/><circle cx="16" cy="17" r="2.5" fill="var(--panel)"/></svg>; }
 
 function picked(sp:CatalogParams) { return Object.fromEntries(CATALOG_FILTER_KEYS.map(key=>[key,sp[key] ?? ""])) as Record<CatalogFilterKey,string>; }
-export function CatalogueControls({sp, years}:{sp:CatalogParams;years:string[]}) {
+export function CatalogueControls({sp, years, resetTotal, verifiedPrice=false}:{sp:CatalogParams;years:string[];resetTotal?:number;verifiedPrice?:boolean}) {
   const router=useRouter();
   const dlg=useRef<HTMLDialogElement>(null);
   const trigger=useRef<HTMLButtonElement>(null);
@@ -50,7 +50,7 @@ export function CatalogueControls({sp, years}:{sp:CatalogParams;years:string[]})
       </form>
       <button ref={trigger} type="button" className="gp-catalogue-filter-btn" aria-haspopup="dialog" aria-controls="catalogue-filters" onClick={open}><FilterIcon/><span>Filtres</span>{active.length>0&&<b aria-label={`${active.length} filtres actifs`}>{active.length}</b>}</button>
     </div>
-    {!!active.length&&<div className="gp-catalogue-active" aria-label="Filtres actifs">{active.map(key=><Link key={key} href={catalogHref(sp,{[key]:undefined})} aria-label={`Retirer le filtre ${labelFor(key)}`}><span>{labelFor(key)}</span><span aria-hidden>×</span></Link>)}</div>}
+    {(!!active.length || resetTotal!==undefined)&&<div className="gp-catalogue-active" aria-label="Filtres actifs">{verifiedPrice&&<span className="gp-catalogue-verified-price">Prix vérifié</span>}{active.map(key=><Link key={key} href={catalogHref(sp,{[key]:undefined})} aria-label={`Retirer le filtre ${labelFor(key)}`}><span>{labelFor(key)}</span><span aria-hidden>×</span></Link>)}{resetTotal!==undefined&&<Link href="/catalogue" className="gp-catalogue-reset" aria-label={`Tout effacer et voir les ${resetTotal} modèles`}>Tout effacer</Link>}</div>}
     <dialog ref={dlg} id="catalogue-filters" aria-labelledby="catalogue-filters-title" className="gp-catalogue-sheet" onClose={()=>trigger.current?.focus()}>
       <form method="get" action="/catalogue" className="gp-catalogue-sheet-form" onSubmit={apply}>
         {Object.entries({q:query,marque:sp.marque,gamme:sp.gamme}).filter(([,v])=>v).map(([k,v])=><input key={k} type="hidden" name={k} value={v}/>)}

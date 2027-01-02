@@ -21,7 +21,12 @@ describe("Titre stable du questionnaire", () => {
   });
   it("garde les liens directs et les titres de l’accueil et du guide", () => {
     const home = source("app/page.tsx"), guide = source("app/meilleurs-smartphones/page.tsx");
-    expect(home).toContain('Trouve le smartphone qui te correspond.</h1>');
+    expect(home.match(/<h1\b/g)).toHaveLength(1);
+    expect(home).toMatch(/<h1\b[^>]*><span className="gp-home-desktop-title">Trouve le smartphone qui te correspond\.<\/span><span className="gp-home-mobile-title">Trouve ton smartphone\.<\/span><\/h1>/);
+    const harmony = source("app/harmony.css");
+    expect(harmony).toMatch(/\.gp-home-mobile-title\s*,\s*\.gp-mobile-brand-menu\s*\{\s*display:\s*none/);
+    expect(harmony).toMatch(/\.gp-home-desktop-title\s*\{\s*display:\s*none/);
+    expect(harmony).toMatch(/\.gp-home-mobile-title\s*\{\s*display:\s*inline/);
     expect(home).toContain('Choisir devient simple.</p>');
     expect(home).toContain('Compare les smartphones selon ton budget et tes priorités.');
     expect(home).toContain('catalogue-super-saf.webp');

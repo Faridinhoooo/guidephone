@@ -1,3 +1,4 @@
+import "./quiz-design.css";
 import type { Metadata } from "next";
 import { Quiz } from "@/components/Quiz";
 import { parseAnswers } from "@/lib/answers";

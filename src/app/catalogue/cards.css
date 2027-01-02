@@ -57,3 +57,52 @@
   .gp-card-actions {gap:4px}
   .gp-card-art {height:113px}
 }
+
+/* Maquette catalogue : la densité vient de l'espace gagné, pas d'une police réduite. */
+.gp-catalogue-page {padding-block-start:18px}
+.gp-catalogue-page .gp-catalogue-top {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gp-catalogue-page .gp-catalogue-heading {display:flex;align-items:baseline;gap:14px;min-width:0;flex-wrap:wrap}
+.premium main .gp-catalogue-page .gp-catalogue-heading h1.display {font-size:clamp(28px,3vw,42px);line-height:1.12;margin:0;font-weight:650;letter-spacing:-.03em}
+.gp-catalogue-heading>p {font-size:14px;color:var(--muted)}
+.gp-catalogue-utilities {display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap;min-width:0}
+.gp-catalogue-page .pj-saved {margin:0;min-width:0}
+.gp-catalogue-page .pj-saved summary,.gp-catalogue-method summary {min-height:44px;display:flex;align-items:center;gap:4px;padding:8px 10px;font-size:13px;font-weight:600;cursor:pointer;color:var(--pj-blue);list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.gp-catalogue-page .pj-saved summary::-webkit-details-marker,.gp-catalogue-method summary::-webkit-details-marker {display:none}
+.gp-catalogue-page .pj-saved summary::after,.gp-catalogue-method summary::after {content:"";width:6px;height:6px;transform:rotate(45deg);border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;margin-inline-start:5px;margin-block-start:-3px}
+.gp-catalogue-page :is(.pj-saved,.gp-catalogue-method)[open] summary::after {transform:rotate(225deg);margin-block-start:3px}
+.gp-catalogue-method {min-width:0}
+.gp-catalogue-method>p {max-width:48ch;padding:12px;margin:6px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.45;color:var(--muted)}
+.gp-catalogue-page .pj-saved[open] {max-width:100%}
+.gp-catalogue-page .gp-catalogue-controls {margin-top:10px}
+.gp-catalogue-page .gp-catalogue-toolbar {gap:8px}
+.gp-catalogue-page :is(.gp-catalogue-search,.gp-catalogue-filter-btn) {border-radius:10px}
+.gp-catalogue-page .gp-catalogue-active {align-items:center;gap:6px;margin-top:6px}
+.gp-catalogue-page .gp-catalogue-active>a {border-radius:8px;padding-inline:10px}
+.gp-catalogue-page .gp-catalogue-active>a.gp-catalogue-reset {background:transparent;border-color:transparent;margin-inline-start:auto;text-decoration:underline;text-underline-offset:3px}
+.gp-catalogue-verified-price {display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:650;color:var(--ok);padding-inline:3px}
+.gp-catalogue-page .gp-catalogue-layout {margin-top:14px;gap:16px}
+.gp-catalogue-page .gp-catalogue-brand-strip {margin-top:8px}
+.gp-catalogue-brand-strip>a {min-height:44px;border-radius:10px}
+.gp-catalogue-page .gp-catalog-card {--gp-money-card:21px;padding:12px}
+.gp-catalogue-page .gp-card-actions {padding-top:8px}
+.gp-catalogue-page .gp-card-current :is(.gp-card-confirmed,.gp-card-warning) {display:inline-block;border-radius:5px;padding:1px 5px}
+.gp-catalogue-page .gp-card-current .gp-card-confirmed {background:color-mix(in srgb,var(--ok) 9%,var(--panel))}
+.gp-catalogue-page .gp-card-current .gp-card-warning {background:color-mix(in srgb,var(--card-warn) 8%,var(--panel))}
+@media(min-width:1600px) {
+  .premium main .gp-catalogue-page {max-width:1640px}
+  .gp-catalogue-page .gp-catalogue-layout {grid-template-columns:220px minmax(0,1fr)}
+  .gp-catalogue-page .gp-catalogue-results-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:639px) {
+  .premium main .gp-catalogue-page {padding:12px 12px 112px}
+  .gp-catalogue-page .gp-catalogue-top {display:block}
+  .gp-catalogue-page .gp-catalogue-heading {justify-content:space-between;gap:8px}
+  .gp-catalogue-page .gp-catalogue-heading>p {font-size:13px;flex:0 0 auto}
+  .gp-catalogue-page .gp-catalogue-utilities {margin-top:8px;gap:8px}
+  .gp-catalogue-page .gp-catalogue-utilities>* {flex:1 1 124px}
+  .gp-catalogue-page .gp-catalogue-utilities summary {justify-content:space-between;width:100%}
+  .gp-catalogue-page .gp-catalogue-controls {margin-top:8px}
+  .gp-catalogue-page .gp-catalogue-active>a {font-size:12px}
+  .gp-catalogue-page .gp-catalogue-layout {margin-top:12px}
+  .gp-catalogue-page .gp-catalogue-brand-strip {margin-inline:-12px;padding-inline:12px}
+}

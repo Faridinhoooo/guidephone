@@ -154,6 +154,40 @@ function restoreSystem(value: unknown): OsKey | null {
   return value === "ios" || value === "android" || value === "any" ? value : null;
 }
 
+const CHOICE_ART: Record<string, { tone: string; path: string }> = {
+  quick: { tone: "sky", path: "M13 2l-8 12h6l-1 8 9-12h-6z" },
+  full: { tone: "mint", path: "M8 5h12 M8 12h12 M8 19h12 M4 5h.01 M4 12h.01 M4 19h.01" },
+  neuf: { tone: "sky", path: "M7 3h10v18H7z M10 17h4 M19 2v4 M17 4h4" },
+  reconditionne: { tone: "mint", path: "M19 11a7 7 0 0 0-12-5L4 9 M4 4v5h5 M5 13a7 7 0 0 0 12 5l3-3 M20 20v-5h-5 M9 12l2 2 4-4" },
+  occasion: { tone: "peach", path: "M3 5h9l9 9-7 7-11-11z M7 9h.01 M15 7l4 4" },
+  any: { tone: "neutral", path: "M3 7h3l12 10h3 M18 14l3 3-3 3 M3 17h3l4-3 M14 10l4-3h3 M18 4l3 3-3 3" },
+  leger: { tone: "mint", path: "M4 13h16 M4 17h16 M4 9h8 M4 5h5" },
+  moyen: { tone: "sky", path: "M4 18v-6 M10 18V8 M16 18V4 M3 21h18" },
+  intensif: { tone: "peach", path: "M4 17l5-6 4 3 6-9 M16 5h3v3" },
+  compact: { tone: "sky", path: "M8 5h8v14H8z M11 16h2" },
+  standard: { tone: "sky", path: "M7 3h10v18H7z M10 18h4" },
+  grand: { tone: "sky", path: "M5 2h14v20H5z M10 19h4" },
+  pliable: { tone: "lilac", path: "M3 4h9v16H3z M12 4h9v16h-9 M12 5v14" },
+  ios: { tone: "neutral", path: "M7 2h10v20H7z M10 4h4 M10 19h4" },
+  android: { tone: "mint", path: "M4 14a8 8 0 0 1 16 0z M7 7L5 4 M17 7l2-3 M8 11h.01 M16 11h.01 M4 17v3 M20 17v3" },
+  photo: PRIORITY_LOOK.photo, video: PRIORITY_LOOK.video, jeux: PRIORITY_LOOK.jeux,
+  media: { tone: "lilac", path: "M3 5h18v14H3z M10 9l5 3-5 3z" },
+  travail: { tone: "sky", path: "M3 8h18v12H3z M9 8V5h6v3 M3 13h18" },
+  appels: { tone: "mint", path: "M7 3l4 5-3 3 5 5 3-3 5 4-3 4C10 22 2 14 3 6z" },
+  storage: { tone: "sky", path: "M4 5h16v14H4z M4 14h16 M7 17h.01 M10 17h.01" },
+  water: { tone: "sky", path: "M12 3c-3 5-7 8-7 12a7 7 0 0 0 14 0c0-4-4-7-7-12z M8 15a4 4 0 0 0 4 4" },
+  esim: { tone: "mint", path: "M6 3h8l4 4v14H6z M9 10h6v7H9z M12 10v7" },
+  dualsim: { tone: "lilac", path: "M3 5h7l3 3v11H3z M14 3h5l3 3v13h-7 M6 11h4v5H6z" },
+  fiveg: { tone: "sky", path: "M3 20h3v-4H3z M8 20h3v-8H8z M13 20h3V8h-3z M18 20h3V4h-3z" },
+  wireless: { tone: "mint", path: "M8 3h8v13H8z M10 13h4 M5 20h14 M10 7l3 1-2 2h3" },
+  none: { tone: "neutral", path: "M5 12l4 4 10-10" },
+};
+
+function ChoiceArt({ id }: { id: string }) {
+  const art = CHOICE_ART[id] ?? CHOICE_ART.any;
+  return <span aria-hidden="true" className="pj-choice-art" data-tone={art.tone}><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" focusable="false"><path d={art.path}/></svg></span>;
+}
+
 function Tick({ on, text, round }: { on: boolean; text?: string; round?: boolean }) {
   return (
     <span className="tick" aria-hidden style={{ borderRadius: round ? "999px" : "6px" }}>
@@ -456,11 +490,13 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
     <div className="pj-quiz pj-quiz-flow mx-auto max-w-3xl px-4 sm:px-6 py-8" data-quiz-mode="selection" {...capture}>
       <h2 ref={heading} tabIndex={-1} className="display pj-step-heading text-3xl sm:text-5xl mb-2">Nouvelle recherche</h2>
       <p className="text-muted mb-6">Choisis le parcours qui te convient.{initial.budget ? ` Ton budget maximum : ${budgetInput(initial.budget)} €.` : ""}</p>
-      <div className="grid gap-3">
+      <div className="pj-choice-grid pj-route-grid grid gap-3">
         <button type="button" className={card} onClick={() => begin("quick")}>
+          <ChoiceArt id="quick" />
           <span className="min-w-0"><span className="block text-lg font-bold">Parcours rapide · 3 questions</span><Help text="État d'achat, priorités et système. Une sélection en quelques choix." /></span>
         </button>
         <button type="button" className={card} onClick={() => begin("full")}>
+          <ChoiceArt id="full" />
           <span className="min-w-0"><span className="block text-lg font-bold">Parcours complet · 7 questions</span><Help text="Affiner les usages, le format, la photo et les équipements indispensables." /></span>
         </button>
       </div>
@@ -564,10 +600,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       <p className="pj-quiz-hint text-muted mb-6">{HINTS[current]}</p>
 
       {current === "intensite" && (
-        <div className="grid gap-3" role="radiogroup" onKeyDown={radioKeys} aria-label="Intensité d'utilisation">
+        <div className="pj-choice-grid grid gap-3" role="radiogroup" onKeyDown={radioKeys} aria-label="Intensité d'utilisation">
           {INTENSITY.map((u) => (
             <button key={u.id} type="button" role="radio" className={card} aria-checked={s.usage === u.id} onClick={() => pick({ usage: u.id })}>
-              <Tick on={s.usage === u.id} round />
+              <Tick on={s.usage === u.id} round /><ChoiceArt id={u.id} />
               <span><span className="block text-lg font-bold">{u.label}</span><Help text={u.help} /></span>
             </button>
           ))}
@@ -575,33 +611,33 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       )}
 
       {current === "etat" && (
-        <div className="grid gap-3 pj-quiz-conditions" role="group" aria-label="État d'achat">
+        <div className="pj-choice-grid grid gap-3 pj-quiz-conditions" role="group" aria-label="État d'achat">
           {CONDITIONS.map((c) => {
             const on = !s.anyCondition && s.conditions.includes(c.id);
             return (
               <button key={c.id} type="button" className={card} aria-pressed={on} onClick={() => toggleCondition(c.id)}>
-                <Tick on={on} />
+                <Tick on={on} /><ChoiceArt id={c.id} />
                 <span><span className="block text-lg font-bold">{s.mode === "quick" && c.id === "reconditionne" ? "Reconditionné" : s.mode === "quick" && c.id === "occasion" ? "Occasion" : c.label}</span><Help text={s.mode === "quick" && c.id === "reconditionne" ? "Testé et remis en état par un professionnel, avec garantie." : s.mode === "quick" && c.id === "occasion" ? "Entre particuliers, souvent moins cher et sans garantie professionnelle." : c.help} /></span>
               </button>
             );
           })}
           <button type="button" className={card} aria-pressed={s.anyCondition}
             onClick={() => set(s.anyCondition ? { anyCondition: false, conditions: [] } : { anyCondition: true, conditions: ALL_CONDITIONS })}>
-            <Tick on={s.anyCondition} />
+            <Tick on={s.anyCondition} /><ChoiceArt id="any" />
             <span><span className="block text-lg font-bold">Peu importe</span><Help text="Neuf, reconditionné et occasion comparés côte à côte." /></span>
           </button>
         </div>
       )}
 
       {current === "usages" && (
-        <div className="pj-quiz-duo grid sm:grid-cols-2 gap-3" role="group" aria-label="Usages">
+        <div className="pj-choice-grid pj-quiz-duo grid sm:grid-cols-2 gap-3" role="group" aria-label="Usages">
           {visibleUses.length === 0 && <p className="text-sm text-muted sm:col-span-2">Tes réponses précédentes couvrent déjà tous ces usages.</p>}
           {visibleUses.map((u) => {
             const on = s.usages.includes(u.id);
             return (
               <button key={u.id} type="button" className={card} aria-pressed={on}
                 onClick={() => set((cur) => ({ usages: cur.usages.includes(u.id) ? cur.usages.filter((x) => x !== u.id) : [...cur.usages, u.id] }))}>
-                <Tick on={on} />
+                <Tick on={on} /><ChoiceArt id={u.id} />
                 <span className="block text-lg font-bold">{u.label}</span>
               </button>
             );
@@ -673,13 +709,13 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       )}
 
       {current === "taille" && (
-        <div className="grid sm:grid-cols-2 gap-3" role="radiogroup" onKeyDown={radioKeys} aria-label="Format">
+        <div className="pj-choice-grid grid sm:grid-cols-2 gap-3" role="radiogroup" onKeyDown={radioKeys} aria-label="Format">
           {SIZES.map((z) => {
             const on = s.answered.includes("taille") && s.size === z.id;
             return (
               <button key={String(z.id)} type="button" role="radio" className={card} aria-checked={on}
                 onClick={() => pick({ size: z.id, sizeStrict: z.id ? s.sizeStrict : false })}>
-                <Tick on={on} round />
+                <Tick on={on} round /><ChoiceArt id={z.id ?? "any"} />
                 <span><span className="block text-lg font-bold">{z.label}</span><Help text={z.help} /></span>
               </button>
             );
@@ -689,10 +725,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
 
       {current === "os" && (
         <>
-        <div className="grid gap-3 pj-quiz-systems" role="radiogroup" onKeyDown={radioKeys} aria-label="Système">
+        <div className="pj-choice-grid grid gap-3 pj-quiz-systems" role="radiogroup" onKeyDown={radioKeys} aria-label="Système">
           {OS.map((o) => (
             <button key={o.id} type="button" role="radio" className={card} aria-checked={s.osKey === o.id} onClick={() => pick({ osKey: o.id })}>
-              <Tick on={s.osKey === o.id} round />
+              <Tick on={s.osKey === o.id} round /><ChoiceArt id={o.id} />
               <span><span className="block text-lg font-bold">{o.label}</span><Help text={o.help} /></span>
             </button>
           ))}
@@ -713,10 +749,10 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
       )}
 
       {current === "exigences" && (
-        <div className="grid gap-3" role="group" aria-label="Exigences indispensables">
+        <div className="pj-choice-grid pj-requirements-grid grid gap-3" role="group" aria-label="Exigences indispensables">
           <div>
             <button type="button" className={`${card} w-full`} aria-pressed={!!s.minStorage} onClick={() => requirement((cur) => ({ minStorage: cur.minStorage ? null : 128 }))}>
-              <Tick on={!!s.minStorage} />
+              <Tick on={!!s.minStorage} /><ChoiceArt id="storage" />
               <span><span className="block text-lg font-bold">Stockage minimum</span><Help text="Les capacités inférieures sont écartées." /></span>
             </button>
             {!!s.minStorage && (
@@ -731,34 +767,34 @@ export function Quiz({ initial, brands, budgetRaw }: { initial: Partial<Answers>
             )}
           </div>
           <button type="button" className={card} aria-pressed={s.needWater} onClick={() => requirement((cur) => ({ needWater: !cur.needWater }))}>
-            <Tick on={s.needWater} />
+            <Tick on={s.needWater} /><ChoiceArt id="water" />
             <span><span className="block text-lg font-bold">Résistance à l’eau</span><Help text="Protection contre l’immersion annoncée (IPx7 ou plus), sans garantie d’étanchéité." /></span>
           </button>
           <button type="button" className={card} aria-pressed={s.esim} onClick={() => requirement((cur) => ({ esim: !cur.esim }))}>
-            <Tick on={s.esim} />
+            <Tick on={s.esim} /><ChoiceArt id="esim" />
             <span><span className="block text-lg font-bold">eSIM</span><Help text="Seuls les modèles dont la compatibilité eSIM est confirmée." /></span>
           </button>
           <button type="button" className={card} aria-pressed={s.needDualSim} onClick={() => requirement((cur) => ({ needDualSim: !cur.needDualSim }))}>
-            <Tick on={s.needDualSim} />
+            <Tick on={s.needDualSim} /><ChoiceArt id="dualsim" />
             <span><span className="block text-lg font-bold">Double SIM</span><Help text="Deux lignes, par exemple personnelle et professionnelle. Compatibilité confirmée." /></span>
           </button>
           <button type="button" className={card} aria-pressed={s.need5g} onClick={() => requirement((cur) => ({ need5g: !cur.need5g }))}>
-            <Tick on={s.need5g} />
+            <Tick on={s.need5g} /><ChoiceArt id="fiveg" />
             <span><span className="block text-lg font-bold">5G</span><Help text="Seuls les modèles dont la 5G est confirmée." /></span>
           </button>
           <button type="button" className={card} aria-pressed={s.needWireless} onClick={() => requirement((cur) => ({ needWireless: !cur.needWireless }))}>
-            <Tick on={s.needWireless} />
+            <Tick on={s.needWireless} /><ChoiceArt id="wireless" />
             <span><span className="block text-lg font-bold">Recharge sans fil</span></span>
           </button>
           {s.size && s.size !== "pliable" && (
             <button type="button" className={card} aria-pressed={s.sizeStrict} onClick={() => requirement((cur) => ({ sizeStrict: !cur.sizeStrict }))}>
-              <Tick on={s.sizeStrict} />
+              <Tick on={s.sizeStrict} /><ChoiceArt id={s.size} />
               <span><span className="block text-lg font-bold">Format {SIZE_LABEL[s.size]}</span><Help text="Le format que tu as choisi devient indispensable." /></span>
             </button>
           )}
           <button type="button" className={card} aria-pressed={s.noRequirement}
             onClick={() => set(s.noRequirement ? { noRequirement: false } : { noRequirement: true, need5g: false, minStorage: null, needWireless: false, needWater: false, esim: false, needDualSim: false, sizeStrict: false })}>
-            <Tick on={s.noRequirement} />
+            <Tick on={s.noRequirement} /><ChoiceArt id="none" />
             <span><span className="block text-lg font-bold">Aucune</span><Help text="Aucun critère imposé en dehors du budget." /></span>
           </button>
 

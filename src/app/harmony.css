@@ -192,3 +192,64 @@ body.premium .gp-audience-preferences {background:#141619;color:#c0c8d2;border-c
 .gp-home-brand-shortcuts a:focus-visible {outline:2px solid var(--pj-blue);outline-offset:2px}
 
 @media(min-width:1050px) {.gp-home-brand-shortcuts ul {grid-template-columns:repeat(5,minmax(0,1fr))}.gp-home-brand-shortcuts li,.gp-home-brand-shortcuts li:nth-last-child(-n+2) {grid-column:span 1}}
+
+/* Maquette d'accueil mobile uniquement. Le titre et les marques de bureau restent inchangés. */
+.gp-home-mobile-title,.gp-mobile-brand-menu {display:none}
+@media(max-width:639px) {
+  .home .gp-harmony-hero {background:var(--gp-hero)}
+  .home .gp-harmony-intro {padding:20px 16px 14px;text-align:left}
+  .premium main .home .gp-harmony-intro h1.display {font-size:clamp(28px,7.4vw,36px);line-height:1.13;max-width:none;letter-spacing:-.035em}
+  .gp-home-desktop-title {display:none}
+  .gp-home-mobile-title {display:inline}
+  .home .gp-harmony-intro :is(.gp-harmony-slogan,.gp-harmony-description,.gp-harmony-assurance) {display:none}
+
+  /* La photo retrouve son rôle : cadrage ample, aucun formulaire ou texte superposé. */
+  .home .gp-harmony-photo {z-index:auto;position:relative;width:calc(100% - 24px);max-width:480px;height:auto;align-self:center;overflow:visible;margin:0}
+  .home .gp-harmony-photo img {width:100%;height:auto;aspect-ratio:5 / 4;object-fit:cover;object-position:center 48%;border-radius:14px}
+  .home .gp-harmony-photo::after {display:none}
+  .home .gp-harmony-photo figcaption {position:static;background:none;color:var(--muted);padding:4px 2px 0;font-size:11px;text-align:right}
+
+  /* Bloc indépendant sous la photo : label accessible, actions complètes et sans doublon. */
+  .home .gp-harmony-budget {margin:12px 12px 18px;position:static;z-index:auto;padding:16px;border-radius:14px;box-shadow:none}
+  .home .gp-harmony-budget-form :is(.gp-harmony-budget-kicker,.gp-harmony-description) {display:none}
+  .home .gp-harmony-budget h2.display {font-size:23px;margin:0 0 12px;line-height:1.15}
+  .home .gp-harmony-budget-form>label {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+  .home .gp-harmony-budget-field input {min-height:48px}
+  .home .gp-harmony-presets {gap:4px;margin:8px 0}
+  .home .gp-harmony-presets button {min-height:44px;font-size:12px}
+  .home .gp-harmony-budget-form>.btn {min-height:48px}
+  .home .gp-harmony-budget-help {font-size:11px;margin-top:8px}
+  .home .gp-harmony-method {display:none}
+
+  /* Un seul accès aux marques sur mobile, replié jusqu'à l'action de l'utilisateur. */
+  .home .gp-harmony-access {padding:22px 12px 4px}
+  .home .gp-harmony-access-heading>p {display:none}
+  .home .gp-harmony-access-heading h2 {font-size:26px}
+  .home .gp-harmony-access-grid {gap:12px;margin-top:12px}
+  .home .gp-harmony-access-card {padding:16px;gap:10px}
+  .home .gp-harmony-access-card h3 {font-size:22px}
+  .home .gp-harmony-access-card>p {display:none}
+  .home .gp-harmony-search {flex-wrap:nowrap;gap:6px}
+  .home .gp-harmony-search input {flex-basis:0;font-size:16px;min-height:48px}
+  .home .gp-harmony-search button {width:auto;min-height:48px;padding-inline:12px;font-size:13px}
+  .home .gp-home-brand-shortcuts,.home .gp-home-brands-all {display:none}
+  .home .gp-mobile-brand-menu {display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+  .home .gp-mobile-brand-menu summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:10px 12px;list-style:none;cursor:pointer;font-size:14px;font-weight:600;color:var(--text)}
+  .home .gp-mobile-brand-menu summary::-webkit-details-marker {display:none}
+  .home .gp-mobile-brand-menu summary span {color:var(--pj-blue);display:grid;place-items:center;transform:rotate(90deg)}
+  .home .gp-mobile-brand-menu[open] summary span {transform:rotate(-90deg)}
+  .home .gp-mobile-brand-menu summary:focus-visible {outline:2px solid var(--pj-blue);outline-offset:3px;border-radius:10px}
+  .home .gp-mobile-brand-menu ul {list-style:none;padding:0 9px 9px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .home .gp-mobile-brand-menu a {display:flex;align-items:center;justify-content:space-between;gap:3px;padding:8px;min-height:44px;min-width:0;overflow-wrap:anywhere;border-radius:6px;background:var(--panel-2);color:var(--text);font-size:13px}
+  .home .gp-mobile-brand-count {font-size:12px;color:var(--muted);flex-shrink:0}
+  .home .gp-mobile-brand-menu a:focus-visible {outline:2px solid var(--pj-blue);outline-offset:2px}
+
+  /* Anthracite profond, contrastes nets sur l'accueil mobile seulement. */
+  :root[data-theme=dark] .home :is(.gp-harmony-hero,.gp-harmony-access) {
+    --gp-hero:#101923;--page:#101923;--panel:#192433;--panel-2:#243448;--panel-hover:#2c3d53;
+    --line:#40506a;--line-strong:#8495ad;--text:#f2f5fb;--muted:#c0ccdc;--pj-blue:#a7ccff;
+  }
+  :root[data-theme=dark] .home .gp-harmony-hero {border-bottom-color:#34455b}
+  :root[data-theme=dark] .home .gp-harmony-photo img {border:1px solid #40506a}
+  :root[data-theme=dark] .home .gp-harmony-access-card {background:var(--panel)}
+}

@@ -103,22 +103,23 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
   const active = ["os", "forme", "segment", "reseau", "annee", "offre", "min", "max", "tri", "q", "marque", "gamme"].filter((k) => sp[k] && !(k === "forme" && folds)).length;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-6 pb-28">
-      <Crumbs items={[{ href: "/catalogue", label: "Catalogue" }, ...(folds ? [{ href: href({ marque: undefined, gamme: undefined }), label: "Pliables" }] : []), ...(brand ? [{ href: href({ gamme: undefined }), label: brand.name }] : []), ...(serie ? [{ label: serie.label }] : [])]} />
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+    <div className="gp-catalogue-page mx-auto max-w-7xl px-4 sm:px-6 py-6 pb-28">
+      {(folds || brand || serie) && <Crumbs items={[{ href: "/catalogue", label: "Catalogue" }, ...(folds ? [{ href: href({ marque: undefined, gamme: undefined }), label: "Pliables" }] : []), ...(brand ? [{ href: href({ gamme: undefined }), label: brand.name }] : []), ...(serie ? [{ label: serie.label }] : [])]} />}
+      <div className="gp-catalogue-top">
+      <div className="gp-catalogue-heading">
         <h1 className="display text-3xl sm:text-5xl">{folds && !brand ? "Pliables" : brand ? brand.name : "Catalogue"}{folds && brand && !serie ? <span className="text-muted"> · pliables</span> : null}{serie ? <span className="text-muted"> · {serie.label}</span> : null}</h1>
         <p className="text-sm text-muted" aria-live="polite">{list.length} modèle{list.length > 1 ? "s" : ""}{q && <> pour « {q} »</>}</p>
       </div>
-      <Favorites />{folds && <p className="text-sm text-muted mt-1 max-w-3xl">Tous les smartphones pliables du catalogue : les modèles « livre », qui s&apos;ouvrent en petite tablette, puis les modèles à clapet, qui se replient en carré compact.</p>}<p className={`${folds ? "hidden" : "hidden sm:block"} text-sm text-muted mt-1 max-w-3xl`}>Nous privilégions les modèles avec au moins deux ans de correctifs restants. Certains modèles restent consultables si leur suivi officiel est actif ou si leur échéance officielle est encore à venir. Les offres actuelles sont vérifiées il y a moins de {OFFER_MAX_AGE_DAYS} jours pour la capacité indiquée ; les anciens prix sont signalés.</p>
+      <div className="gp-catalogue-utilities">
+        <Favorites />
+        {!folds && <details className="gp-catalogue-method"><summary>Nos critères</summary><p>Nous privilégions les modèles avec au moins deux ans de correctifs restants. Certains modèles restent consultables si leur suivi officiel est actif ou si leur échéance officielle est encore à venir. Les offres actuelles sont vérifiées il y a moins de {OFFER_MAX_AGE_DAYS} jours pour la capacité indiquée ; les anciens prix sont signalés.</p></details>}
+      </div>
+      </div>
+      {folds && <p className="text-sm text-muted mt-1 max-w-3xl">Tous les smartphones pliables du catalogue : les modèles « livre », qui s&apos;ouvrent en petite tablette, puis les modèles à clapet, qui se replient en carré compact.</p>}
 
-      <CatalogueControls key={JSON.stringify(sp)} sp={sp} years={years} />
-
-      {active > 0 && <div className="catalog-context">
-        <span>{min>0||max>0 ? <><b>Prix vérifié</b>{min>0 && <> · Plus de {euros(min)}</>}{max>0 && <> · Jusqu’à {euros(max)}</>}</> : <b>{list.length} modèle{list.length>1?"s":""} dans la sélection</b>}</span>
-        <Link href="/catalogue">Tout effacer · {all.length} modèles</Link>
-      </div>}
+      <CatalogueControls key={JSON.stringify(sp)} sp={sp} years={years} resetTotal={active > 0 ? all.length : undefined} verifiedPrice={min > 0 || max > 0} />
       {/* Marques sur mobile et tablette : rangée défilante. */}
-      <nav aria-label="Marques" className="lg:hidden mt-3 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
+      <nav aria-label="Marques" className="gp-catalogue-brand-strip lg:hidden mt-3 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
         <Link scroll={false} href={href({ marque: undefined, gamme: undefined, forme: undefined })} className={chip(!sp.marque && !folds)}>Toutes {(folds ? everyFormat : filteredTotal) || ""}</Link>
         {foldTotal > 0 && <Link scroll={false} href={href({ marque: undefined, gamme: undefined, forme: folds ? undefined : "pliables" })} aria-current={folds && !sp.marque ? "true" : undefined} className={chip(folds && !sp.marque)}>Pliables <span className="text-muted font-normal">{foldTotal}</span></Link>}
         {navBrands.map((b) => (
@@ -138,7 +139,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
         </nav>
       )}
 
-      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[236px_minmax(0,1fr)] gap-6 items-start">
+      <div className="gp-catalogue-layout mt-5 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-[236px_minmax(0,1fr)] gap-6 items-start">
         {/* Menu sur ordinateur : marques puis gammes de la marque choisie, fixe pendant le défilement. */}
         <aside className="hidden lg:flex flex-col gap-3 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar text-sm">
           <nav aria-label="Marques" className="bg-panel/70 border border-line rounded-2xl p-2">
@@ -206,7 +207,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<SP>
             const first = new Set(shown.slice(0, 6).map((m) => m.id));
             if (!groups.length) return <p className="text-muted py-10 text-center">Aucun modèle ne correspond à ces critères. <Link className="underline" href="/catalogue">Voir les {all.length} modèles</Link></p>;
             const grid = (items: ModelSummary[], inRange = false) => (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+              <ul className="gp-catalogue-results-grid grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
                 {items.map((m) => <Card key={m.id} m={m} offerState={sp.offre} inRange={inRange} eager={first.has(m.id)} />)}
               </ul>
             );

@@ -57,7 +57,7 @@ export default function Home() {
         </figure>
         <div className="gp-harmony-inner">
           <div className="gp-harmony-intro">
-            <h1 id="gp-home-title" className="display">Trouve le smartphone qui te correspond.</h1>
+            <h1 id="gp-home-title" className="display"><span className="gp-home-desktop-title">Trouve le smartphone qui te correspond.</span><span className="gp-home-mobile-title">Trouve ton smartphone.</span></h1>
             <p className="gp-harmony-slogan">Choisir devient simple.</p>
             <p className="gp-harmony-description">Compare les smartphones selon ton budget et tes priorités. Quelques questions pour trouver les modèles adaptés à toi.</p>
             <p className="gp-harmony-assurance"><span>✓ Gratuit</span><span>✓ Sans inscription</span><span>✓ Avis sourcés</span></p>
@@ -92,6 +92,14 @@ export default function Home() {
                 ))}
               </ul>
             </nav>
+            <details className="gp-mobile-brand-menu">
+              <summary>Explorer par marque <span aria-hidden="true"><IconNext /></span></summary>
+              <ul>
+                {brandTiles.map(b => (
+                  <li key={b.id}><Link href={`/catalogue?marque=${b.id}`}><span>{b.name}</span><span className="gp-mobile-brand-count">{b.n}<span className="sr-only"> modèle{b.n > 1 ? "s" : ""}</span></span></Link></li>
+                ))}
+              </ul>
+            </details>
             <Link href="/catalogue" className="gp-harmony-link">Voir tout le catalogue <IconNext /></Link>
           </article>
           <article className="gp-harmony-access-card">
@@ -167,7 +175,7 @@ export default function Home() {
       </section>
 
       {/* ——— Par marque ——— */}
-      <section aria-labelledby="marques" className="pj-band mt-10 sm:mt-16 mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-10 sm:pb-16">
+      <section aria-labelledby="marques" className="gp-home-brands-all pj-band mt-10 sm:mt-16 mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-10 sm:pb-16">
         <h2 id="marques" className="display text-4xl sm:text-6xl mt-2">Explorer les {brandTiles.length} marques</h2>
         {/* Smartphone : grille de rangées uniformes. */}
         <ul className="grid grid-cols-2 gap-3 mt-8 sm:hidden">
