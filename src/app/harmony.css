@@ -136,9 +136,14 @@
 .premium .home .gp-retail-range .gp-harmony-range-title {font-size:25px;line-height:1.15;font-weight:650;color:var(--text)}
 .premium .home .gp-retail-range .gp-harmony-range-budget {font-size:18px;font-weight:550;color:var(--text);margin-top:8px;line-height:1.35}
 .premium .home .gp-retail-range .gp-harmony-range-count {font-size:14px;color:var(--muted);margin-top:10px;font-weight:500;line-height:1.45}
-.premium .home .gp-retail-range .gp-harmony-range-action {display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:12px;min-height:44px;font-size:15px;line-height:1.4;color:var(--pj-blue);font-weight:550}
+.premium .home .gp-harmony-range-card {position:relative;cursor:pointer}
+.premium .home .gp-harmony-range-card:focus-visible {outline:3px solid var(--pj-blue);outline-offset:3px}
+.premium .home .gp-harmony-range-card .gp-harmony-range-title {padding-inline-end:26px}
+.gp-harmony-range-chevron {position:absolute;inset-block-start:24px;inset-inline-end:24px;color:var(--pj-blue);display:grid;place-items:center;line-height:1;pointer-events:none}
+.gp-harmony-range-chevron svg {width:18px;height:18px}
 @media(max-width:639px) {
   .premium .home .pj-band [data-range] .gp-retail-range {min-height:0;padding:20px}
+  .gp-harmony-range-chevron {inset-block-start:20px;inset-inline-end:20px}
   .premium .home .gp-retail-range .gp-harmony-range-title {font-size:23px}
   .premium .home .gp-retail-range .gp-harmony-range-budget {font-size:17px}
 }

@@ -134,16 +134,14 @@ export default function Home() {
         <ul className="grid md:grid-cols-3 gap-4 mt-8">
           {ranges.map((r) => (
             <li key={r.key} data-range={r.key} className="pj-reveal">
-              <div className="pj-card gp-retail-range group flex flex-col h-full overflow-hidden p-6">
+              <Link href={r.count ? r.href : "/catalogue"} aria-labelledby={`range-title-${r.key} range-budget-${r.key}`} aria-describedby={`range-count-${r.key}`} className="pj-card gp-retail-range gp-harmony-range-card group flex flex-col h-full overflow-hidden p-6">
 
-                <h3 className="display gp-harmony-range-title">{r.label}</h3>
-                <p className="gp-harmony-range-budget">{r.hint}</p>
+                <h3 id={`range-title-${r.key}`} className="display gp-harmony-range-title">{r.label}</h3>
+                <p id={`range-budget-${r.key}`} className="gp-harmony-range-budget">{r.hint}</p>
                 <p className="gp-harmony-range-copy">{r.key === "essentiel" ? "Le quotidien, sans dépasser ton budget." : r.key === "equilibre" ? "Un compromis entre équipement et prix." : "Les modèles haut de gamme."}</p>
-                <p className="gp-harmony-range-count">{r.count ? r.count + (r.count === 1 ? " modèle avec prix" : " modèles avec prix") : "Prix à vérifier"}</p>
-                <Link href={r.count ? r.href : "/catalogue"} className="gp-harmony-range-action">
-                  {r.count ? "Voir les modèles avec prix" : "Explorer le catalogue"} <span aria-hidden className="transition-transform group-hover:translate-x-1"><IconNext /></span>
-                </Link>
-              </div>
+                <p id={`range-count-${r.key}`} className="gp-harmony-range-count">{r.count ? r.count + (r.count === 1 ? " modèle avec prix" : " modèles avec prix") : "Prix à vérifier"}</p>
+                <span aria-hidden="true" className="gp-harmony-range-chevron"><IconNext /></span>
+              </Link>
             </li>
           ))}
         </ul>
