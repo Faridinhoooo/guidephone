@@ -24,15 +24,16 @@ const benefits=[
   ["M3 6h18v13H3z M4 10h16 M7 15h3","Choisis ton budget","Adapte le volume de données à ton séjour. Vérifie aussi si le forfait inclut les appels et les SMS."],
 ];
 
-import { simbyeProviders } from "@/lib/simbye-server";
+import { simbyeCatalog } from "@/lib/simbye-server";
 
 export default async function EsimPage({searchParams}:{searchParams:Promise<{pays?:string}>}){
   const {pays}=await searchParams;
   const guide=travelGuides.find(g=>g.slug===pays);
   const phones=esimDevices();
-  const offers=publishable([...(catalog.providers as Provider[]),...await simbyeProviders()],Date.now());
+  const simbye=await simbyeCatalog();
+  const offers=publishable([...(catalog.providers as Provider[]),...simbye.providers],Date.now());
   return <div className={s.page}>
-    <Finder offers={offers} countryList={destinations} initial={guide?.name}>
+    <Finder offers={offers} countryList={destinations} initial={guide?.name} destinationLinks={simbye.destinationLinks} reportedPlans={simbye.reportedPlans}>
     {guide&&<details className="pj-card p-5 space-y-3 my-5">
       <summary className="cursor-pointer font-semibold">Conseils · {guide.title}</summary><p>{guide.text}</p><p>{guide.tip}</p>
       <p>Avant d’installer ton eSIM, vérifie si sa validité débute à l’installation ou à la première connexion au réseau local.</p>

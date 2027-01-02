@@ -24,6 +24,7 @@ export type Provider = {
   promotion?:{code:string; confirmed:boolean; startsAt:string; endsAt:string; terms:string};
 };
 export type Offer = Plan & { provider:string; promo?:{code:string; terms:string} };
+export type ComparisonPlan = Pick<Offer, "provider" | "countries" | "priceCents" | "dataGB" | "days">;
 export type Criteria = {country:string; maxEUR:number; minGB:number; minDays:number};
 
 // Seules les données publiques validées traversent la frontière serveur / navigateur.
@@ -52,7 +53,7 @@ export function publishable(providers:Provider[], now:number):Offer[] {
   }
   return offers;
 }
-export function filterOffers(offers:Offer[], c:Criteria) {
+export function filterOffers<T extends ComparisonPlan>(offers:readonly T[], c:Criteria) {
   return offers.filter(o=>(!c.country||o.countries.includes(c.country)) &&
     (!c.maxEUR||o.priceCents<=Math.round(c.maxEUR*100)) &&
     (o.dataGB==="unlimited"||o.dataGB>=c.minGB) && o.days>=c.minDays)
@@ -60,8 +61,8 @@ export function filterOffers(offers:Offer[], c:Criteria) {
 }
 
 /** Partition d’une liste déjà filtrée et triée ; le pays seul passe avant les forfaits régionaux. */
-export function groupDestinationOffers(offers:readonly Offer[], country:string):{local:Offer[];multi:Offer[]} {
-  const local:Offer[]=[], multi:Offer[]=[];
+export function groupDestinationOffers<T extends Pick<Offer,"countries">>(offers:readonly T[], country:string):{local:T[];multi:T[]} {
+  const local:T[]=[], multi:T[]=[];
   for(const offer of offers){
     if(country&&offer.countries.every(code=>code===country))local.push(offer);
     else multi.push(offer);
@@ -70,7 +71,7 @@ export function groupDestinationOffers(offers:readonly Offer[], country:string):
 }
 
 /** Volumes minimum en accès direct, uniquement lorsqu'un forfait répond déjà aux autres filtres. */
-export function dataQuickChoices(offers:Offer[], c:Omit<Criteria,"minGB">):number[] {
+export function dataQuickChoices(offers:readonly ComparisonPlan[], c:Omit<Criteria,"minGB">):number[] {
   const available=filterOffers(offers,{...c,minGB:0});
   return [10,20,30,40,50].filter(n=>available.some(o=>o.dataGB==="unlimited"||o.dataGB>=n));
 }

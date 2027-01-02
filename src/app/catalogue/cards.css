@@ -27,7 +27,7 @@
   --card-line:#485b78;
 }
 .gp-card-product {display:grid;grid-template-columns:31% minmax(0,1fr);align-items:center;gap:12px;margin-bottom:6px}
-.gp-card-art {height:134px;border-radius:14px;overflow:hidden;background:var(--page)}
+.gp-card-art {height:134px;overflow:hidden;background:transparent}
 .gp-card-art [data-art="drawing"] {transform:scale(1.09)}
 .gp-catalog-card h4 {font-size:18px;color:var(--text);line-height:1.22;font-weight:700;letter-spacing:-.3px;margin-bottom:3px}
 .gp-catalog-card h4 a::after {content:"";position:absolute;inset:0;border-radius:20px}

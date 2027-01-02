@@ -27,7 +27,6 @@
   display:grid;grid-template-columns:minmax(0,51%) minmax(0,49%);gap:20px;
 }
 .gp-harmony-intro,.gp-harmony-budget {grid-column:1;min-width:0}
-.gp-harmony-kicker {display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 16px}
 .premium main .gp-harmony-intro h1.display {font-size:clamp(36px,4.3vw,59px);line-height:1.04;font-weight:650;letter-spacing:-.04em;text-wrap:pretty;margin:0}
 .gp-harmony-slogan {font:550 clamp(21px,2.4vw,30px)/1.2 var(--font-display),sans-serif;color:var(--pj-blue);margin:18px 0 12px}
 .gp-harmony-description {font-size:16px;line-height:1.6;color:var(--muted);max-width:48ch}

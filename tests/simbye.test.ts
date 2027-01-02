@@ -1,6 +1,6 @@
 import {expect,it} from "vitest";
-import {parseSimbye, withVariant, type SimbyeVariant, type SimbyePlanKey} from "../src/lib/simbye";
-import {publishable} from "../src/lib/esim";
+import {parseSimbye, withVariant, simbyeDestinationLinks, simbyeRetryAfter, splitSimbyeCatalog, parseSimbyeDetailed, type SimbyeVariant, type SimbyePlanKey} from "../src/lib/simbye";
+import {publishable, type Plan, type Provider} from "../src/lib/esim";
 
 const header="advertiser_id,advertiser_name,id,availability,price,link,aw_deep_link,product_detail";
 const link="https://simbye.com/products/test";
@@ -76,4 +76,54 @@ it("écarte toute URL autre que le lien affilié Simbye validé",()=>{
 it("n'affiche pas Israël : retiré des couvertures, forfait écarté s'il ne couvre que ce pays",()=>{
   expect(read(row.replace("JP,KR","JP,IL"))[0].countries).toEqual(["JP"]);
   expect(read(row.replace("JP,KR","IL"))).toHaveLength(0);
+});
+
+const fallbackNow=Date.parse("2027-01-02T03:00:00Z");
+const fallbackPlan:Plan={id:"esim-saudi-SKU",name:"Arabie saoudite",countries:["SA"],priceCents:1000,dataGB:3,days:30,url:awin("esim-saudi"),verified:true,checkedAt:new Date(fallbackNow-3600000).toISOString(),conditions:""};
+const fallbackProvider=(plans:Plan[]):Provider=>({name:"Simbye",hosts:["www.awin1.com"],plans});
+it("un lien produit local issu du flux reste générique et ne transporte aucun prix ni variante",()=>{
+  const result=simbyeDestinationLinks(fallbackProvider([fallbackPlan,{...fallbackPlan,id:"different-SKU",priceCents:2000}]),fallbackNow);
+  expect(result).toEqual({SA:{url:fallbackPlan.url,checkedAt:fallbackPlan.checkedAt}});
+  expect(new URL(result.SA.url).searchParams.get("ued")).not.toContain("variant");
+});
+it("aucun lien arbitraire si deux produits de destination sont valides",()=>{
+  expect(simbyeDestinationLinks(fallbackProvider([fallbackPlan,{...fallbackPlan,url:awin("esim-saudi-other")}]),fallbackNow)).toEqual({});
+});
+it.each([
+  {...fallbackPlan,countries:["SA","MA"]},
+  {...fallbackPlan,countries:["IL"]},
+  {...fallbackPlan,verified:false},
+  {...fallbackPlan,checkedAt:new Date(fallbackNow-72*3600000).toISOString()},
+  {...fallbackPlan,checkedAt:new Date(fallbackNow+1).toISOString()},
+  {...fallbackPlan,url:fallbackPlan.url.replace("3184271","1")},
+  {...fallbackPlan,url:fallbackPlan.url.replace("www.awin1.com","example.test")},
+  {...fallbackPlan,url:fallbackPlan.url+"%3Fvariant%3D123"},
+  {...fallbackPlan,url:fallbackPlan.url+"&unexpected=1"},
+])("écarte le lien non confirmé : $countries $checkedAt",plan=>{
+  expect(simbyeDestinationLinks(fallbackProvider([plan]),fallbackNow)).toEqual({});
+});
+it("respecte un délai Retry-After exprimé en secondes ou en date",()=>{
+  expect(simbyeRetryAfter("1800",fallbackNow)).toBe(fallbackNow+1800000);
+  expect(simbyeRetryAfter(new Date(fallbackNow+7200000).toUTCString(),fallbackNow)).toBe(fallbackNow+7200000);
+  expect(simbyeRetryAfter(null,fallbackNow)).toBe(fallbackNow);
+  expect(simbyeRetryAfter("oops",fallbackNow)).toBe(fallbackNow);
+});
+it("distingue les prix officiels du flux et les liens exacts non inventés",()=>{
+  const exactUrl=fallbackPlan.url+"%3Fvariant%3D123";
+  const a=splitSimbyeCatalog(fallbackProvider([fallbackPlan,{...fallbackPlan,id:"exact",url:exactUrl}]),fallbackNow);
+  expect(a.reported).toHaveLength(1);
+  expect(a.reported[0]).toMatchObject({countries:["SA"],priceCents:1000,dataGB:3,days:30});
+  expect(a.reported[0]).not.toHaveProperty("url");
+  expect(a.exact[0].url).toBe(exactUrl);
+  expect(splitSimbyeCatalog(fallbackProvider([{...fallbackPlan,checkedAt:new Date(fallbackNow-72*3600000).toISOString()}]),fallbackNow)).toEqual({exact:[],reported:[]});
+});
+it("un lien de variante réel mais associé à deux caractéristiques contradictoires n'est pas publié",()=>{
+  const url=fallbackPlan.url+"%3Fvariant%3D123";
+  expect(splitSimbyeCatalog(fallbackProvider([{...fallbackPlan,url},{...fallbackPlan,id:"other",url,dataGB:10}]),fallbackNow)).toEqual({exact:[],reported:[]});
+});
+it("CSV à champs multilignes : le diagnostic ne perd pas une ligne valable",()=>{
+  const withLineBreak=row.replace("JP,KR","JP, KR").replace('""eSIM:Validity','\n""eSIM:Validity');
+  const parsed=parseSimbyeDetailed(header+"\r\n"+withLineBreak,new Date(0).toISOString());
+  expect(parsed.stats).toMatchObject({rows:1,accepted:1});
+  expect(parsed.provider.plans[0].countries).toEqual(["JP","KR"]);
 });

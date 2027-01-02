@@ -57,7 +57,6 @@ export default function Home() {
         </figure>
         <div className="gp-harmony-inner">
           <div className="gp-harmony-intro">
-            <p className="gp-harmony-kicker"><FrenchFlag height={11} /> Comparateur indépendant</p>
             <h1 id="gp-home-title" className="display">Trouve le smartphone qui te correspond.</h1>
             <p className="gp-harmony-slogan">Choisir devient simple.</p>
             <p className="gp-harmony-description">Compare les smartphones selon ton budget et tes priorités. Quelques questions pour trouver les modèles adaptés à toi.</p>
