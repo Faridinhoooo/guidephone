@@ -1,19 +1,16 @@
 import { SIMBYE_CODE } from "@/lib/esim";
 import { IconNext } from "@/components/Icons";
-import { segmentOf } from "@/lib/chips";
-import { catalogCardPrices, catalogPrice, inPriceBand, primaryCatalogPrice } from "@/lib/catalog-price";
-import { phoneVariantHref } from "@/lib/compareMeta";
+import { catalogPrice, inPriceBand } from "@/lib/catalog-price";
 import {Drops} from "@/components/Market";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-config";
 import { BudgetForm } from "@/components/BudgetForm";
+import { HomeCompare } from "@/components/HomeCompare";
 import { VoiceSearch } from "@/components/VoiceSearch";
 import { FrenchFlag } from "@/components/Logo";
-import { PhotoFrame } from "@/components/ui";
 import { brandAliases, brands, catalogSummaries, lastUpdate, type ModelSummary } from "@/lib/queries";
-import { dateTimeFr, euros, storageLabel } from "@/lib/format";
-import { cardVisual } from "@/lib/visual";
+import { dateTimeFr, euros } from "@/lib/format";
 import { GUIDE_RANGES } from "@/lib/budget-guide";
 
 // Accueil GUIDEPHONE. Toutes les valeurs viennent du catalogue publié et des offres réellement relevées.
@@ -21,7 +18,6 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const QUICK = [200, 300, 400, 600, 800];
 // Trois catégories calculées à partir des prix réellement relevés (aucun prix ni modèle ajouté). Les guides par budget
 // gardent leurs pages dédiées ; chaque catégorie renvoie au catalogue filtré avec exactement les mêmes bornes.
 const RANGES = [
@@ -30,7 +26,6 @@ const RANGES = [
   { key: "premium", label: "Le premium", hint: "Au-dessus de 800 €", min: 800, max: Infinity, href: "/catalogue?min=800&tri=prix" },
 ];
 const lowest = (m: ModelSummary) => catalogPrice(m);
-const hasPhoto = (m: ModelSummary) => cardVisual(m.thumb, m.form_factor).type === "photo";
 
 export default function Home() {
   const updated = lastUpdate();
@@ -38,26 +33,7 @@ export default function Home() {
   const priced = all.filter((m) => Number.isFinite(lowest(m)));
   const allBrands = brands();
 
-  const appearances = new Map<string, number>();
-  const ranges = RANGES.map((r) => {
-    const band = priced.filter((m) => inPriceBand(lowest(m), r.min, r.max));
-    const segment = r.key === "essentiel" ? "entree" : r.key === "equilibre" ? "milieu" : "haut";
-    const backups = all.filter(m => !Number.isFinite(lowest(m)) && !m.priceNote && segmentOf(m.specs) === segment);
-    const picks: ModelSummary[] = [];
-    const countFor = (m: ModelSummary) => appearances.get(m.brand_id) ?? 0;
-    for (const pool of [band, backups]) {
-      const sorted = [...pool].sort((a,b) => countFor(a)-countFor(b) || Number(hasPhoto(b))-Number(hasPhoto(a)) ||
-        (b.release_date ?? "").localeCompare(a.release_date ?? "") || a.id.localeCompare(b.id));
-      for (const m of sorted) {
-        if (picks.length === 2) break;
-        if (countFor(m) >= 2 || picks.some(x => x.brand_id === m.brand_id)) continue;
-        picks.push(m);
-        appearances.set(m.brand_id,countFor(m)+1);
-      }
-    }
-    const others = [...new Set(band.filter((m) => !picks.some(p => p.brand_id === m.brand_id)).map((m) => allBrands.find((b) => b.id === m.brand_id)?.name ?? m.brand_id))];
-    return { ...r, count: band.length, picks, others };
-  });
+  const ranges = RANGES.map((r) => ({ ...r, count: priced.filter((m) => inPriceBand(lowest(m), r.min, r.max)).length }));
 
   const count = new Map<string, number>();
   for (const m of all) count.set(m.brand_id, (count.get(m.brand_id) ?? 0) + 1);
@@ -71,51 +47,61 @@ export default function Home() {
   return (
     <div className="home overflow-x-clip">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website).replace(/</g, "\\u003c") }} />
-      <section className="studio">
-        <div className="stage">
-          <div className="devices" aria-hidden="true"><div/><div/></div>
-          <h1 className="display">
-            Choisir devient <span className="pj-fade-text">simple.</span>
-          </h1>
-          <p className="rise rise-2 text-lg sm:text-xl text-muted mt-6 max-w-2xl mx-auto leading-relaxed">
-            Compare les smartphones selon ton budget et tes priorités. <Link href="/trouver" className="underline underline-offset-4 hover:text-text">Lance le questionnaire</Link> : trois questions pour obtenir jusqu’à trois recommandations.
-          </p>
 
-          <div className="rise rise-2 mt-8 max-w-xl mx-auto text-left">
+      {/* Photo fournie et autorisée par l'éditeur ; crédit conservé. */}
+      <section className="gp-harmony-hero" aria-labelledby="gp-home-title">
+        <figure className="gp-harmony-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/illustrations/catalogue-super-saf.webp" alt="Smartphones de différentes marques et couleurs, disposés en mosaïque" width={1600} height={1600} fetchPriority="high" decoding="async" />
+          <figcaption>Photo : <a href="https://www.supersaf.com/" target="_blank" rel="noopener noreferrer">SuperSaf</a></figcaption>
+        </figure>
+        <div className="gp-harmony-inner">
+          <div className="gp-harmony-intro">
+            <p className="gp-harmony-kicker"><FrenchFlag height={11} /> Comparateur indépendant</p>
+            <h1 id="gp-home-title" className="display">Trouve le smartphone qui te correspond.</h1>
+            <p className="gp-harmony-slogan">Choisir devient simple.</p>
+            <p className="gp-harmony-description">Compare les smartphones selon ton budget et tes priorités. Quelques questions pour trouver les modèles adaptés à toi.</p>
+            <p className="gp-harmony-assurance"><span>✓ Gratuit</span><span>✓ Sans inscription</span><span>✓ Avis sourcés</span></p>
+          </div>
+          <div className="gp-harmony-budget">
             <BudgetForm defaultValue={400} />
+            <p className="gp-harmony-method"> <Link href="/trouver" className="underline underline-offset-4">Lance le questionnaire</Link> · <Link href="/classement" className="underline underline-offset-4">Notre méthode</Link></p>
           </div>
-
-          <p className="gp-home-assurance-mobile">Gratuit · sans inscription</p>
-
-          <div className="rise rise-3 mt-5 flex flex-wrap items-center justify-center gap-2" aria-label="Budgets fréquents">
-            {QUICK.map((b) => (
-              <Link key={b} href={`/trouver?budget=${b}`} className="preset home-pill">{euros(b)}</Link>
-            ))}
-          </div>
-          <div className="rise rise-2 mt-4 max-w-xl mx-auto">
-            <VoiceSearch brands={brandAliases()} />
-          </div>
-
-          <p className="gp-home-hero-method mt-6 text-sm text-muted">Gratuit, sans inscription. <Link className="home-method" href="/classement">Comment fonctionne le classement ?</Link></p>
         </div>
       </section>
 
-      {/* Photo fournie et autorisée par l’éditeur. */}
-      <section id="catalogue-decouverte" aria-labelledby="titre-catalogue-decouverte" className="gp-photo-catalogue">
-        <div className="gp-photo-card">
-          <div className="gp-photo-copy">
-            <p className="gp-photo-kicker">GuidePhone · Catalogue</p>
-            <h2 id="titre-catalogue-decouverte" className="display">Tous les smartphones,<br className="gp-photo-desktop-break"/> un seul endroit.</h2>
-            <p>Recherche un modèle ou une marque, filtre par prix et compare les smartphones.</p>
-            <Link href="/catalogue" className="btn btn-primary gp-photo-cta">Explorer le catalogue <IconNext /></Link>
-          </div>
-          <div className="gp-photo-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/illustrations/catalogue-super-saf.webp" alt="Smartphones de différentes marques et couleurs, disposés en mosaïque" width={1600} height={1600} loading="lazy" decoding="async" />
-          </div>
+      <section className="gp-harmony-access" id="catalogue-decouverte" aria-labelledby="titre-catalogue-decouverte">
+        <div className="gp-harmony-access-heading">
+          <p>Tu sais déjà ce que tu cherches ?</p>
+          <h2 id="titre-catalogue-decouverte" className="display text-3xl sm:text-4xl">Va droit au but.</h2>
         </div>
-        <p className="gp-photo-notice">Photo : <a href="https://www.supersaf.com/" target="_blank" rel="noopener noreferrer">SuperSaf</a></p>
-        <Link href="/classement" className="gp-home-method-mobile">Comment fonctionne le classement ?</Link>
+        <div className="gp-harmony-access-grid">
+          <article className="gp-harmony-access-card">
+            <h3 className="display text-2xl">Explorer le catalogue</h3>
+            <p>Recherche un modèle ou une marque, filtre par prix et compare les smartphones.</p>
+            <form action="/catalogue" method="get" className="gp-harmony-search">
+              <label htmlFor="catalogue-recherche" className="sr-only">Rechercher un modèle</label>
+              <input id="catalogue-recherche" name="q" type="search" placeholder="Ex. Pixel 9" />
+              <button type="submit" className="btn btn-primary">Rechercher</button>
+            </form>
+
+            <nav className="gp-home-brand-shortcuts" aria-label="Tes marques préférées">
+              <p>Explore tes marques préférées</p>
+              <ul>
+                {["apple", "samsung", "google", "honor", "xiaomi"].map(id => allBrands.find(b => b.id === id)).filter(b => b !== undefined).map(b => (
+                  <li key={b.id}><Link href={`/catalogue?marque=${b.id}`}>{b.name}</Link></li>
+                ))}
+              </ul>
+            </nav>
+            <Link href="/catalogue" className="gp-harmony-link">Voir tout le catalogue <IconNext /></Link>
+          </article>
+          <article className="gp-harmony-access-card">
+            <h3 className="display text-2xl">Tu hésites à changer ?</h3>
+            <p>Compare ton téléphone actuel avec celui qui te fait envie.</p>
+            <HomeCompare />
+          </article>
+        </div>
+        <div className="gp-harmony-voice"><VoiceSearch brands={brandAliases()} /></div>
       </section>
 
       <aside aria-label="Offre partenaire Simbye" className="flex justify-center px-4 pt-4 sm:pt-5">
@@ -128,7 +114,6 @@ export default function Home() {
           <span aria-hidden="true" className="simbye-promo-arrow"><IconNext /></span>
         </Link>
       </aside>
-      <div className="home-upgrade mx-auto max-w-6xl"><div><h2 className="display">Tu hésites à changer ?</h2><p>Compare ton téléphone actuel avec celui qui te fait envie.</p></div><Link href="/comparer" className="btn btn-ghost">Comparer deux modèles <IconNext /></Link></div>
       <Drops models={all}/>
       <section aria-label="Mise à jour des données">
         {updated && (
@@ -151,24 +136,12 @@ export default function Home() {
           {ranges.map((r) => (
             <li key={r.key} data-range={r.key} className="pj-reveal">
               <div className="pj-card gp-retail-range group flex flex-col h-full overflow-hidden p-6">
-                <div className="flex items-baseline justify-between gap-3">
-                  <p className="display text-3xl">{r.label}</p>
-                  <p className="text-sm text-muted tabular-nums shrink-0">{r.count ? r.count+" avec prix" : "Sélection"}</p>
-                </div>
-                <p className="text-sm text-muted mt-1">{r.hint}</p>
-                <div className="range-pics grid grid-cols-3 gap-2 mt-6">
-                  {r.picks.length ? r.picks.map((m) => {
-                    const price = primaryCatalogPrice(catalogCardPrices(m));
-                    return <div key={m.id} className="relative"><Link href={phoneVariantHref(m.id, price?.variant)} className="block text-center hover:underline">
-                      <PhotoFrame media={m.thumb} alt={m.name} brandId={m.brand_id} seed={m.id} form={m.form_factor} className="pj-stage aspect-[100/136] rounded-2xl" />
-                      <p className="mt-2 text-xs text-muted text-center leading-snug break-words">{m.name}</p><span className="gp-retail-price text-xs tabular-nums">{price ? "Dès "+euros(price.amount) : "Prix à vérifier"}</span>
-                      {price && <span className="block text-xs text-muted leading-snug break-words">{price.variant && `${storageLabel(price.variant.storageGb)} · `}{price.condition === "neuf" ? "Neuf" : "Reconditionné"}{price.kind !== "total" ? " · hors frais" : ""}</span>}</Link>
-                    </div>;
-                  }) : <p className="col-span-3 py-8 text-center text-sm text-muted">Aucun prix vérifié dans cette gamme pour l’instant.</p>}
-                </div>
-                {r.others.length > 0 && <p className="mt-4 text-xs text-muted">Autres marques · {r.others.join(", ")}</p>}
-                {r.picks.some(m=>!Number.isFinite(lowest(m))) && <p className="mt-3 text-xs text-muted">Sans tarif, la gamme est estimée selon la puce. Le budget reste à vérifier.</p>}
-                <Link href={r.count ? r.href : "/catalogue"} className="pt-6 mt-auto text-sm font-medium flex items-center gap-2">
+
+                <h3 className="display gp-harmony-range-title">{r.label}</h3>
+                <p className="gp-harmony-range-budget">{r.hint}</p>
+                <p className="gp-harmony-range-copy">{r.key === "essentiel" ? "Le quotidien, sans dépasser ton budget." : r.key === "equilibre" ? "Un compromis entre équipement et prix." : "Les modèles haut de gamme."}</p>
+                <p className="gp-harmony-range-count">{r.count ? r.count + (r.count === 1 ? " modèle avec prix" : " modèles avec prix") : "Prix à vérifier"}</p>
+                <Link href={r.count ? r.href : "/catalogue"} className="gp-harmony-range-action">
                   {r.count ? "Voir les modèles avec prix" : "Explorer le catalogue"} <span aria-hidden className="transition-transform group-hover:translate-x-1"><IconNext /></span>
                 </Link>
               </div>

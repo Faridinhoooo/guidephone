@@ -21,8 +21,11 @@ describe("Titre stable du questionnaire", () => {
   });
   it("garde les liens directs et les titres de l’accueil et du guide", () => {
     const home = source("app/page.tsx"), guide = source("app/meilleurs-smartphones/page.tsx");
-    expect(home).toContain('Choisir devient <span className="pj-fade-text">simple.</span>');
+    expect(home).toContain('Trouve le smartphone qui te correspond.</h1>');
+    expect(home).toContain('Choisir devient simple.</p>');
     expect(home).toContain('Compare les smartphones selon ton budget et tes priorités.');
+    expect(home).toContain('catalogue-super-saf.webp');
+    expect(home).not.toContain('range-pics');
     expect(home).toMatch(/<Link href="\/trouver"[^>]*>Lance le questionnaire<\/Link>/);
     expect(guide).toContain('absolute: "Meilleurs smartphones par budget | GuidePhone"');
     expect(guide).toMatch(/<Link href="\/trouver"[^>]*>Trouver un smartphone selon mon budget et mes priorités<\/Link>/);

@@ -34,7 +34,7 @@
 .gp-card-current {position:relative;display:block;z-index:1}
 .gp-card-current + .gp-card-current {border-top:1px solid var(--card-line);padding-top:6px;margin-top:6px}
 .gp-card-current:hover strong,.gp-catalog-card h4 a:hover {text-decoration:underline}
-.gp-card-amount {display:block;font-size:24px;color:var(--card-ink);font-weight:700;line-height:1.28;margin:3px 0;font-variant-numeric:tabular-nums}
+.gp-card-amount {display:block;font-size:var(--gp-money-card,20px);color:var(--card-ink);font-weight:var(--gp-money-weight,550);line-height:1.28;margin:3px 0;font-variant-numeric:tabular-nums}
 .gp-card-warning {color:var(--card-warn)}
 .gp-card-confirmed {color:var(--ok);font-weight:600}
 .gp-card-flag {display:inline-block;background:var(--card-note);color:var(--card-warn);padding:3px 7px;border-radius:7px;font-weight:600}

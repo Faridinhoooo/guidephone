@@ -214,8 +214,8 @@ export function CompareView({ sp, heading = "Comparer", intro, generationIntro }
             <div>
               <p className="text-sm font-semibold" style={{ color: `color-mix(in srgb, ${COMPARE_COLORS[n]} 55%, var(--text))` }}>{answers ? `N°${n + 1} · ` : ""}{i.brand?.name ?? ""}</p>
               <h2 className="display text-2xl sm:text-3xl leading-tight mt-1"><Link href={ficheHref(i)} className="hover:underline">{i.m.name}</Link></h2>
-              {i.m.id===HONOR_MAGIC9_ANNOUNCED_ID ? <p className="mt-1 text-sm text-muted">{`Ventes annoncées le ${HONOR_MAGIC9_LAUNCH}`}</p> : i.ref ? <p className="mt-1 font-semibold">{priceText(i.ref, budget)}</p>
-                : i.dated ? <div className="mt-1" data-price-kind="date"><p className="font-semibold tabular-nums">{euros(i.dated.amount)}</p><p className="text-sm text-muted">{DATED_LABELS.lastSeenDate(dateFr(i.dated.observedAt))} · {i.dated.condition === "neuf" ? "Neuf" : "Reconditionné"}</p><p className="text-sm font-semibold text-warn">{DATED_LABELS.verify}</p></div>
+              {i.m.id===HONOR_MAGIC9_ANNOUNCED_ID ? <p className="mt-1 text-sm text-muted">{`Ventes annoncées le ${HONOR_MAGIC9_LAUNCH}`}</p> : i.ref ? <p className="mt-1 gp-compare-amount">{priceText(i.ref, budget)}</p>
+                : i.dated ? <div className="mt-1" data-price-kind="date"><p className="gp-compare-amount tabular-nums">{euros(i.dated.amount)}</p><p className="text-sm text-muted">{DATED_LABELS.lastSeenDate(dateFr(i.dated.observedAt))} · {i.dated.condition === "neuf" ? "Neuf" : "Reconditionné"}</p><p className="text-sm font-semibold text-warn">{DATED_LABELS.verify}</p></div>
                 : <p className="mt-1 text-sm text-muted">Aucune offre récente</p>}
             </div>
             {i.m.id!==HONOR_MAGIC9_ANNOUNCED_ID && i.configs.length > 0 && (

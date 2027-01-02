@@ -1,37 +1,33 @@
-import { budgetInput } from "@/lib/money";
+"use client";
 
-// Formulaire GET : fonctionne sans JavaScript. Le budget est transmis au questionnaire.
+import { useState } from "react";
+import { budgetInput, parseBudget } from "@/lib/money";
+import { euros } from "@/lib/format";
+
+const QUICK = [200, 300, 400, 600, 800];
+
+// Formulaire GET : reste utilisable sans JavaScript. Les raccourcis ne soumettent pas le formulaire.
 export function BudgetForm({ defaultValue, id = "budget" }: { defaultValue?: number; id?: string }) {
+  const [value, setValue] = useState(defaultValue ? budgetInput(defaultValue) : "");
+  const parsed = parseBudget(value);
   return (
-    <form action="/trouver" method="get" className="w-full max-w-xl">
-      <label htmlFor={id} className="block text-[13px] font-medium text-muted mb-2">
-        Mon budget maximum
-      </label>
-      <div className="flex flex-col sm:flex-row gap-3">
-        <div className="pj-budget-field relative flex-1 rounded-[18px] bg-page shadow-[inset_0_0_0_1px_var(--line)] focus-within:shadow-[inset_0_0_0_2px_var(--ink)]">
-          <input
-            id={id}
-            name="budget"
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            required
-            pattern="\s*\d[\d\s]*([.,]\d{1,2})?\s*€?\s*"
-            title="Un montant en euros, par exemple 327,50"
-            defaultValue={defaultValue ? budgetInput(defaultValue) : undefined}
-            placeholder="400"
-            aria-describedby={`${id}-aide`}
-            className="w-full h-[54px] bg-transparent text-text text-[22px] font-medium pl-5 pr-11 outline-none placeholder:text-muted/60 tabular-nums"
-          />
-          <span aria-hidden className="absolute right-5 top-1/2 -translate-y-1/2 text-muted text-[19px] font-medium">€</span>
-        </div>
-        <button type="submit" className="btn btn-red h-[54px] text-base px-8">
-          Trouver mon smartphone
-        </button>
+    <form action="/trouver" method="get" className="gp-harmony-budget-form">
+      <p className="gp-harmony-budget-kicker">C’est parti</p>
+      <h2 className="display">Quel est ton budget ?</h2>
+      <p className="gp-harmony-description">Le prix maximal que tu veux dépenser.</p>
+      <label htmlFor={id}>Budget maximum</label>
+      <div className="gp-harmony-budget-field">
+        <input id={id} name="budget" type="text" inputMode="decimal" autoComplete="off" required
+          pattern="\s*\d[\d\s]*([.,]\d{1,2})?\s*" title="Un montant en euros, par exemple 327,50"
+          value={value} onChange={(e) => setValue(e.target.value)} placeholder="400"
+          aria-describedby={id + "-aide"} />
+        <span aria-hidden>€</span>
       </div>
-      <p id={`${id}-aide`} className="text-sm text-muted mt-2">
-        Frais connus inclus. La livraison peut s’ajouter.
-      </p>
+      <div className="gp-harmony-presets" role="group" aria-label="Budgets rapides">
+        {QUICK.map((b) => <button key={b} type="button" aria-pressed={parsed.ok && parsed.value === b} onClick={() => setValue(budgetInput(b))}>{euros(b)}</button>)}
+      </div>
+      <button type="submit" className="btn btn-primary">Trouver mon smartphone</button>
+      <p id={id + "-aide"} className="gp-harmony-budget-help">Frais connus inclus. La livraison peut s’ajouter.</p>
     </form>
   );
 }

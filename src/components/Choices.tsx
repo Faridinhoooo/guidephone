@@ -31,7 +31,7 @@ export function DatedPriceTag({ c, size = "lg" }: { c: Choice; size?: "lg" | "xl
   if (!c.dated) return null;
   return (
     <div className="leading-tight" data-price-kind="date">
-      <p className={`font-extrabold tabular-nums ${size === "xl" ? "text-3xl" : "text-2xl"}`}>{euros(c.dated.amount)}</p>
+      <p className={`gp-price-amount gp-price-${size} tabular-nums`}>{euros(c.dated.amount)}</p>
       <p className="text-sm mt-1">{DATED_LABELS.lastSeenDate(dateFr(c.dated.observedAt))}</p>
       <p className="text-sm font-semibold text-warn">{DATED_LABELS.verify}</p>
     </div>

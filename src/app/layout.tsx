@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import "./globals.css";
 import "./retail-polish.css";
+import "./harmony.css";
 import { NavLinks } from "@/components/NavLinks";
 import { LocalStats } from "@/components/LocalStats";
 import { Wordmark } from "@/components/Wordmark";

@@ -14,11 +14,13 @@ const load = () => (cache ??= fetch("/api/modeles?visuels=1").then((response) =>
 const LIMIT = 18;
 
 /** Choisir le deuxième modèle directement dans la barre VS, sans quitter la page. */
-export function ComparePicker({ ids, input, onSelect, onClose }: {
+export function ComparePicker({ ids, input, onSelect, onClose, searchLabel = "Rechercher un deuxième smartphone", showVisual = true }: {
   ids: readonly string[];
   input: RefObject<HTMLInputElement | null>;
   onSelect: (model: ComparePickerModel) => void;
   onClose: () => void;
+  searchLabel?: string;
+  showVisual?: boolean;
 }) {
   const [data, setData] = useState<PickerData | null>(null);
   const [failed, setFailed] = useState(false);
@@ -42,7 +44,7 @@ export function ComparePicker({ ids, input, onSelect, onClose }: {
   return (
     <div className="grid grid-cols-1 gap-1.5 min-w-0">
       <div className="flex min-w-0 items-center gap-2">
-        <label className="sr-only" htmlFor={`${listId}-input`}>Rechercher un deuxième smartphone</label>
+        <label className="sr-only" htmlFor={`${listId}-input`}>{searchLabel}</label>
         <input ref={input} id={`${listId}-input`} type="search" autoComplete="off"
           placeholder="Rechercher un modèle…"
           value={query} onChange={(e) => { setQuery(e.target.value); setActive(-1); }}
@@ -72,9 +74,9 @@ export function ComparePicker({ ids, input, onSelect, onClose }: {
               <li key={m.id} id={`${listId}-${i}`} role="option" aria-selected={i === active}
                 onMouseDown={(e) => e.preventDefault()} onMouseEnter={() => setActive(i)} onClick={() => onSelect(m)}
                 className={`cursor-pointer flex items-center gap-2.5 px-2.5 py-2 min-h-[48px] border-b border-line last:border-b-0 ${i === active ? "bg-panel-2" : ""}`}>
-                <span className="w-7 h-9 shrink-0 rounded-md overflow-hidden bg-panel-2" aria-hidden>
+                {showVisual && <span className="w-7 h-9 shrink-0 rounded-md overflow-hidden bg-panel-2" aria-hidden>
                   <PhoneVisual visual={m.visual} alt="" caption={false} stage bare className="w-full h-full" />
-                </span>
+                </span>}
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold leading-tight">{m.name}</span>
                   <span className="block text-xs text-muted mt-0.5">{m.brand_name}{m.release_date ? ` · ${m.release_date.slice(0, 4)}` : ""}</span>
